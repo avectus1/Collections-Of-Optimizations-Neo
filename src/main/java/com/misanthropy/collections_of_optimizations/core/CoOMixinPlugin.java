@@ -320,6 +320,9 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
         if (!mixinClassName.startsWith(MIXIN_PACKAGE)) {
             return true;
         }
+        if (mixinClassName.endsWith("ServerStrip") && !net.neoforged.fml.loading.FMLLoader.getDist().isDedicatedServer()) {
+            return false;
+        }
         String remainder = mixinClassName.substring(MIXIN_PACKAGE.length());
         int separator = remainder.indexOf('.');
         if (separator < 0) {
@@ -424,6 +427,9 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.endsWith("ServerStrip")) {
+            ClientRefStripper.strip(targetClass, "com/eeeab/eeeabsmobs/client/");
+        }
     }
 
     @Override
