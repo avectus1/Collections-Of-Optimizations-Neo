@@ -253,7 +253,8 @@
     "xaerolib.MixinXaeroServerConfigManagerRelease",
     "zeta.MixinForgeEventsRemapper",
     "zeta.MixinStructureBlockReplacementHandler",
-    "zeta.ZetaStructureReplacementAccessor"
+    "zeta.ZetaStructureReplacementAccessor",
+    "vanilla.MixinPlayerEatWhenFull"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",

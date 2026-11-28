@@ -665,6 +665,7 @@ public final class CoOConfig {
     public static boolean vanillaUniformSectionLookup = true;
     public static boolean vanillaClientDoorHalfSync = true;
     public static boolean vanillaServerDoorResync = true;
+    public static boolean vanillaEatWhenFull = false;
     public static boolean vanillaAxisAlignedRotation = true;
     public static boolean vanillaLeanBlockPosRange = true;
     public static boolean createsolarMemoGogglesLookup = true;
@@ -2025,6 +2026,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("A few ticks after a door opens or closes, send both of its halves to nearby players again. A client that missed one of the two updates (half open door, or a door that snaps back after a click) is corrected right away instead of on relog. Server.")
                 .define("serverDoorResync", true), v -> vanillaServerDoorResync = v);
+        gate(builder
+                .comment("Gameplay tweak, off by default. Lets players eat food and cake even when their hunger bar is full. Turn it on on both the server and the client, since the client also checks before it starts eating.")
+                .define("eatWhenFull", false), v -> vanillaEatWhenFull = v);
         gate(builder
                 .comment("Rotate a pose stack around a single axis with the short form of the multiplication instead of the general quaternion product. Nearly every rotation an entity, item or model part applies is around X, Y or Z alone, and JOML does about three times the arithmetic for those. Same result up to floating point rounding. Client.")
                 .define("axisAlignedRotation", true), v -> vanillaAxisAlignedRotation = v);

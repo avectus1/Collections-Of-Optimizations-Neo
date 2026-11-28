@@ -21,8 +21,11 @@ Changes since 1.0.5.
 - Snow! Real Magic! + Better Combat: swing through snow-covered grass and plants like through normal ones (port of Fyoncle's Snow Real Magic - Better Combat Compat, MIT)
 - Better FPS Dist + Sodium: Video Settings opens Sodium's screen (or Reese's Sodium Options) instead of the vanilla one
 
+### Tweaks
+- Optional "eat when full": eat food and cake even with a full hunger bar. Off by default; turn on `vanilla.eatWhenFull` on both the server and the client
+
 ### Config
-- New options: `servercore.broadcastRetry`, `lootr.keepFreshChunks`, `vanilla.serverDoorResync`, `alexsmobs.rhinoStrollTrustFirst`, `guardvillagers.guardWorldgenVariant`, `snowrealmagic.betterCombatSwingThrough`, `betterfpsdist.sodiumVideoScreen`
+- New options: `servercore.broadcastRetry`, `lootr.keepFreshChunks`, `vanilla.serverDoorResync`, `vanilla.eatWhenFull` (off by default), `alexsmobs.rhinoStrollTrustFirst`, `guardvillagers.guardWorldgenVariant`, `snowrealmagic.betterCombatSwingThrough`, `betterfpsdist.sodiumVideoScreen`
 - Removed the Lootr `tileTickerBudget` and `tileTickerInterval` options (the interval one never did anything)
 
 ## 1.0.5
