@@ -666,6 +666,7 @@ public final class CoOConfig {
     public static boolean vanillaClientDoorHalfSync = true;
     public static boolean vanillaServerDoorResync = true;
     public static boolean vanillaEatWhenFull = false;
+    public static boolean villagersRepairGolems = false;
     public static boolean vanillaAxisAlignedRotation = true;
     public static boolean vanillaLeanBlockPosRange = true;
     public static boolean createsolarMemoGogglesLookup = true;
@@ -2029,6 +2030,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("Gameplay tweak, off by default. Lets players eat food and cake even when their hunger bar is full. Turn it on on both the server and the client, since the client also checks before it starts eating.")
                 .define("eatWhenFull", false), v -> vanillaEatWhenFull = v);
+        gate(builder
+                .comment("Gameplay tweak, off by default. Armorers, toolsmiths and weaponsmiths walk up to damaged iron golems they can see during work hours and repair them, like a player with an iron ingot. Server.")
+                .define("villagersRepairGolems", false), v -> villagersRepairGolems = v);
         gate(builder
                 .comment("Rotate a pose stack around a single axis with the short form of the multiplication instead of the general quaternion product. Nearly every rotation an entity, item or model part applies is around X, Y or Z alone, and JOML does about three times the arithmetic for those. Same result up to floating point rounding. Client.")
                 .define("axisAlignedRotation", true), v -> vanillaAxisAlignedRotation = v);

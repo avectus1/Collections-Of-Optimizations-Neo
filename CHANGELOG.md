@@ -23,9 +23,10 @@ Changes since 1.0.5.
 
 ### Tweaks
 - Optional "eat when full": eat food and cake even with a full hunger bar. Off by default; turn on `vanilla.eatWhenFull` on both the server and the client
+- Optional "villagers repair golems": armorers, toolsmiths and weaponsmiths walk up to damaged iron golems during work hours and repair them like an iron ingot would. Off by default; turn on `vanilla.villagersRepairGolems` (server). Own take on the idea from Golems Are Friends Not Fodder by jdkdigital
 
 ### Config
-- New options: `servercore.broadcastRetry`, `lootr.keepFreshChunks`, `vanilla.serverDoorResync`, `vanilla.eatWhenFull` (off by default), `alexsmobs.rhinoStrollTrustFirst`, `guardvillagers.guardWorldgenVariant`, `snowrealmagic.betterCombatSwingThrough`, `betterfpsdist.sodiumVideoScreen`
+- New options: `servercore.broadcastRetry`, `lootr.keepFreshChunks`, `vanilla.serverDoorResync`, `vanilla.eatWhenFull` and `vanilla.villagersRepairGolems` (both off by default), `alexsmobs.rhinoStrollTrustFirst`, `guardvillagers.guardWorldgenVariant`, `snowrealmagic.betterCombatSwingThrough`, `betterfpsdist.sodiumVideoScreen`
 - Removed the Lootr `tileTickerBudget` and `tileTickerInterval` options (the interval one never did anything)
 
 ## 1.0.5
