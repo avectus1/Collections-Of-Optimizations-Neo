@@ -2,7 +2,30 @@
 
 By avectus1
 
-## 1.1.5
+## 1.1.0
+
+Changes since 1.0.5.
+
+### Performance
+- Alex's Mobs: wild rhinos no longer search a full path near villages every time they think about strolling (they could never use it). In a village this was the biggest single cost on the server thread
+- Lootr: the conversion pass is no longer capped or delayed; it is only skipped when nothing is waiting
+
+### Fixes
+- Fixed block changes getting lost with ServerCore and C2ME. ServerCore could drop a chunk's changes when that chunk was not ticking, and every later change in that part of the chunk never reached players until they relogged: doors stuck half open or snapping back after a click, Lootr chests that still looked like normal chests (mostly in villages)
+- Fixed Lootr chests in new structures staying as normal chests until opened, and double chests in villages (CTOV) ending up half Lootr, half normal. Both halves now convert together, and freshly generated chunks are no longer dropped by Lootr before they finish loading
+- Fixed doors snapping back closed, or staying half open, after clicking them. Doors are also sent to nearby players again a few ticks after they change, so a missed update fixes itself
+- EEEAB's Mobs now works on dedicated servers (it crashed on startup because client-only code ran on the server)
+- Guard Villagers: guards spawned with new villages no longer ask the server for a chunk from a world generation thread, which could stall or freeze chunk generation around villages with C2ME
+
+### New compatibility
+- Snow! Real Magic! + Better Combat: swing through snow-covered grass and plants like through normal ones (port of Fyoncle's Snow Real Magic - Better Combat Compat, MIT)
+- Better FPS Dist + Sodium: Video Settings opens Sodium's screen (or Reese's Sodium Options) instead of the vanilla one
+
+### Config
+- New options: `servercore.broadcastRetry`, `lootr.keepFreshChunks`, `vanilla.serverDoorResync`, `alexsmobs.rhinoStrollTrustFirst`, `guardvillagers.guardWorldgenVariant`, `snowrealmagic.betterCombatSwingThrough`, `betterfpsdist.sodiumVideoScreen`
+- Removed the Lootr `tileTickerBudget` and `tileTickerInterval` options (the interval one never did anything)
+
+## 1.0.5
 
 Changes since 1.0.0.
 
@@ -13,16 +36,8 @@ Changes since 1.0.0.
 
 ### Fixes
 - Fixed a startup crash when MixinSquared is not installed (Moonlight, Alex's Caves, Cataclysm and others)
-- Fixed Lootr chests in new structures staying as normal chests until opened: the Lootr patch no longer caps or delays its conversion pass, it only skips it when nothing is waiting
-- Fixed double chests in villages (CTOV) where one half became a Lootr chest and the other stayed a normal chest: the second half is now converted together with the first, and freshly generated chunks are no longer dropped by Lootr before they finish loading
-- Guard Villagers: guards spawned with new villages read their biome from the chunk being generated, instead of asking the server for it from a world generation thread (could stall or deadlock chunk generation with C2ME)
-- Snow! Real Magic! + Better Combat: you can swing through snow-covered grass and plants like through normal ones (port of Fyoncle's Snow Real Magic - Better Combat Compat, MIT)
-- EEEAB's Mobs now works on dedicated servers: it crashed on startup because its common platform class registers client-only particles, renderers and screens; CoO empties those client-only methods on servers only
-- Alex's Mobs: wild rhinos no longer search a full path near villages every time they consider strolling (they could never use it); this was the biggest single cost on the server thread in a village
-- Better FPS Dist with Sodium now opens Sodium's video settings (or Reese's Sodium Options) instead of the vanilla Video Settings screen
-- Fixed block changes getting lost with ServerCore and C2ME: ServerCore could drop a chunk's changes when it was not ticking at that moment, and every later change in that part of the chunk was never sent until relog (doors stuck half open or snapping back, Lootr chests that looked like normal chests, mostly in villages)
-- Doors that ended up half open on the client, or snapped back after a click, are now sent to nearby players again a few ticks after they change
-- Fixed doors where only the top or bottom half opened until you relogged, without making doors flicker or snap back closed while clicking them
+- Fixed Lootr chests in new structures staying as normal chests until opened (double chests turned half Lootr, half normal)
+- Fixed doors where only the top or bottom half opened until you relogged, without making doors flicker while clicking them
 - Fixed some mobs (like the Netherite Monstrosity) disappearing or animating wrong when another mod changes their model
 - Aquamirae: lakes placed during world generation no longer fail with "Requested chunk unavailable" because of Aquamirae's ice check (empty chunks in Alex's Caves' Primordial Caves)
 - EMI Loot now shows loot table changes made with LootJS (built in from EMI Loot + LootJS Fix by momo)
