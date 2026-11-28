@@ -15,6 +15,8 @@ Changes since 1.0.0.
 - Fixed a startup crash when MixinSquared is not installed (Moonlight, Alex's Caves, Cataclysm and others)
 - Fixed Lootr chests in new structures staying as normal chests until opened: the Lootr patch no longer caps or delays its conversion pass, it only skips it when nothing is waiting
 - Fixed double chests in villages (CTOV) where one half became a Lootr chest and the other stayed a normal chest: the second half is now converted together with the first, and freshly generated chunks are no longer dropped by Lootr before they finish loading
+- Guard Villagers: guards spawned with new villages read their biome from the chunk being generated, instead of asking the server for it from a world generation thread (could stall or deadlock chunk generation with C2ME)
+- Snow! Real Magic! + Better Combat: you can swing through snow-covered grass and plants like through normal ones (port of Fyoncle's Snow Real Magic - Better Combat Compat, MIT)
 - EEEAB's Mobs now works on dedicated servers: it crashed on startup because its common platform class registers client-only particles, renderers and screens; CoO empties those client-only methods on servers only
 - Alex's Mobs: wild rhinos no longer search a full path near villages every time they consider strolling (they could never use it); this was the biggest single cost on the server thread in a village
 - Better FPS Dist with Sodium now opens Sodium's video settings (or Reese's Sodium Options) instead of the vanilla Video Settings screen

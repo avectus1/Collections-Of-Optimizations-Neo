@@ -53,6 +53,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("asyncparticles", "asyncparticles"),
             Map.entry("balm", "balm"),
             Map.entry("bettercombat", "bettercombat"),
+            Map.entry("snowrealmagic", "snowrealmagic"),
             Map.entry("biolith", "biolith"),
             Map.entry("biomeswevegone", "biomeswevegone"),
             Map.entry("bmd", "bosses_of_mass_destruction"),
@@ -191,6 +192,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_REQUIRES = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"lootjs"}),
+            Map.entry("snowrealmagic.MixinBetterCombatSwingThroughSnow", new String[]{"bettercombat"}),
             Map.entry("obscuretooltips.MixinLodestoneTooltipIconParticles", new String[]{"lodestone"}),
             Map.entry("elysiumapi.MixinElysiumTerrablenderHelper", new String[]{"terrablender"}),
             Map.entry("species.MixinSpeciesGbfBoneRotation", new String[]{"species", "gbf"}),

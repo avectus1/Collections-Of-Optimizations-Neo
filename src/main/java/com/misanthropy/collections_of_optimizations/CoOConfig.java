@@ -247,6 +247,8 @@ public final class CoOConfig {
     public static boolean lootrSkipIdleTileTicker = true;
     public static boolean lootrKeepFreshChunks = true;
     public static boolean servercoreBroadcastRetry = true;
+    public static boolean guardVillagersWorldgenVariant = true;
+    public static boolean snowRealMagicBetterCombatSwingThrough = true;
     public static boolean alexsmobsRhinoStrollTrustFirst = true;
     public static boolean betterFpsDistSodiumVideoScreen = true;
 
@@ -1308,6 +1310,12 @@ public final class CoOConfig {
         gate(builder
                 .comment("Open Sodium's video settings (or Reese's Sodium Options) instead of the vanilla Video Settings screen that Better FPS Dist opens when Sodium is installed. Client.")
                 .define("sodiumVideoScreen", true), v -> betterFpsDistSodiumVideoScreen = v);
+        builder.pop();
+
+        builder.comment("Snow! Real Magic! patches.").push("snowrealmagic");
+        gate(builder
+                .comment("With Better Combat, swing through grass and plants covered by Snow! Real Magic! snow like through normal plants, instead of the swing stopping at them. Client.")
+                .define("betterCombatSwingThrough", true), v -> snowRealMagicBetterCombatSwingThrough = v);
         builder.pop();
 
         builder.comment("ServerCore patches.").push("servercore");
@@ -2519,6 +2527,9 @@ public final class CoOConfig {
         builder.pop();
     
         builder.comment("Guard Villagers patches.").push("guardvillagers");
+        gate(builder
+                .comment("Guards spawned with new villages read their biome from the chunk being generated instead of asking the server for it from a world generation thread. Stock could stall or deadlock chunk generation around villages with C2ME.")
+                .define("guardWorldgenVariant", true), v -> guardVillagersWorldgenVariant = v);
         gate(builder
                 .comment("Ticks between a guard's searches for a shield guard to follow. Stock searches the area every tick. 1 restores stock behaviour.")
                 .defineInRange("shieldFollowInterval", 10, 1, 100), 1, v -> guardvillagersShieldFollowInterval = v);

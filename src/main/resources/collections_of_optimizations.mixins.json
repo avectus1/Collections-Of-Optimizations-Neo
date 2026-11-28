@@ -5,6 +5,7 @@
   "plugin": "com.misanthropy.collections_of_optimizations.core.CoOMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "guardvillagers.MixinGuardWorldgenVariant",
     "eeeabsmobs.MixinEeeabsPlatformServerStrip",
     "adastra.MixinAdAstraData",
     "adastra.MixinGravityApiImpl",
@@ -255,6 +256,7 @@
     "zeta.ZetaStructureReplacementAccessor"
   ],
   "client": [
+    "snowrealmagic.MixinBetterCombatSwingThroughSnow",
     "alexscaves.CaveMapRendererAccessor",
     "alexscaves.MixinBiomeSamplerTickCache",
     "alexscaves.MixinCaveMapRendererRelease",
