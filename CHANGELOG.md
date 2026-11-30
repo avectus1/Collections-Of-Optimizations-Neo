@@ -20,6 +20,7 @@ Changes since 1.0.5.
 ### New compatibility
 - Snow! Real Magic! + Better Combat: swing through snow-covered grass and plants like through normal ones (port of Fyoncle's Snow Real Magic - Better Combat Compat, MIT)
 - Better FPS Dist + Sodium: Video Settings opens Sodium's screen (or Reese's Sodium Options) instead of the vanilla one
+- Snow! Real Magic! + Regions Unexplored: snow can now cover grass sprouts and the other small Regions Unexplored grasses, like vanilla grass
 
 ### Tweaks
 - Optional "eat when full": eat food and cake even with a full hunger bar. Off by default; turn on `vanilla.eatWhenFull` on both the server and the client

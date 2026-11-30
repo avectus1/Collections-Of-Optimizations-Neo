@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#regions_unexplored:grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:grass_sprouts",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:frozen_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bladed_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:short_sandy_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:short_red_sandy_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:short_dead_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:steppe_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:windswept_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:ashen_grass",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mycotoxic_grass",
+      "required": false
+    }
+  ]
+}
