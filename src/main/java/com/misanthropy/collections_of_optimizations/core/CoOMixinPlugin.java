@@ -161,7 +161,9 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla"}),
             Map.entry("immersiveweathering.MixinAreaCheck", new String[]{"iwt"}),
             Map.entry("immersiveweathering.MixinBlockGrowthHandler", new String[]{"iwt"}),
-            Map.entry("vanilla.MixinLevelDryRaycast", new String[]{"valkyrienskies"}),
+            // Valkyrien Skies and Sable (Create Aeronautics) overwrite BlockGetter#clip to hit ships / sub-levels;
+            // this patch overrides clip in Level, which would hide their version.
+            Map.entry("vanilla.MixinLevelDryRaycast", new String[]{"valkyrienskies", "sable"}),
             Map.entry("terrablender.MixinNamespacedSourceLazy", new String[]{"c2me"}),
             Map.entry("elysiumapi.MixinMultiNoiseBiomeSourceReplacers", new String[]{"terrablender"}),
 
