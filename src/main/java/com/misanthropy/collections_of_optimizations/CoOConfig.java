@@ -408,6 +408,11 @@ public final class CoOConfig {
     public static boolean vanillaReplayVillagerLayers = true;
     public static boolean vanillaRingEarlyAnswer = true;
     public static boolean vanillaParkServerBlockEntities = true;
+    public static boolean vanillaSleepIdleItems = true;
+    public static boolean vanillaMergeSettledItems = true;
+    public static boolean vanillaSleepIdleOrbs = true;
+    public static boolean vanillaSleepIdleArrows = true;
+    public static boolean vanillaSleepIdleArmorStands = true;
     public static boolean vanillaLeanGameEventLookup = true;
     public static boolean vanillaPrecheckBlockRemovalScan = true;
     public static boolean vanillaPrecheckRepellentScan = true;
@@ -2065,6 +2070,21 @@ public final class CoOConfig {
         gate(builder
                 .comment("On the server, stop visiting block entities whose chunk is not ticking blocks. With a big render distance most loaded chunks only hold still, yet every block entity in them was looked at every tick just to be told no. They are set aside per chunk and handed back the moment the chunk ticks again, with nothing lost. They can tick in a different order relative to block entities of other chunks than before. Server.")
                 .define("parkServerBlockEntities", true), v -> vanillaParkServerBlockEntities = v);
+        gate(builder
+                .comment("Dropped items that lie still on the ground stop running their whole tick. They keep counting down their despawn timer and pickup delay, still merge with neighbours every 40 ticks, can be picked up by players and hoppers, and wake up when they are moved, when the block they lie on or in changes, or when they catch fire or touch a liquid. Items that run their own code while dropped never sleep. Server.")
+                .define("sleepIdleItems", true), v -> vanillaSleepIdleItems = v);
+        gate(builder
+                .comment("When a lying item falls asleep, merge it once with identical sleeping items within a block of it, by the game's own merge rules (stack size, owner, pickup delay, items that never despawn are left alone). The game only merges items within half a block, so the drops under a farm stay many separate items that every client has to draw. Needs sleepIdleItems. Server.")
+                .define("mergeSettledItems", true), v -> vanillaMergeSettledItems = v);
+        gate(builder
+                .comment("Experience orbs that lie still on the ground stop running their whole tick. They keep ageing, wake up for the once a second check that makes them merge and look for a player, and wake up when the block under them changes or they are moved. Server.")
+                .define("sleepIdleOrbs", true), v -> vanillaSleepIdleOrbs = v);
+        gate(builder
+                .comment("Arrows and spectral arrows stuck in a block stop running their whole tick. They keep their despawn and pickup timers and wake up on the same tick as before when the block they are stuck in changes or they catch fire. Tipped arrows only sleep after they have turned into plain arrows. Server.")
+                .define("sleepIdleArrows", true), v -> vanillaSleepIdleArrows = v);
+        gate(builder
+                .comment("Armor stands that stand still and have nothing wrong with them (no damage, effects, stuck arrows or missing air) stop running their whole living entity tick. They wake up when a player uses or hits one, when its equipment or data changes, when it is moved or when the block under it changes. Server.")
+                .define("sleepIdleArmorStands", true), v -> vanillaSleepIdleArmorStands = v);
         gate(builder
                 .comment("Game events such as steps, landings and block changes skip chunk sections that have no listeners, instead of creating an empty listener list in each of them and keeping it until the chunk unloads. The same listeners hear the same events in the same order. Turn it off for stock behaviour.")
                 .define("leanGameEventLookup", true), v -> vanillaLeanGameEventLookup = v);

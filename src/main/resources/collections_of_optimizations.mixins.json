@@ -258,7 +258,13 @@
     "vanilla.MixinVillagerGolemRepair",
     "vanilla.MixinRingEarlyAnswer",
     "vanilla.MixinRingEarlyPlacement",
-    "vanilla.MixinLevelServerBlockEntityPark"
+    "vanilla.MixinLevelServerBlockEntityPark",
+    "vanilla.MixinEntityIdleState",
+    "vanilla.MixinServerLevelIdleTick",
+    "vanilla.MixinItemEntityIdle",
+    "vanilla.MixinExperienceOrbIdle",
+    "vanilla.MixinAbstractArrowIdle",
+    "vanilla.MixinArmorStandIdle"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",
