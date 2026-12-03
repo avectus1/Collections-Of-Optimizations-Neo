@@ -107,7 +107,11 @@ public final class LayerModelReplay implements VertexConsumer, VertexBufferWrite
         return true;
     }
 
-    @Override
+    /** Sodium 0.8.13 and older name this method push, 0.8.14 renamed it sodium$push. Both are implemented. */
+    public void push(MemoryStack stack, long src, int vertices, VertexFormat vertexFormat) {
+        this.sodium$push(stack, src, vertices, vertexFormat);
+    }
+
     public void sodium$push(MemoryStack stack, long src, int vertices, VertexFormat vertexFormat) {
         if (this.format != null && this.format != vertexFormat) {
             this.invalid = true;

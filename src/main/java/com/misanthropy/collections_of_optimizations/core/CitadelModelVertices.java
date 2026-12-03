@@ -81,7 +81,7 @@ public final class CitadelModelVertices {
                             color, data[base + 3], data[base + 4], overlay, light, normal);
                     ptr += EntityVertex.STRIDE;
                 }
-                writer.sodium$push(stack, buffer, batch, EntityVertex.FORMAT);
+                VertexBufferWriter.copyInto(writer, stack, buffer, batch, EntityVertex.FORMAT);
             }
         }
     }

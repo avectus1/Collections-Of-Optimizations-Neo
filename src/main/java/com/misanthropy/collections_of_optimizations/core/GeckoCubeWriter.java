@@ -88,7 +88,7 @@ public final class GeckoCubeWriter {
                     ptr += EntityVertex.STRIDE;
                 }
             }
-            writer.sodium$push(stack, buffer0, vertexCount, EntityVertex.FORMAT);
+            VertexBufferWriter.copyInto(writer, stack, buffer0, vertexCount, EntityVertex.FORMAT);
         }
         return true;
     }
