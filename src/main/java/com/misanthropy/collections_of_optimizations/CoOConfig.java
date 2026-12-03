@@ -2753,6 +2753,10 @@ public final class CoOConfig {
                 .define("easingCurves", true), v -> geckolibEasing = v);
         gate(builder.comment("Find the current keyframe without an iterator or a throwaway wrapper object. Same results.")
                 .define("keyframeLookup", true), v -> geckolibKeyframeLookup = v);
+        gate(builder.comment("With Sodium, write each model cube into the buffer in one batch instead of one call per corner. Renderers that draw their own quads keep their own path. Same image.")
+                .define("fastCubeWrite", true), v -> geckolibFastCubeWrite = v);
+        gate(builder.comment("Remember which bone each name points to per model instead of searching the whole bone tree every time a mod asks for one. Same bones.")
+                .define("cacheBoneLookup", true), v -> geckolibCacheBoneLookup = v);
         builder.pop();
 
         builder.comment("The Undergarden patches.").push("undergarden");

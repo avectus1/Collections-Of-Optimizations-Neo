@@ -211,6 +211,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_REQUIRES = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"lootjs"}),
+            Map.entry("geckolib.MixinGeckoRendererFastCube", new String[]{"sodium"}),
             Map.entry("snowrealmagic.MixinBetterCombatSwingThroughSnow", new String[]{"bettercombat"}),
             Map.entry("obscuretooltips.MixinLodestoneTooltipIconParticles", new String[]{"lodestone"}),
             Map.entry("elysiumapi.MixinElysiumTerrablenderHelper", new String[]{"terrablender"}),
