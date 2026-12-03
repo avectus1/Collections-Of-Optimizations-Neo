@@ -406,6 +406,7 @@ public final class CoOConfig {
     public static boolean vanillaParallelMipmaps = true;
     public static int vanillaDebugScreenRefreshMs = 100;
     public static boolean vanillaReplayVillagerLayers = true;
+    public static boolean vanillaRingEarlyAnswer = true;
     public static boolean vanillaLeanGameEventLookup = true;
     public static boolean vanillaPrecheckBlockRemovalScan = true;
     public static boolean vanillaPrecheckRepellentScan = true;
@@ -2057,6 +2058,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("Villager and zombie villager outfits are drawn as up to three extra passes of the whole villager model (biome, profession, level badge), each walking every bone and transforming every vertex again with the exact same pose. Walk the model once, keep the finished vertices, and copy them into the other outfit textures. Pixels are identical; models from mods that draw bones themselves are detected and left alone. Needs Sodium. Client.")
                 .define("replayVillagerLayers", true), v -> vanillaReplayVillagerLayers = v);
+        gate(builder
+                .comment("Strongholds and the mod copies of them make the first chunk that is asked whether it holds one wait for the whole ring list, which on a new world is several seconds of a world generation thread (or the spawn preparation) doing nothing. Each ring position starts from a guess that the biome search can move by at most seven chunks, so a chunk far from every guess is answered at once and a chunk near one waits only for those few positions. The answers are the same as with the whole list; the first answers after the list is ready are checked against it, and if one ever differs the early answers switch themselves off and say so in the log. Server.")
+                .define("ringEarlyAnswer", true), v -> vanillaRingEarlyAnswer = v);
         gate(builder
                 .comment("Game events such as steps, landings and block changes skip chunk sections that have no listeners, instead of creating an empty listener list in each of them and keeping it until the chunk unloads. The same listeners hear the same events in the same order. Turn it off for stock behaviour.")
                 .define("leanGameEventLookup", true), v -> vanillaLeanGameEventLookup = v);

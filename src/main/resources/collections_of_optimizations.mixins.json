@@ -255,7 +255,9 @@
     "zeta.MixinStructureBlockReplacementHandler",
     "zeta.ZetaStructureReplacementAccessor",
     "vanilla.MixinPlayerEatWhenFull",
-    "vanilla.MixinVillagerGolemRepair"
+    "vanilla.MixinVillagerGolemRepair",
+    "vanilla.MixinRingEarlyAnswer",
+    "vanilla.MixinRingEarlyPlacement"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",
