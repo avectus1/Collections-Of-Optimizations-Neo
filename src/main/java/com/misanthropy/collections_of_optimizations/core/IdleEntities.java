@@ -110,12 +110,13 @@ public final class IdleEntities {
         if (grounded && level.noCollision(entity, box.move(0.0D, -0.001D, 0.0D))) {
             return false;
         }
-        return !clear || level.noCollision(entity, box.inflate(1.0E-7D));
+        return !clear || level.noCollision(entity, box.deflate(1.0E-7D));
     }
 
     /**
      * Puts the entity to sleep if it lies still. grounded: must rest on a plain floor with air at its feet.
-     * clear: must not overlap anything it could be pushed by.
+     * clear: must not overlap anything it could be pushed by. The box is shrunk by a hair so resting on a floor
+     * (touching it) does not count; a full block's collision test is exact and would see a grown box as overlapping.
      */
     public static void trySleep(Entity entity, boolean grounded, boolean clear) {
         Level level = entity.level();
@@ -142,7 +143,7 @@ public final class IdleEntities {
         if (grounded && level.noCollision(entity, box.move(0.0D, -0.001D, 0.0D))) {
             return;
         }
-        if (clear && !level.noCollision(entity, box.inflate(1.0E-7D))) {
+        if (clear && !level.noCollision(entity, box.deflate(1.0E-7D))) {
             return;
         }
         ((State) entity).coo$sleep(entity.position(), motion, feet, below);
