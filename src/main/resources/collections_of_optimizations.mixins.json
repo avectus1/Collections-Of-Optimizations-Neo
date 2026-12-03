@@ -257,7 +257,8 @@
     "vanilla.MixinPlayerEatWhenFull",
     "vanilla.MixinVillagerGolemRepair",
     "vanilla.MixinRingEarlyAnswer",
-    "vanilla.MixinRingEarlyPlacement"
+    "vanilla.MixinRingEarlyPlacement",
+    "vanilla.MixinLevelServerBlockEntityPark"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",

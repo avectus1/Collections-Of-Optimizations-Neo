@@ -407,6 +407,7 @@ public final class CoOConfig {
     public static int vanillaDebugScreenRefreshMs = 100;
     public static boolean vanillaReplayVillagerLayers = true;
     public static boolean vanillaRingEarlyAnswer = true;
+    public static boolean vanillaParkServerBlockEntities = true;
     public static boolean vanillaLeanGameEventLookup = true;
     public static boolean vanillaPrecheckBlockRemovalScan = true;
     public static boolean vanillaPrecheckRepellentScan = true;
@@ -2061,6 +2062,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("Strongholds and the mod copies of them make the first chunk that is asked whether it holds one wait for the whole ring list, which on a new world is several seconds of a world generation thread (or the spawn preparation) doing nothing. Each ring position starts from a guess that the biome search can move by at most seven chunks, so a chunk far from every guess is answered at once and a chunk near one waits only for those few positions. The answers are the same as with the whole list; the first answers after the list is ready are checked against it, and if one ever differs the early answers switch themselves off and say so in the log. Server.")
                 .define("ringEarlyAnswer", true), v -> vanillaRingEarlyAnswer = v);
+        gate(builder
+                .comment("On the server, stop visiting block entities whose chunk is not ticking blocks. With a big render distance most loaded chunks only hold still, yet every block entity in them was looked at every tick just to be told no. They are set aside per chunk and handed back the moment the chunk ticks again, with nothing lost. They can tick in a different order relative to block entities of other chunks than before. Server.")
+                .define("parkServerBlockEntities", true), v -> vanillaParkServerBlockEntities = v);
         gate(builder
                 .comment("Game events such as steps, landings and block changes skip chunk sections that have no listeners, instead of creating an empty listener list in each of them and keeping it until the chunk unloads. The same listeners hear the same events in the same order. Turn it off for stock behaviour.")
                 .define("leanGameEventLookup", true), v -> vanillaLeanGameEventLookup = v);
