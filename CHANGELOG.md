@@ -2,6 +2,13 @@
 
 By avectus1
 
+## Next
+
+### Fixes
+- Fixed a crash when creating or leaving a world with Citadel (Unofficial Port), the Citadel used by Rats and the Alex's ports. Its guide book cache field is spelled differently from official Citadel; both are handled now
+- C2ME OpenCL Acceleration module: CoO's noise and biome patches turn themselves off next to it, so worlds load again
+- Create Aeronautics / Sable: the dry raycast patch turns itself off with Sable, so the Creative Wand (and other raycasts) can grab sub-level structures again
+
 ## 1.1.0
 
 Changes since 1.0.5.
