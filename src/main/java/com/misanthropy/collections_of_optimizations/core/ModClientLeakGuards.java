@@ -31,7 +31,7 @@ public final class ModClientLeakGuards {
         boolean xaeroMinimap = ModList.get().isLoaded("xaerominimap") && ModList.get().isLoaded("xaeroworldmap");
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> {
             if (citadel && CoOConfig.citadelLeakGuard) {
-                com.misanthropy.collections_of_optimizations.mixin.citadel.CitadelEntityLinkAccessor.coo$renderedEntities().clear();
+                CitadelLinkCache.clear();
             }
             if (alexsCaves && CoOConfig.alexscavesCaveMapRelease) {
                 CaveMaps.release(Long.MIN_VALUE);
@@ -61,6 +61,62 @@ public final class ModClientLeakGuards {
                     CaveMaps.release(Util.getMillis() - CAVE_MAP_IDLE_MS);
                 }
             });
+        }
+    }
+
+    /**
+     * Official Citadel names the guide book's entity cache "renderedEntities", the Unofficial Port spells it
+     * "renderedEntites" (and keys it by string), so it is looked up by hand instead of through a mixin accessor,
+     * which crashed the game on whichever Citadel did not match. If neither name is found the guard does nothing.
+     */
+    private static final class CitadelLinkCache {
+        private static final String BUTTON = "com.github.alexthe666.citadel.client.gui.EntityLinkButton";
+        private static final String[] NAMES = {"renderedEntities", "renderedEntites"};
+        private static boolean looked;
+        private static Map<?, ?> cache;
+
+        static void clear() {
+            Map<?, ?> map = find();
+            if (map != null) {
+                try {
+                    map.clear();
+                } catch (UnsupportedOperationException ignored) {
+                    cache = null;
+                }
+            }
+        }
+
+        private static Map<?, ?> find() {
+            if (looked) {
+                return cache;
+            }
+            looked = true;
+            try {
+                Class<?> button = Class.forName(BUTTON, false, ModClientLeakGuards.class.getClassLoader());
+                java.lang.reflect.Field found = null;
+                for (String name : NAMES) {
+                    try {
+                        found = button.getDeclaredField(name);
+                        break;
+                    } catch (NoSuchFieldException ignored) {
+                    }
+                }
+                if (found == null) {
+                    for (java.lang.reflect.Field field : button.getDeclaredFields()) {
+                        if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) && Map.class.isAssignableFrom(field.getType())) {
+                            found = field;
+                            break;
+                        }
+                    }
+                }
+                if (found != null && java.lang.reflect.Modifier.isStatic(found.getModifiers())) {
+                    found.setAccessible(true);
+                    cache = (Map<?, ?>) found.get(null);
+                }
+            } catch (Throwable ignored) {
+                cache = null;
+            }
+            return cache;
         }
     }
 

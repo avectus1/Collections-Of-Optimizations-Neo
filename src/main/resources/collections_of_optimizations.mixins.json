@@ -291,7 +291,6 @@
     "cataclysm.MixinCataclysmSandstormSoundCleanup",
     "cataclysm.MixinCataclysmShakeScan",
     "cataclysm.MixinCataclysmTentacleLight",
-    "citadel.CitadelEntityLinkAccessor",
     "citadel.MixinAdvancedModelBoxFastRender",
     "citadel.MixinBasicModelPartFastRender",
     "citadel.MixinModelAnimatorRelease",
