@@ -70,7 +70,10 @@ public final class ModClientLeakGuards {
      * which crashed the game on whichever Citadel did not match. If neither name is found the guard does nothing.
      */
     private static final class CitadelLinkCache {
-        private static final String BUTTON = "com.github.alexthe666.citadel.client.gui.EntityLinkButton";
+        private static final String[] BUTTONS = {
+                "com.github.alexthe666.citadel.client.gui.EntityLinkButton", // Citadel and Citadel (Unofficial Port)
+                "com.citadel.client.gui.EntityLinkButton" // Citadel UP
+        };
         private static final String[] NAMES = {"renderedEntities", "renderedEntites"};
         private static boolean looked;
         private static Map<?, ?> cache;
@@ -91,8 +94,18 @@ public final class ModClientLeakGuards {
                 return cache;
             }
             looked = true;
+            for (String name : BUTTONS) {
+                cache = fromButton(name);
+                if (cache != null) {
+                    break;
+                }
+            }
+            return cache;
+        }
+
+        private static Map<?, ?> fromButton(String buttonClass) {
             try {
-                Class<?> button = Class.forName(BUTTON, false, ModClientLeakGuards.class.getClassLoader());
+                Class<?> button = Class.forName(buttonClass, false, ModClientLeakGuards.class.getClassLoader());
                 java.lang.reflect.Field found = null;
                 for (String name : NAMES) {
                     try {
@@ -111,12 +124,11 @@ public final class ModClientLeakGuards {
                 }
                 if (found != null && java.lang.reflect.Modifier.isStatic(found.getModifiers())) {
                     found.setAccessible(true);
-                    cache = (Map<?, ?>) found.get(null);
+                    return (Map<?, ?>) found.get(null);
                 }
             } catch (Throwable ignored) {
-                cache = null;
             }
-            return cache;
+            return null;
         }
     }
 

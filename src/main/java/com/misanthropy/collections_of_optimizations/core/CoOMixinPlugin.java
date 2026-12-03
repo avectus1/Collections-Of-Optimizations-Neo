@@ -63,6 +63,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("cataclysm", "cataclysm"),
             Map.entry("chimes", "chimes"),
             Map.entry("citadel", "citadel"),
+            Map.entry("citadelup", "citadel"),
             Map.entry("copycats", "copycats"),
             Map.entry("corpse", "corpse"),
             Map.entry("create", "create"),
@@ -250,6 +251,10 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("citadel.MixinBasicModelPartFastRender", new String[]{"sodium"}),
 
+            Map.entry("citadelup.MixinUpAdvancedModelBoxFastRender", new String[]{"sodium"}),
+
+            Map.entry("citadelup.MixinUpBasicModelPartFastRender", new String[]{"sodium"}),
+
             Map.entry("lionfishapi.MixinLionfishModelBoxRender", new String[]{"sodium"}),
 
             Map.entry("ironsspellbooks.MixinIsbCurioEquipCheck", new String[]{"curios"}),
@@ -378,6 +383,15 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
         } else {
             String modId = GROUP_TO_MODID.get(group);
             if (modId != null && !isModPresent(modId)) {
+                return false;
+            }
+            // Official Citadel and its Unofficial Port use com.github.alexthe666.citadel, Citadel UP uses
+            // com.citadel; all three share the "citadel" mod id, so pick the patches by package.
+            if ("citadel".equals(group) && !remainder.equals("citadel.MixinCitadelTickRateNoResend")
+                    && !modHasClass("citadel", "com/github/alexthe666/citadel/Citadel.class")) {
+                return false;
+            }
+            if ("citadelup".equals(group) && !modHasClass("citadel", "com/citadel/Citadel.class")) {
                 return false;
             }
             Integer minMajor = GROUP_MIN_MAJOR.get(group);
@@ -513,6 +527,20 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             }
         }
         return false;
+    }
+
+    private static final Map<String, Boolean> CLASS_CACHE = new HashMap<>();
+
+    /** Whether the jar of the given mod contains this class file. */
+    private static synchronized boolean modHasClass(String modId, String classFile) {
+        return CLASS_CACHE.computeIfAbsent(modId + "|" + classFile, key -> {
+            try {
+                ModFileInfo modFile = LoadingModList.get().getModFileById(modId);
+                return modFile != null && java.nio.file.Files.exists(modFile.getFile().findResource(classFile));
+            } catch (Throwable throwable) {
+                return false;
+            }
+        });
     }
 
     private static synchronized boolean isModPresent(String modId) {
