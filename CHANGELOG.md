@@ -10,6 +10,7 @@ By avectus1
 - Create Aeronautics / Sable: the dry raycast patch turns itself off with Sable, so the Creative Wand (and other raycasts) can grab sub-level structures again
 
 - Fixed a crash on start with Alex's Mobs (Unofficial Port): the leak fix looked for a map that port does not have. Missing maps are now skipped
+- Fixed a crash drawing Citadel models (Alex's Mobs, lionfish from Alex's Caves and others) with the Citadel fast render on Sodium 0.8: it called a Sodium method that 0.8 renamed
 
 ### New compatibility
 - Citadel UP: the Citadel model rendering, model animator leak fix and guide book leak fix now also work with Citadel UP (it moves Citadel to a different package)
@@ -23,9 +24,12 @@ By avectus1
 - Atlas mipmaps are built on several threads while loading
 - The F3 screen text is rebuilt every 100 ms instead of every frame (`vanilla.debugScreenRefreshMs`, 0 = every frame)
 - Villager outfit layers are drawn from one recorded pass instead of walking the whole model up to three more times (needs Sodium)
+- Qliphoth Awakening: while no boss spawner is loaded, block breaking and explosions skip the arena protection search; while no kinetic field is loaded, entity collision skips its kinetic field search; the client skips the Hellscape sky search when no spawner is loaded, and the phase sphere item only ticks for your own player
+- GeckoLib: with Sodium, each model cube is written in one batch instead of one call per corner (same image, renderers that draw their own quads are left alone), and bone lookups by name are remembered per model
+- Flerovium 1.2.1 does not need the frustum fix from 6.0.12 (it has no FastSimpleFrustum), so nothing was ported for it
 
 ### Config
-- New options: `vanilla.parallelMipmaps`, `vanilla.debugScreenRefreshMs`, `vanilla.replayVillagerLayers`, `vanilla.ringEarlyAnswer`, `vanilla.parkServerBlockEntities`, `vanilla.sleepIdleItems`, `vanilla.mergeSettledItems`, `vanilla.sleepIdleOrbs`, `vanilla.sleepIdleArrows`, `vanilla.sleepIdleArmorStands`, `citadel.trackingOnlyBroadcast`, `citadel.boundedPathQueue`, `witherreincarnated.skipIdleWitherScans`
+- New options: `vanilla.parallelMipmaps`, `vanilla.debugScreenRefreshMs`, `vanilla.replayVillagerLayers`, `vanilla.ringEarlyAnswer`, `vanilla.parkServerBlockEntities`, `vanilla.sleepIdleItems`, `vanilla.mergeSettledItems`, `vanilla.sleepIdleOrbs`, `vanilla.sleepIdleArrows`, `vanilla.sleepIdleArmorStands`, `citadel.trackingOnlyBroadcast`, `citadel.boundedPathQueue`, `witherreincarnated.skipIdleWitherScans`, `fdbosses.skipArenaProtectionScan`, `fdbosses.skipKineticFieldCollision`, `fdbosses.skipHellscapeSkyScan`, `fdbosses.localOnlyPhaseSphereTick`, `geckolib.fastCubeWrite`, `geckolib.cacheBoneLookup`
 
 ## 1.1.0
 
