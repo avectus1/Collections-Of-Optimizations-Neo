@@ -403,6 +403,9 @@ public final class CoOConfig {
     public static boolean terrablenderLazyNamespaceRules = true;
     public static boolean vanillaSkipIrrelevantFireScan = true;
     public static boolean vanillaDryRaycast = true;
+    public static boolean vanillaParallelMipmaps = true;
+    public static int vanillaDebugScreenRefreshMs = 100;
+    public static boolean vanillaReplayVillagerLayers = true;
     public static boolean vanillaLeanGameEventLookup = true;
     public static boolean vanillaPrecheckBlockRemovalScan = true;
     public static boolean vanillaPrecheckRepellentScan = true;
@@ -2045,6 +2048,15 @@ public final class CoOConfig {
         gate(builder
                 .comment("Raycasts that ignore fluids, such as mob line of sight, arrows and explosion exposure, no longer read the fluid in every block they cross. That fluid could never stop the ray, so every hit is the same. Rays that can hit fluids run exactly as before. Turn it off for stock behaviour.")
                 .define("dryRaycast", true), v -> vanillaDryRaycast = v);
+        gate(builder
+                .comment("Build the mipmaps of the block, item and other atlas sprites on several threads. The game builds them for a whole atlas one sprite after another in a single task while the loading screen waits, which is several seconds of one core with a big pack. Each sprite is still mipmapped exactly as before and the textures come out bit for bit the same, only different sprites are handled at the same time. Client.")
+                .define("parallelMipmaps", true), v -> vanillaParallelMipmaps = v);
+        gate(builder
+                .comment("Milliseconds between refreshes of the text on the F3 debug screen. Vanilla rebuilds every line on every frame drawn, which means looking up chunks, entities and the integrated server and formatting dozens of strings. The text is rebuilt at most this often instead and the last copy is shown in between; lines other mods add through the debug text event still update every frame. The FPS line only changes once a second anyway. 0 rebuilds on every frame. Client.")
+                .defineInRange("debugScreenRefreshMs", 100, 0, 1000), 0, v -> vanillaDebugScreenRefreshMs = v);
+        gate(builder
+                .comment("Villager and zombie villager outfits are drawn as up to three extra passes of the whole villager model (biome, profession, level badge), each walking every bone and transforming every vertex again with the exact same pose. Walk the model once, keep the finished vertices, and copy them into the other outfit textures. Pixels are identical; models from mods that draw bones themselves are detected and left alone. Needs Sodium. Client.")
+                .define("replayVillagerLayers", true), v -> vanillaReplayVillagerLayers = v);
         gate(builder
                 .comment("Game events such as steps, landings and block changes skip chunk sections that have no listeners, instead of creating an empty listener list in each of them and keeping it until the chunk unloads. The same listeners hear the same events in the same order. Turn it off for stock behaviour.")
                 .define("leanGameEventLookup", true), v -> vanillaLeanGameEventLookup = v);

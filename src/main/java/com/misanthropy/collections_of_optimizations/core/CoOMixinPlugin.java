@@ -249,6 +249,10 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("citadel.MixinAdvancedModelBoxFastRender", new String[]{"sodium"}),
 
+            Map.entry("vanilla.MixinRenderLayerCutoutReplay", new String[]{"sodium"}),
+
+            Map.entry("vanilla.MixinVillagerLayerModelReplay", new String[]{"sodium"}),
+
             Map.entry("citadel.MixinBasicModelPartFastRender", new String[]{"sodium"}),
 
             Map.entry("citadelup.MixinUpAdvancedModelBoxFastRender", new String[]{"sodium"}),

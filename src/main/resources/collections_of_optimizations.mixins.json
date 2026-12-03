@@ -433,7 +433,11 @@
     "xaeroworldmap.MixinRegionTextureUnpackPbo",
     "xaeroworldmap.MixinTextureUploadBenchmarkSkip",
     "xaeroworldmap.MixinXaeroMapHugeMethods",
-    "xaeroworldmap.MixinXaeroWorldMapCoreChunkCleanField"
+    "xaeroworldmap.MixinXaeroWorldMapCoreChunkCleanField",
+    "vanilla.MixinSpriteLoaderParallelMips",
+    "vanilla.MixinDebugScreenTextCache",
+    "vanilla.MixinRenderLayerCutoutReplay",
+    "vanilla.MixinVillagerLayerModelReplay"
   ],
   "injectors": {
     "defaultRequire": 0
