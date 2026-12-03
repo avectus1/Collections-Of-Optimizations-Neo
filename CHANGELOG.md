@@ -9,8 +9,23 @@ By avectus1
 - C2ME OpenCL Acceleration module: CoO's noise and biome patches turn themselves off next to it, so worlds load again
 - Create Aeronautics / Sable: the dry raycast patch turns itself off with Sable, so the Creative Wand (and other raycasts) can grab sub-level structures again
 
+- Fixed a crash on start with Alex's Mobs (Unofficial Port): the leak fix looked for a map that port does not have. Missing maps are now skipped
+
 ### New compatibility
 - Citadel UP: the Citadel model rendering, model animator leak fix and guide book leak fix now also work with Citadel UP (it moves Citadel to a different package)
+
+### Performance (ported from Collections of Optimizations 6.0.12 for Forge)
+- Dropped items, experience orbs, arrows stuck in blocks and armor stands that lie still stop running their whole tick on the server. Their timers keep counting and they wake up as soon as anything changes. Settled items next to each other also merge
+- Block entities in chunks that are loaded but not ticking are set aside instead of being checked every tick, and come back as soon as their chunk ticks again
+- Strongholds (and mod structures placed in rings) answer most chunks right away instead of making world generation wait for the whole ring list. Same strongholds as before
+- Citadel (and Citadel UP): mob animation updates go only to players who can see the mob, and the pathfinding queue is capped at 256 jobs so paths do not arrive minutes late
+- Wither Reincarnated: while no Wither is loaded, mobs stop searching for one to flee from, and the client stops scanning every entity for the Wither music and glow
+- Atlas mipmaps are built on several threads while loading
+- The F3 screen text is rebuilt every 100 ms instead of every frame (`vanilla.debugScreenRefreshMs`, 0 = every frame)
+- Villager outfit layers are drawn from one recorded pass instead of walking the whole model up to three more times (needs Sodium)
+
+### Config
+- New options: `vanilla.parallelMipmaps`, `vanilla.debugScreenRefreshMs`, `vanilla.replayVillagerLayers`, `vanilla.ringEarlyAnswer`, `vanilla.parkServerBlockEntities`, `vanilla.sleepIdleItems`, `vanilla.mergeSettledItems`, `vanilla.sleepIdleOrbs`, `vanilla.sleepIdleArrows`, `vanilla.sleepIdleArmorStands`, `citadel.trackingOnlyBroadcast`, `citadel.boundedPathQueue`, `witherreincarnated.skipIdleWitherScans`
 
 ## 1.1.0
 
