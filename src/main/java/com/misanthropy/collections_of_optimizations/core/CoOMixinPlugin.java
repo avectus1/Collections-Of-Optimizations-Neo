@@ -158,7 +158,21 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_CONFLICTS = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"emi_loot_fix"}),
-            Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla"}),
+            Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla", "c2me_opts_accel_opencl"}),
+            // C2ME's OpenCL acceleration module compiles the noise router and biome lookup for the GPU and runs the
+            // noise and biome stages itself; these patches reshape the same density graph / climate tree and stopped
+            // worlds from loading next to it, and gain nothing there anyway.
+            Map.entry("vanilla.MixinNoiseChunkDensityReuse", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinHolderHolderReuse", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinNoiseChunkSurfaceShare", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinNoiseColumnCellReuse", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinNoiseBasedChunkGeneratorColumnHeights", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinNoiseBasedChunkGeneratorBeardifier", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinClimateRTreeFlatSearch", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinClimateRTreeNodeIndex", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinClimateRTreeSort", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinClimateRTreeWeakLast", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinMultiNoiseBiomeLookupCache", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("immersiveweathering.MixinAreaCheck", new String[]{"iwt"}),
             Map.entry("immersiveweathering.MixinBlockGrowthHandler", new String[]{"iwt"}),
             // Valkyrien Skies and Sable (Create Aeronautics) overwrite BlockGetter#clip to hit ships / sub-levels;
