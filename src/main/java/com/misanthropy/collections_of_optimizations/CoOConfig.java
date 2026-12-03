@@ -68,6 +68,8 @@ public final class CoOConfig {
     public static boolean subtleeffectsSharedBiome = true;
     public static boolean alexsmobsLeakGuard = true;
     public static boolean citadelLeakGuard = true;
+    public static boolean citadelTrackingOnlyBroadcast = true;
+    public static boolean citadelBoundedPathQueue = true;
     public static boolean alexscavesCaveMapRelease = true;
     public static boolean xaeroSlimeSeedsLeakGuard = true;
     public static boolean morequesttypesBufferSweep = true;
@@ -1156,6 +1158,12 @@ public final class CoOConfig {
         gate(builder
                 .comment("Draw Citadel model boxes (Alex's Mobs, Alex's Caves and every other Citadel model) through Embeddium's bulk vertex writer, the same path Embeddium gives vanilla models. Stock allocates a vector per quad and per vertex and pushes every vertex through the per-vertex BufferBuilder path, which is several times slower and much slower again with a shader pack.")
                 .define("fastModelRender", true), v -> citadelFastModelRender = v);
+        gate(builder
+                .comment("Send Citadel's mob animation updates only to the players that can see the mob, instead of to every player on the server. A player who does not have the mob loaded ignored them anyway. Also for Citadel UP. Server.")
+                .define("trackingOnlyBroadcast", true), v -> citadelTrackingOnlyBroadcast = v);
+        gate(builder
+                .comment("Cap Citadel's pathfinding queue at 256 waiting jobs. Stock lets it grow without limit when many Alex's Mobs and Alex's Caves mobs ask for paths at once, so the paths that finally arrive are minutes old. A mob whose job is refused simply asks again later. Also for Citadel UP. Server.")
+                .define("boundedPathQueue", true), v -> citadelBoundedPathQueue = v);
         builder.pop();
 
         builder.comment("Create patches.").push("create");

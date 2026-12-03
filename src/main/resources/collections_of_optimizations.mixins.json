@@ -264,7 +264,13 @@
     "vanilla.MixinItemEntityIdle",
     "vanilla.MixinExperienceOrbIdle",
     "vanilla.MixinAbstractArrowIdle",
-    "vanilla.MixinArmorStandIdle"
+    "vanilla.MixinArmorStandIdle",
+    "citadel.MixinCitadelTrackedBroadcast",
+    "citadel.MixinCitadelPathBoundedQueue",
+    "citadel.MixinCitadelPathResultBounded",
+    "citadelup.MixinUpCitadelTrackedBroadcast",
+    "citadelup.MixinUpCitadelPathBoundedQueue",
+    "citadelup.MixinUpCitadelPathResultBounded"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",
