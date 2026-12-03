@@ -16,8 +16,6 @@
     "alexscaves.MixinACSkipDisabledCaveBiomes",
     "alexscaves.MixinAlexsCavesCollideEntities",
     "alexscaves.MixinMagnetUtilSingleQuery",
-    "alexsmobs.AMWorldDataLeakAccessor",
-    "alexsmobs.AlexsMobsLeakAccessor",
     "alexsmobs.MixinAMWorldData",
     "alexsmobs.MixinRhinocerosStrollGoal",
     "alexsmobs.RhinocerosTrustAccessor",
