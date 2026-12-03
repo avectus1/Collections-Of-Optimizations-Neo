@@ -270,7 +270,11 @@
     "citadelup.MixinUpCitadelPathBoundedQueue",
     "citadelup.MixinUpCitadelPathResultBounded",
     "witherreincarnated.MixinWrWitherTracking",
-    "witherreincarnated.MixinWrAvoidWitherGate"
+    "witherreincarnated.MixinWrAvoidWitherGate",
+    "fdbosses.MixinFdBossesTracking",
+    "fdbosses.MixinFdBossesArenaProtection",
+    "fdbosses.MixinFdBossesKineticFieldCollision",
+    "fdbosses.MixinFdBossesPhaseSphere"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",
@@ -454,7 +458,8 @@
     "vanilla.MixinRenderLayerCutoutReplay",
     "vanilla.MixinVillagerLayerModelReplay",
     "witherreincarnated.MixinWrMusicScan",
-    "witherreincarnated.MixinWrGlowScan"
+    "witherreincarnated.MixinWrGlowScan",
+    "fdbosses.MixinFdBossesHellscapeSky"
   ],
   "injectors": {
     "defaultRequire": 0

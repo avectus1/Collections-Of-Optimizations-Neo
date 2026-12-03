@@ -65,6 +65,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("citadel", "citadel"),
             Map.entry("citadelup", "citadel"),
             Map.entry("witherreincarnated", "witherreincarnated"),
+            Map.entry("fdbosses", "fdbosses"),
             Map.entry("copycats", "copycats"),
             Map.entry("corpse", "corpse"),
             Map.entry("create", "create"),

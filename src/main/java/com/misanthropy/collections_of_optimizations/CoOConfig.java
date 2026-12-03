@@ -71,6 +71,10 @@ public final class CoOConfig {
     public static boolean citadelTrackingOnlyBroadcast = true;
     public static boolean citadelBoundedPathQueue = true;
     public static boolean witherreincarnatedSkipIdleWitherScans = true;
+    public static boolean fdbossesSkipArenaProtectionScan = true;
+    public static boolean fdbossesSkipKineticFieldCollision = true;
+    public static boolean fdbossesSkipHellscapeSkyScan = true;
+    public static boolean fdbossesLocalOnlyPhaseSphereTick = true;
     public static boolean alexscavesCaveMapRelease = true;
     public static boolean xaeroSlimeSeedsLeakGuard = true;
     public static boolean morequesttypesBufferSweep = true;
@@ -861,10 +865,6 @@ public final class CoOConfig {
     public static boolean goetycataclysmFixWantLootingCheck = true;
     public static boolean goetycataclysmLeanNecromancerSummonCheck = true;
 
-    public static boolean fdbossesSkipArenaProtectionScan = true;
-    public static boolean fdbossesSkipKineticFieldCollision = true;
-    public static boolean fdbossesSkipHellscapeSkyScan = true;
-    public static boolean fdbossesLocalOnlyPhaseSphereTick = true;
 
     public static int cnbCactemFollowElderScanInterval = 10;
     public static int cnbCactemBecomeElderScanInterval = 20;
@@ -1165,6 +1165,21 @@ public final class CoOConfig {
         gate(builder
                 .comment("Cap Citadel's pathfinding queue at 256 waiting jobs. Stock lets it grow without limit when many Alex's Mobs and Alex's Caves mobs ask for paths at once, so the paths that finally arrive are minutes old. A mob whose job is refused simply asks again later. Also for Citadel UP. Server.")
                 .define("boundedPathQueue", true), v -> citadelBoundedPathQueue = v);
+        builder.pop();
+
+        builder.comment("Qliphoth Awakening patches.").push("fdbosses");
+        gate(builder
+                .comment("Skip the arena protection sweep while no boss spawner is loaded. Qliphoth Awakening listens to every block break, every block placement and every explosion on the server, and the first thing each of those listeners does is ask the world for every boss spawner in a 200 block cube. With no spawner loaded there is no arena to protect. Server.")
+                .define("skipArenaProtectionScan", true), v -> fdbossesSkipArenaProtectionScan = v);
+        gate(builder
+                .comment("Skip the Chesed kinetic field collision query while no kinetic field is loaded. The mod hooks the vanilla entity collision routine and, for every player and every thrown ender pearl, asks the world for every kinetic field around it each time it moves.")
+                .define("skipKineticFieldCollision", true), v -> fdbossesSkipKineticFieldCollision = v);
+        gate(builder
+                .comment("Skip the hellscape sky scan while no boss spawner is loaded on the client. Every client tick between dusk and dawn the mod asks the client world for every Malkuth boss spawner in a sixty block cube around you, only to decide whether the red sky shows. Client.")
+                .define("skipHellscapeSkyScan", true), v -> fdbossesSkipHellscapeSkyScan = v);
+        gate(builder
+                .comment("Only run the client half of the Phase Sphere tick for your own player. The mod hooks the vanilla player tick, which runs for every player the client knows about, and its client half works on one global flag and counter that belong to your own player, so other players using it could change them. Client.")
+                .define("localOnlyPhaseSphereTick", true), v -> fdbossesLocalOnlyPhaseSphereTick = v);
         builder.pop();
 
         builder.comment("Wither Reincarnated patches.").push("witherreincarnated");
