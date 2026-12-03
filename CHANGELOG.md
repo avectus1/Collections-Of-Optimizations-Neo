@@ -9,6 +9,9 @@ By avectus1
 - C2ME OpenCL Acceleration module: CoO's noise and biome patches turn themselves off next to it, so worlds load again
 - Create Aeronautics / Sable: the dry raycast patch turns itself off with Sable, so the Creative Wand (and other raycasts) can grab sub-level structures again
 
+### New compatibility
+- Citadel UP: the Citadel model rendering, model animator leak fix and guide book leak fix now also work with Citadel UP (it moves Citadel to a different package)
+
 ## 1.1.0
 
 Changes since 1.0.5.
