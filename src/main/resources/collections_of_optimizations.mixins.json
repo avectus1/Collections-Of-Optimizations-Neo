@@ -270,7 +270,9 @@
     "citadel.MixinCitadelPathResultBounded",
     "citadelup.MixinUpCitadelTrackedBroadcast",
     "citadelup.MixinUpCitadelPathBoundedQueue",
-    "citadelup.MixinUpCitadelPathResultBounded"
+    "citadelup.MixinUpCitadelPathResultBounded",
+    "witherreincarnated.MixinWrWitherTracking",
+    "witherreincarnated.MixinWrAvoidWitherGate"
   ],
   "client": [
     "snowrealmagic.MixinBetterCombatSwingThroughSnow",
@@ -452,7 +454,9 @@
     "vanilla.MixinSpriteLoaderParallelMips",
     "vanilla.MixinDebugScreenTextCache",
     "vanilla.MixinRenderLayerCutoutReplay",
-    "vanilla.MixinVillagerLayerModelReplay"
+    "vanilla.MixinVillagerLayerModelReplay",
+    "witherreincarnated.MixinWrMusicScan",
+    "witherreincarnated.MixinWrGlowScan"
   ],
   "injectors": {
     "defaultRequire": 0
