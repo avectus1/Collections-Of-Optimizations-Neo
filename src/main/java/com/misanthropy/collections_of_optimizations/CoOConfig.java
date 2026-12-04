@@ -410,6 +410,7 @@ public final class CoOConfig {
     public static boolean terrablenderLazyNamespaceRules = true;
     public static boolean vanillaSkipIrrelevantFireScan = true;
     public static boolean vanillaDryRaycast = true;
+    public static boolean vanillaTrimUnreachableLeaves = true;
     public static boolean vanillaParallelMipmaps = true;
     public static int vanillaDebugScreenRefreshMs = 100;
     public static boolean vanillaReplayVillagerLayers = true;
@@ -2085,6 +2086,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("Raycasts that ignore fluids, such as mob line of sight, arrows and explosion exposure, no longer read the fluid in every block they cross. That fluid could never stop the ray, so every hit is the same. Rays that can hit fluids run exactly as before. Turn it off for stock behaviour.")
                 .define("dryRaycast", true), v -> vanillaDryRaycast = v);
+        gate(builder
+                .comment("Trees whose canopy is wider than the leaf range, such as the acacia from Bigger Vanilla Trees, leave leaves more than 6 blocks from any log. Those leaves decay right after the tree generates, even though the tree is still there. Remove them when the tree is placed instead. Server.")
+                .define("trimUnreachableLeaves", true), v -> vanillaTrimUnreachableLeaves = v);
         gate(builder
                 .comment("Build the mipmaps of the block, item and other atlas sprites on several threads. The game builds them for a whole atlas one sprite after another in a single task while the loading screen waits, which is several seconds of one core with a big pack. Each sprite is still mipmapped exactly as before and the textures come out bit for bit the same, only different sprites are handled at the same time. Client.")
                 .define("parallelMipmaps", true), v -> vanillaParallelMipmaps = v);

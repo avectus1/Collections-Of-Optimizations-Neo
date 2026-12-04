@@ -211,6 +211,7 @@
     "vanilla.MixinServerLevelDoorResync",
     "vanilla.MixinLevelChunkPostProcessingRelease",
     "vanilla.MixinLevelDryRaycast",
+    "vanilla.MixinTreeFeatureTrimLeaves",
     "vanilla.MixinLevelTicksBlockedContainers",
     "vanilla.MixinMobSunBurnWetCheck",
     "vanilla.MixinMultiNoiseBiomeLookupCache",

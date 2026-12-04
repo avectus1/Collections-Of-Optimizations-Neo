@@ -2,7 +2,12 @@
 
 By avectus1
 
-## Next
+## 1.1.2
+
+### Fixes
+- Leaves that end up more than 6 blocks from any log when a tree generates are removed right away instead of decaying on trees that are still standing (seen with the bigger acacia from Bigger Vanilla Trees). New option: `vanilla.trimUnreachableLeaves`
+
+## 1.1.1
 
 ### Fixes
 - Fixed a crash when creating or leaving a world with Citadel (Unofficial Port), the Citadel used by Rats and the Alex's ports. Its guide book cache field is spelled differently from official Citadel; both are handled now
