@@ -5,6 +5,9 @@
   "plugin": "com.misanthropy.collections_of_optimizations.core.CoOMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "vanilla.MixinPalettedContainerDataCopy",
+    "vanilla.MixinPalettedContainerGetAll",
+    "byepregen.MixinFastBlockPredicateOptimizer",
     "guardvillagers.MixinGuardWorldgenVariant",
     "eeeabsmobs.MixinEeeabsPlatformServerStrip",
     "adastra.MixinAdAstraData",
@@ -283,6 +286,15 @@
     "fdbosses.MixinFdBossesPhaseSphere"
   ],
   "client": [
+    "xaeroworldmap.MixinMapTileChunkRefreshTime",
+    "xaeroworldmap.MixinMapWriterRefreshPace",
+    "xaeroworldmap.MixinMapWriterRenderDistance",
+    "xaeroworldmap.MixinMapWriterSkipBudget",
+    "xaeroworldmap.MixinXaeroWorldMapCoreDirtyChunks",
+    "vanilla.MixinChunkLightDirtyOnce",
+    "vanilla.MixinClientLevelLightPollBudget",
+    "citadel.MixinCitadelFluidRenderEvent",
+    "geckolib.MixinGeckoKeyframeShare",
     "alexscaves.CaveMapRendererAccessor",
     "alexscaves.MixinBiomeSamplerTickCache",
     "alexscaves.MixinCaveMapRendererRelease",

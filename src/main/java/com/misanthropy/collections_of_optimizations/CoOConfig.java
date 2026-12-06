@@ -58,6 +58,17 @@ public final class CoOConfig {
     public static boolean undergardenScintlingGooCheck = true;
     public static boolean undergardenMuncherGriefing = true;
     public static boolean undergardenSkipCleanInfectionSync = true;
+    public static boolean xaeroworldmapMarkOnlyChangedChunk = true;
+    public static int xaeroworldmapTileRefreshMillis = 1500;
+    public static int xaeroworldmapSkippedChunksPerMilli = 16;
+    public static boolean xaeroworldmapWriteWithinRenderDistance = true;
+    public static boolean vanillaMarkLoadedChunkOnce = true;
+    public static boolean vanillaBudgetLightPolls = true;
+    public static boolean vanillaCopyPalettesByEntry = true;
+    public static boolean vanillaListPaletteWithMask = true;
+    public static boolean geckolibShareAnimationData = true;
+    public static boolean citadelSkipNonLavaFluidRenderEvent = true;
+    public static boolean byepregenDirectSectionLookup = true;
     public static boolean spelunkerySharedCellularSearch = true;
     public static boolean spelunkeryStripeLookupMemo = true;
     public static boolean perceptionTrailColors = true;
@@ -1169,6 +1180,8 @@ public final class CoOConfig {
         gate(builder
                 .comment("Cap Citadel's pathfinding queue at 256 waiting jobs. Stock lets it grow without limit when many Alex's Mobs and Alex's Caves mobs ask for paths at once, so the paths that finally arrive are minutes old. A mob whose job is refused simply asks again later. Also for Citadel UP. Server.")
                 .define("boundedPathQueue", true), v -> citadelBoundedPathQueue = v);
+        gate(builder.comment("Citadel posts an event through the whole event bus every time the chunk builder asks which render layer a fluid goes in, once per water block meshed. Post it only for the fluids a listener can change: none when nobody listens, only lava when only Alex's Mobs listens (it only changes lava, with Lava Vision). With any other listener it is posted for every fluid as before. Client.")
+                .define("skipNonLavaFluidRenderEvent", true), v -> citadelSkipNonLavaFluidRenderEvent = v);
         builder.pop();
 
         builder.comment("Qliphoth Awakening patches.").push("fdbosses");
@@ -1287,6 +1300,14 @@ public final class CoOConfig {
         gate(builder
                 .comment("Open Xaero's World Map reflected fields once instead of paying the access check on every read. Stock reads the per-chunk clean flag through an unopened Field for every chunk it writes, and toggles setAccessible on and off around every scheduled task queue read.")
                 .define("openReflectedFields", true), v -> xaeroworldmapOpenReflectedFields = v);
+        gate(builder.comment("A block change, a light update or a chunk loading or unloading made the map redraw that chunk and all eight around it on the render thread. The map does not read across chunk borders, so only the chunk that changed is redrawn. Looks the same. Client.")
+                .define("markOnlyChangedChunk", true), v -> xaeroworldmapMarkOnlyChangedChunk = v);
+        gate(builder.comment("Every chunk that changes made the map work out the colour of all 4096 pixels of its 4x4 chunk square again on the render thread. A square that keeps changing is redrawn at most this often, in milliseconds, so freshly explored land can take that long to show up. 0 redraws on every change like stock. Client.")
+                .defineInRange("tileRefreshMillis", 1500, 0, 10000), 0, v -> xaeroworldmapTileRefreshMillis = v);
+        gate(builder.comment("How many already mapped chunks the map writer may walk past per millisecond. Stock keeps walking through every loaded chunk until it finds one to update or has used its share of the frame, so with a large loaded area it always takes that share, even standing still. 0 keeps stock. Ignored while the world map screen is open. Client.")
+                .defineInRange("skippedChunksPerMilli", 16, 0, 10000), 0, v -> xaeroworldmapSkippedChunksPerMilli = v);
+        gate(builder.comment("Only write chunks inside your render distance into the world map. In singleplayer Xaero maps everything the game keeps loaded, so with far terrain mods (CheapRD and the like) the writer walks a much bigger area. Ignored while the world map screen is open. Client.")
+                .define("writeWithinRenderDistance", true), v -> xaeroworldmapWriteWithinRenderDistance = v);
         builder.pop();
 
         builder.comment("FancyMenu patches.").push("fancymenu");
@@ -2149,6 +2170,14 @@ public final class CoOConfig {
         gate(builder
                 .comment("Structure placement keeps asking the world generator how high the ground is at a column, and every answer builds a small slice of terrain over the full world height, which costs one to four milliseconds. The same column is often asked again, from a different worker thread or for another structure. With this on, each world generator remembers the last 32768 answers for its seed and height range and returns them instead of building the slice again. The answer only depends on the generator, the seed, the column and the height range, so it is the same number. Turn it off for stock behaviour.")
                 .define("shareColumnHeights", true), v -> vanillaShareColumnHeights = v);
+        gate(builder.comment("A chunk arriving from the server asked for the same sections around it to be redrawn about 1600 times, once for every section of sky light, block light and blocks. Ask once per section. Looks the same. Client.")
+                .define("markLoadedChunkOnce", true), v -> vanillaMarkLoadedChunkOnce = v);
+        gate(builder.comment("Vanilla turns on the light of a tenth of the waiting chunks every frame, and of all of them at once when a thousand are waiting, which at a high render distance is the biggest stall while chunks stream in. Keep that share but stop when the frame's small time budget runs out; after a few short frames in a row the full share runs again. Same light, spread over more frames. Client.")
+                .define("budgetLightPolls", true), v -> vanillaBudgetLightPolls = v);
+        gate(builder.comment("Move a chunk section to a bigger palette by translating each palette entry once instead of looking up all 4096 values one by one. Same palette and same values. With Bye Pregen this only affects biome palettes, it keeps block palettes its own way.")
+                .define("copyPalettesByEntry", true), v -> vanillaCopyPalettesByEntry = v);
+        gate(builder.comment("List the distinct values of a chunk section with a bit mask instead of filling a growing set for every entry. Same values in the same order. With Bye Pregen this only affects biome palettes.")
+                .define("listPaletteWithMask", true), v -> vanillaListPaletteWithMask = v);
         builder.pop();
 
         builder.comment("Easy Villagers patches.").push("easyvillagers");
@@ -2764,6 +2793,8 @@ public final class CoOConfig {
                 .define("fastCubeWrite", true), v -> geckolibFastCubeWrite = v);
         gate(builder.comment("Remember which bone each name points to per model instead of searching the whole bone tree every time a mod asks for one. Same bones.")
                 .define("cacheBoneLookup", true), v -> geckolibCacheBoneLookup = v);
+        gate(builder.comment("GeckoLib reads every keyframe of every animation file into three keyframe objects, each with its own empty easing list, even when they repeat ones already loaded. Keep one copy of each equal keyframe. GeckoLib already shares the numbers inside them. Client.")
+                .define("shareAnimationData", true), v -> geckolibShareAnimationData = v);
         builder.pop();
 
         builder.comment("The Undergarden patches.").push("undergarden");
@@ -2775,6 +2806,11 @@ public final class CoOConfig {
                 .define("muncherRespectsMobGriefing", true), v -> undergardenMuncherGriefing = v);
         gate(builder.comment("Every living entity sends its Utheric infection to nearby players once a second, even at zero. Stop repeating the zero once it has been sent; any infection is still sent every second.")
                 .define("skipCleanInfectionSync", true), v -> undergardenSkipCleanInfectionSync = v);
+        builder.pop();
+
+        builder.comment("Bye Pregen patches.").push("byepregen");
+        gate(builder.comment("Read the chunk section a feature check needs through the generation region class instead of through the interface Bye Pregen adds to it. Interface checks are slow on a class many mods add interfaces to, worse with many generation threads. Same section.")
+                .define("directSectionLookup", true), v -> byepregenDirectSectionLookup = v);
         builder.pop();
 
         builder.comment("Spelunkery patches.").push("spelunkery");

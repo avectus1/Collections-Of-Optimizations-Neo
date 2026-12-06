@@ -286,6 +286,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
     /** CoO mixins that target another mod's mixin handler through MixinSquared's @MixinSquared:Handler selector. */
     private static final Set<String> NEEDS_MIXIN_SQUARED = Set.of(
             "cataclysm.MixinCataclysmArmPoseEvent",
+            "citadel.MixinCitadelFluidRenderEvent",
             "alexscaves.MixinACSkipDisabledCaveBiomes",
             "alexscaves.MixinAlexsCavesCollideEntities",
             "subtleeffects.MixinSeCoveredLava",
