@@ -172,6 +172,8 @@
     "terrablender.MixinAreaThreadLocalCache",
     "terrablender.MixinNamespacedRule",
     "terrablender.SurfaceContextAccessor",
+    "spelunkery.MixinSpelunkeryCellularShared",
+    "spelunkery.MixinSpelunkeryStripeLookups",
     "undergarden.MixinUgInfectionSyncOnChange",
     "undergarden.MixinUgLivingInfectionState",
     "undergarden.MixinUgMuncherGriefing",

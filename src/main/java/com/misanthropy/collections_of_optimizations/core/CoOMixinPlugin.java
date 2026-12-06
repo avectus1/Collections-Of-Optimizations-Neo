@@ -124,6 +124,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("guardvillagers", "guardvillagers"),
             Map.entry("subtleeffects", "subtle_effects"),
             Map.entry("undergarden", "undergarden"),
+            Map.entry("spelunkery", "spelunkery"),
             Map.entry("perception", "perception"),
             Map.entry("geckolib", "geckolib"),
             Map.entry("mowziesmobs", "mowziesmobs"),
