@@ -2,10 +2,9 @@
 
 By avectus1
 
-## 1.1.2
+## 1.1.3
 
 ### Fixes
-- Leaves that end up more than 6 blocks from any log when a tree generates are removed right away instead of decaying on trees that are still standing (seen with the bigger acacia from Bigger Vanilla Trees). New option: `vanilla.trimUnreachableLeaves`
 - Dropped items, orbs, arrows and armor stands whose class could not be inspected (a missing optional class, for example) are never put to sleep now; before, they were treated as plain vanilla ones (from Collections of Optimizations for Forge)
 - TerraBlender: the area cache now goes through TerraBlender's own lookup on a miss instead of calling its transformer directly, so anything else hooked into it still runs (from Collections of Optimizations for Forge)
 
@@ -19,6 +18,11 @@ By avectus1
 - Bye Pregen: feature checks read their chunk section through the generation region class instead of an interface check. New option: `byepregen.directSectionLookup`
 - Citadel: its fluid render layer event is no longer posted for every water block the chunk builder meshes. With no listener it is skipped, and with only Alex's Mobs listening it is posted for lava only (the only fluid it changes). Any other listener keeps the stock behaviour. LighterCitadel does not touch this event. New option: `citadel.skipNonLavaFluidRenderEvent`
 - GeckoLib: equal keyframes of the loaded animations share one object instead of three new ones each (GeckoLib already shares the numbers in them). Less memory. New option: `geckolib.shareAnimationData`
+
+## 1.1.2
+
+### Fixes
+- Leaves that end up more than 6 blocks from any log when a tree generates are removed right away instead of decaying on trees that are still standing (seen with the bigger acacia from Bigger Vanilla Trees). New option: `vanilla.trimUnreachableLeaves`
 
 ## 1.1.1
 
