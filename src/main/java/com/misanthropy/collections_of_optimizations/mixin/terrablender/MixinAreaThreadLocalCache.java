@@ -1,5 +1,7 @@
 package com.misanthropy.collections_of_optimizations.mixin.terrablender;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.misanthropy.collections_of_optimizations.CoOConfig;
 import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.world.level.ChunkPos;
@@ -10,7 +12,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import terrablender.worldgen.noise.Area;
 import terrablender.worldgen.noise.PixelTransformer;
 
@@ -22,10 +23,6 @@ public abstract class MixinAreaThreadLocalCache {
     @Shadow
     @Final
     private int mask;
-
-    @Shadow
-    @Final
-    private PixelTransformer operator;
 
     @Unique
     private ThreadLocal<long[]> coo$slots;
@@ -40,21 +37,21 @@ public abstract class MixinAreaThreadLocalCache {
         });
     }
 
-    @Inject(method = "get(II)I", at = @At("HEAD"), cancellable = true, require = 0)
-    private void coo$threadLocalGet(int x, int z, CallbackInfoReturnable<Integer> cir) {
+    @WrapMethod(method = "get(II)I", require = 0)
+    private int coo$threadLocalGet(int x, int z, Operation<Integer> original) {
         if (!CoOConfig.terrablenderThreadLocalAreaCache || this.coo$slots == null) {
-            return;
+            return original.call(x, z);
         }
         long key = ChunkPos.asLong(x, z);
         int idx = ((int) HashCommon.mix(key) & this.mask) * 2;
         long[] slots = this.coo$slots.get();
         if (slots[idx] == key) {
-            cir.setReturnValue((int) slots[idx + 1]);
-            return;
+            return (int) slots[idx + 1];
         }
-        int value = this.operator.apply(x, z);
+        // go through Area.get itself on a miss, so anything else hooked into it still runs
+        int value = original.call(x, z);
         slots[idx] = key;
         slots[idx + 1] = value;
-        cir.setReturnValue(value);
+        return value;
     }
 }

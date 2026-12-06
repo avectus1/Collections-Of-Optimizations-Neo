@@ -23,9 +23,13 @@ public final class MobCapLimitMemo {
     }
 
     public static int get(MobCategory category) {
+        return memo(category, category::getMaxInstancesPerChunk);
+    }
+
+    public static int memo(MobCategory category, java.util.function.Supplier<Integer> compute) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) {
-            return category.getMaxInstancesPerChunk();
+            return compute.get();
         }
         if (owner != Thread.currentThread()) {
             owner = Thread.currentThread();
@@ -36,7 +40,7 @@ public final class MobCapLimitMemo {
         if (TICKS[i] == tick) {
             return VALUES[i];
         }
-        int v = category.getMaxInstancesPerChunk();
+        int v = compute.get();
         VALUES[i] = v;
         TICKS[i] = tick;
         return v;

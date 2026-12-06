@@ -57,6 +57,7 @@ public final class CoOConfig {
     public static boolean undergardenRepelPaletteCheck = true;
     public static boolean undergardenScintlingGooCheck = true;
     public static boolean undergardenMuncherGriefing = true;
+    public static boolean undergardenSkipCleanInfectionSync = true;
     public static boolean perceptionTrailColors = true;
     public static boolean shouldersurfingPatternMemo = true;
     public static boolean subtleeffectsTickerRemoval = true;
@@ -2770,6 +2771,8 @@ public final class CoOConfig {
                 .define("scintlingGooCheck", true), v -> undergardenScintlingGooCheck = v);
         gate(builder.comment("Fix: Munchers ignore the mobGriefing rule when bumping into blocks sideways. Make them respect it.")
                 .define("muncherRespectsMobGriefing", true), v -> undergardenMuncherGriefing = v);
+        gate(builder.comment("Every living entity sends its Utheric infection to nearby players once a second, even at zero. Stop repeating the zero once it has been sent; any infection is still sent every second.")
+                .define("skipCleanInfectionSync", true), v -> undergardenSkipCleanInfectionSync = v);
         builder.pop();
 
         builder.comment("Perception patches (client).").push("perception");

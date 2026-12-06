@@ -76,8 +76,11 @@ public final class IdleEntities {
         try {
             Method method = type.getDeclaredMethod(name, params);
             return !method.isBridge() && !method.isSynthetic();
-        } catch (NoSuchMethodException | NoClassDefFoundError | SecurityException e) {
+        } catch (NoSuchMethodException e) {
             return false;
+        } catch (RuntimeException | LinkageError e) {
+            // could not look: treat it as its own logic and never put it to sleep
+            return true;
         }
     }
 

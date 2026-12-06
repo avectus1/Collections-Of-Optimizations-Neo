@@ -6,6 +6,12 @@ By avectus1
 
 ### Fixes
 - Leaves that end up more than 6 blocks from any log when a tree generates are removed right away instead of decaying on trees that are still standing (seen with the bigger acacia from Bigger Vanilla Trees). New option: `vanilla.trimUnreachableLeaves`
+- Dropped items, orbs, arrows and armor stands whose class could not be inspected (a missing optional class, for example) are never put to sleep now; before, they were treated as plain vanilla ones (from Collections of Optimizations for Forge)
+- TerraBlender: the area cache now goes through TerraBlender's own lookup on a miss instead of calling its transformer directly, so anything else hooked into it still runs (from Collections of Optimizations for Forge)
+
+### Performance
+- The Undergarden: every living entity in every dimension sent its Utheric infection to nearby players once a second, even when it had never been infected. Once a "no infection" update has gone out for a mob, the repeats are skipped; any infection is still sent every second like before. New option: `undergarden.skipCleanInfectionSync`
+- Majrusz's Difficulty: the per-tick mob cap memo now covers every caller, not only vanilla's (ServerCore's spawn check still dispatched a Majrusz's event per chunk and category)
 
 ## 1.1.1
 
