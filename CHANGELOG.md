@@ -9,6 +9,7 @@ By avectus1
 - TerraBlender: the area cache now goes through TerraBlender's own lookup on a miss instead of calling its transformer directly, so anything else hooked into it still runs (from Collections of Optimizations for Forge)
 
 ### Performance
+- Lighter jar (about 950 KB instead of 1.07 MB): shorter descriptions for the on/off options in the config file, unused classes removed, and local variable names left out of the compiled classes (line numbers stay, so crash reports still point at the right line)
 - The Undergarden: every living entity in every dimension sent its Utheric infection to nearby players once a second, even when it had never been infected. Once a "no infection" update has gone out for a mob, the repeats are skipped; any infection is still sent every second like before. New option: `undergarden.skipCleanInfectionSync`
 - Majrusz's Difficulty: the per-tick mob cap memo now covers every caller, not only vanilla's (ServerCore's spawn check still dispatched a Majrusz's event per chunk and category)
 - Spelunkery: stone stripes (the biggest world generation cost in its profile) read two cellular noises at the same point for every underground stone block, and both ran the same cell search. The search now runs once and the second noise reuses it; the biome list and block tag checks also reuse their last answer while the biome or block stays the same. Same stripes, checked block by block against a world generated without the patch. New options: `spelunkery.sharedCellularSearch`, `spelunkery.stripeLookupMemo`

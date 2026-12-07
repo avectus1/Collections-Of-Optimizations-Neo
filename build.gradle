@@ -133,6 +133,8 @@ tasks.named('processResources', ProcessResources).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // keep line numbers for crash reports, drop local variable names
+    options.compilerArgs += ['-g:source,lines']
 }
 
 idea {
