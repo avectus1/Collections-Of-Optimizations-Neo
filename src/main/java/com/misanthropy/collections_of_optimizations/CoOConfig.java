@@ -123,6 +123,13 @@ public final class CoOConfig {
     public static boolean alltheleaksSkipServerStopGc = true;
     public static boolean alltheleaksLazyLeakSummary = true;
     public static boolean alexscavesSkipDisabledBiomeHook = true;
+    public static boolean alexscavesSkipUnlistedDimensionHook = true;
+    public static boolean vanillaSkipEmptyOutlineOverlay = true;
+    public static boolean vanillaPrepareLanguage = true;
+    public static boolean vanillaGeodeNoiseBound = true;
+    public static boolean mowzieShareChamberColumns = true;
+    public static boolean vanillaSkipDeclinedFireworkSpark = true;
+    public static boolean vanillaKeepOptionsOnLoadError = true;
     public static boolean alexscavesSkipDeadCaveMaps = true;
     public static boolean alexscavesRadiumEntityCollisions = true;
     public static boolean alexscavesBiomeSampleTickCache = true;
@@ -1766,6 +1773,8 @@ public final class CoOConfig {
         gate(builder
                 .comment("Find nearby attracting and repelling magnets with one point of interest search instead of two for every magnetic entity on every tick. Server.")
                 .define("singleMagnetQuery", true), v -> alexscavesSingleMagnetQuery = v);
+        gate(builder.comment("Skip Alex's Caves' cave biome check in dimensions none of its cave biomes are allowed in (Alex's Caves samples the climate there and then throws the result away). Same world.")
+                .define("skipUnlistedDimensionHook", true), v -> alexscavesSkipUnlistedDimensionHook = v);
         builder.pop();
 
         builder.comment("Architectury API patches.").push("architectury");
@@ -2102,6 +2111,16 @@ public final class CoOConfig {
                 .define("copyPalettesByEntry", true), v -> vanillaCopyPalettesByEntry = v);
         gate(builder.comment("List the distinct values of a chunk section with a bit mask instead of filling a growing set for every entry.")
                 .define("listPaletteWithMask", true), v -> vanillaListPaletteWithMask = v);
+        gate(builder.comment("Don't copy the glowing outline layer onto the screen when nothing was drawn into it since it was cleared. Never skips while an Iris shader pack is on. Client.")
+                .define("skipEmptyOutlineOverlay", true), v -> vanillaSkipEmptyOutlineOverlay = v);
+        gate(builder.comment("Read the language files on a background thread as soon as a resource reload starts, instead of on the main thread at the end of it. Faster startup and F3+T. Client.")
+                .define("prepareLanguage", true), v -> vanillaPrepareLanguage = v);
+        gate(builder.comment("Skip the geode noise lookup for blocks that cannot reach the geode's outer layer even with the highest possible noise. Same geodes.")
+                .define("geodeNoiseBound", true), v -> vanillaGeodeNoiseBound = v);
+        gate(builder.comment("Skip a firework spark when a particle mod declines it, instead of crashing. Client.")
+                .define("skipDeclinedFireworkSpark", true), v -> vanillaSkipDeclinedFireworkSpark = v);
+        gate(builder.comment("Don't save options.txt when mod loading failed, so the key binds of mods that did not load are not lost. Client.")
+                .define("keepOptionsOnLoadError", true), v -> vanillaKeepOptionsOnLoadError = v);
         builder.pop();
 
         builder.comment("Easy Villagers patches.").push("easyvillagers");
@@ -2684,6 +2703,8 @@ public final class CoOConfig {
                 .define("idleEntityData", true), v -> mowziesmobsIdleEntityData = v);
         gate(builder.comment("Build Mowzie's glow and solar flare render types once per texture instead of every frame, so drawing can stay batched.")
                 .define("renderTypeCache", true), v -> mowziesmobsRenderTypeCache = v);
+        gate(builder.comment("Read each terrain column once while looking for a Wroughtnaut chamber spot instead of rebuilding about 2000 of them. Same chambers.")
+                .define("shareChamberColumns", true), v -> mowzieShareChamberColumns = v);
         builder.pop();
 
         builder.comment("GeckoLib patches. These leave alone the parts GeckoLib Better FPS already changes.").push("geckolib");

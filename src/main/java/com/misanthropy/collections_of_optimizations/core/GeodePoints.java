@@ -6,45 +6,63 @@ import java.util.LinkedList;
 import java.util.NoSuchElementException;
 
 public final class GeodePoints<E> extends LinkedList<E> {
-   private Object[] items = new Object[16];
-   private int count;
-   private final GeodePoints<E>.Cursor cursor = new GeodePoints.Cursor();
+    private static final ThreadLocal<GeodePoints<?>> CENTERS = new ThreadLocal<>();
 
-   @Override
-   public boolean add(E element) {
-      if (this.count == this.items.length) {
-         this.items = Arrays.copyOf(this.items, this.count * 2);
-      }
+    public double outer;
+    private Object[] items = new Object[16];
+    private int count;
+    private final Cursor cursor = new Cursor();
 
-      this.items[this.count++] = element;
-      return super.add(element);
-   }
+    public static <E> GeodePoints<E> startCenters() {
+        GeodePoints<E> points = new GeodePoints<>();
+        CENTERS.set(points);
+        return points;
+    }
 
-   @Override
-   public Iterator<E> iterator() {
-      if (this.count != this.size()) {
-         return super.iterator();
-      } else {
-         this.cursor.index = 0;
-         return this.cursor;
-      }
-   }
+    @SuppressWarnings("unchecked")
+    public static <E> GeodePoints<E> centers() {
+        return (GeodePoints<E>) CENTERS.get();
+    }
 
-   private final class Cursor implements Iterator<E> {
-      int index;
+    @Override
+    public boolean add(E element) {
+        if (this.count == this.items.length) {
+            this.items = Arrays.copyOf(this.items, this.count * 2);
+        }
+        this.items[this.count++] = element;
+        return super.add(element);
+    }
 
-      @Override
-      public boolean hasNext() {
-         return this.index < GeodePoints.this.count;
-      }
+    @Override
+    @SuppressWarnings("unchecked")
+    public E get(int index) {
+        return this.count == this.size() && index < this.count ? (E) this.items[index] : super.get(index);
+    }
 
-      @Override
-      public E next() {
-         if (this.index >= GeodePoints.this.count) {
-            throw new NoSuchElementException();
-         } else {
-            return (E)GeodePoints.this.items[this.index++];
-         }
-      }
-   }
+    @Override
+    public Iterator<E> iterator() {
+        if (this.count != this.size()) {
+            return super.iterator();
+        }
+        this.cursor.index = 0;
+        return this.cursor;
+    }
+
+    private final class Cursor implements Iterator<E> {
+        int index;
+
+        @Override
+        public boolean hasNext() {
+            return this.index < GeodePoints.this.count;
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public E next() {
+            if (this.index >= GeodePoints.this.count) {
+                throw new NoSuchElementException();
+            }
+            return (E) GeodePoints.this.items[this.index++];
+        }
+    }
 }

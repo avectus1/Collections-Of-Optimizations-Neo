@@ -2,6 +2,19 @@
 
 By avectus1
 
+## 1.1.4
+
+### Fixes
+- A firework spark that a particle mod declines is skipped instead of crashing the game. New option: `vanilla.skipDeclinedFireworkSpark`
+- options.txt is not saved when mod loading failed, so the key binds of the mods that did not load are kept. New option: `vanilla.keepOptionsOnLoadError`
+
+### Performance
+- Alex's Caves: its cave biome check is skipped in dimensions none of its cave biomes are allowed in (it sampled the climate there and then threw the result away). New option: `alexscaves.skipUnlistedDimensionHook`
+- The glowing outline layer is no longer copied over the whole screen every frame when nothing glows. Never skipped while an Iris shader pack is on. New option: `vanilla.skipEmptyOutlineOverlay`
+- Language files are read on a background thread while the rest of a resource reload runs. Faster startup and F3+T. New option: `vanilla.prepareLanguage`
+- Geodes skip the noise lookup for blocks that cannot reach the outer layer anyway. Same geodes. New option: `vanilla.geodeNoiseBound`
+- Mowzie's Mobs: looking for a Wroughtnaut chamber spot reads each terrain column once instead of rebuilding about 2000 of them. New option: `mowziesmobs.shareChamberColumns`
+
 ## 1.1.3
 
 ### Fixes
