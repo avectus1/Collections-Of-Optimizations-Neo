@@ -403,6 +403,19 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             if ("citadelup".equals(group) && !modHasClass("citadel", "com/citadel/Citadel.class")) {
                 return false;
             }
+            // Patches that hook into another mod's own mixin need that mixin to be registered; some unofficial ports
+            // ship the class but leave it out of their mixin config (Citadel's 1.21.1 port keeps only 3 of 16).
+            String[] method = NEEDS_METHOD.get(remainder);
+            if (method != null && !modClassHasMethod(method[0], method[1], method[2])) {
+                return false;
+            }
+            String[] needs = NEEDS_MOD_MIXIN.get(remainder);
+            if (needs != null && !modRegistersMixin(needs[0], needs[1])) {
+                if (WARNED_GROUPS.add("modmixin:" + remainder)) {
+                    LOGGER.info("Skipping {}: {} does not register its {} mixin", remainder, needs[0], needs[1]);
+                }
+                return false;
+            }
             Integer minMajor = GROUP_MIN_MAJOR.get(group);
             if (modId != null && minMajor != null && majorVersion(modId) < minMajor) {
                 if (WARNED_GROUPS.add(group)) {
@@ -536,6 +549,84 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             }
         }
         return false;
+    }
+
+    // CoO mixin -> {mod id, class file, method name} it targets, for mods whose ports renamed or moved the method
+    private static final Map<String, String[]> NEEDS_METHOD = Map.of(
+            "alexsmobs.MixinAlexsMobsServerEvents", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn"},
+            "alexsmobs.MixinAlexsMobsServerEventsJoin", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityJoinLevel"}
+    );
+
+    private static final Map<String, Boolean> METHOD_CACHE = new HashMap<>();
+
+    /** Whether a class in the mod's jar declares a method with this name. */
+    private static synchronized boolean modClassHasMethod(String modId, String classFile, String methodName) {
+        return METHOD_CACHE.computeIfAbsent(modId + "|" + classFile + "|" + methodName, key -> {
+            try {
+                ModFileInfo modFile = LoadingModList.get().getModFileById(modId);
+                if (modFile == null) {
+                    return false;
+                }
+                java.nio.file.Path path = modFile.getFile().findResource(classFile);
+                if (!java.nio.file.Files.exists(path)) {
+                    return false;
+                }
+                org.objectweb.asm.ClassReader reader = new org.objectweb.asm.ClassReader(java.nio.file.Files.readAllBytes(path));
+                boolean[] found = {false};
+                reader.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                    @Override
+                    public org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+                        if (name.equals(methodName)) {
+                            found[0] = true;
+                        }
+                        return null;
+                    }
+                }, org.objectweb.asm.ClassReader.SKIP_CODE);
+                return found[0];
+            } catch (Throwable throwable) {
+                return false;
+            }
+        });
+    }
+
+    // CoO mixin -> {mod id, simple name of that mod's mixin it depends on}
+    private static final Map<String, String[]> NEEDS_MOD_MIXIN = Map.of(
+            "citadel.MixinCitadelTickRateNoResend", new String[]{"citadel", "MinecraftServerMixin"},
+            "citadel.MixinCitadelFluidRenderEvent", new String[]{"citadel", "ItemBlockRenderTypesMixin"},
+            "alexscaves.MixinACSkipDisabledCaveBiomes", new String[]{"alexscaves", "MultiNoiseBiomeSourceMixin"},
+            "alexscaves.MixinAlexsCavesCollideEntities", new String[]{"alexscaves", "EntityMixin"}
+    );
+
+    private static final Map<String, Boolean> MOD_MIXIN_CACHE = new HashMap<>();
+
+    /** Whether one of the mod's mixin configs lists this mixin. True when the configs cannot be read. */
+    private static synchronized boolean modRegistersMixin(String modId, String mixinName) {
+        return MOD_MIXIN_CACHE.computeIfAbsent(modId + "|" + mixinName, key -> {
+            try {
+                ModFileInfo modFile = LoadingModList.get().getModFileById(modId);
+                if (modFile == null) {
+                    return true;
+                }
+                java.nio.file.Path root = modFile.getFile().findResource("");
+                boolean sawConfig = false;
+                try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.list(root)) {
+                    for (java.nio.file.Path file : (Iterable<java.nio.file.Path>) files::iterator) {
+                        String name = file.getFileName().toString();
+                        if (!name.endsWith(".json") || !name.contains("mixins")) {
+                            continue;
+                        }
+                        sawConfig = true;
+                        String text = java.nio.file.Files.readString(file);
+                        if (text.contains("\"" + mixinName + "\"") || text.contains("." + mixinName + "\"")) {
+                            return true;
+                        }
+                    }
+                }
+                return !sawConfig;
+            } catch (Throwable throwable) {
+                return true;
+            }
+        });
     }
 
     private static final Map<String, Boolean> CLASS_CACHE = new HashMap<>();

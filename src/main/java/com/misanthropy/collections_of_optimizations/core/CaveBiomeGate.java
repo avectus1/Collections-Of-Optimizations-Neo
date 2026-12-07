@@ -33,7 +33,8 @@ public final class CaveBiomeGate {
             } catch (Throwable t) {
                 names = null;
             }
-            if (names == null) {
+            // the unofficial port lets a biome with no dimension list generate in every dimension
+            if (names == null || names.isEmpty()) {
                 known = false;
                 break;
             }
