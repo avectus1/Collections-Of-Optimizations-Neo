@@ -2,6 +2,11 @@
 
 By avectus1
 
+## 1.1.6
+
+### Fixes
+- Works with Alex's Mobs Continued. Before, the world crashed as soon as a mob spawned ("Exception ticking world", `ci` is null), because Continued turned Alex's Mobs' event handlers from static methods into instance methods. CoO now checks which kind the installed Alex's Mobs uses and applies the matching patch
+
 ## 1.1.5
 
 ### Fixes

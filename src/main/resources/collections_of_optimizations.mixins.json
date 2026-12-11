@@ -28,6 +28,7 @@
     "alexsmobs.RhinocerosTrustAccessor",
     "alexsmobs.MixinAMWorldDataOverworldKey",
     "alexsmobs.MixinAlexsMobsServerEvents",
+    "alexsmobs.MixinAlexsMobsServerEventsInstance",
     "alexsmobs.MixinAlexsMobsServerEventsJoin",
     "alexsmobs.MixinCrowAvoidPumpkinsPrecheck",
     "alexsmobs.MixinCrowCircleCropsPrecheck",

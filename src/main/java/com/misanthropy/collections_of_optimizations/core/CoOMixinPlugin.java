@@ -406,7 +406,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             // Patches that hook into another mod's own mixin need that mixin to be registered; some unofficial ports
             // ship the class but leave it out of their mixin config (Citadel's 1.21.1 port keeps only 3 of 16).
             String[] method = NEEDS_METHOD.get(remainder);
-            if (method != null && !modClassHasMethod(method[0], method[1], method[2])) {
+            if (method != null && !modClassHasMethod(method[0], method[1], method[2], method[3])) {
                 return false;
             }
             String[] needs = NEEDS_MOD_MIXIN.get(remainder);
@@ -551,17 +551,19 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
         return false;
     }
 
-    // CoO mixin -> {mod id, class file, method name} it targets, for mods whose ports renamed or moved the method
+    // CoO mixin -> {mod id, class file, method name, "static"/"instance"/"any"} it targets, for mods whose ports
+    // renamed the method or changed whether it is static
     private static final Map<String, String[]> NEEDS_METHOD = Map.of(
-            "alexsmobs.MixinAlexsMobsServerEvents", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn"},
-            "alexsmobs.MixinAlexsMobsServerEventsJoin", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityJoinLevel"}
+            "alexsmobs.MixinAlexsMobsServerEvents", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn", "static"},
+            "alexsmobs.MixinAlexsMobsServerEventsInstance", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn", "instance"},
+            "alexsmobs.MixinAlexsMobsServerEventsJoin", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityJoinLevel", "static"}
     );
 
     private static final Map<String, Boolean> METHOD_CACHE = new HashMap<>();
 
-    /** Whether a class in the mod's jar declares a method with this name. */
-    private static synchronized boolean modClassHasMethod(String modId, String classFile, String methodName) {
-        return METHOD_CACHE.computeIfAbsent(modId + "|" + classFile + "|" + methodName, key -> {
+    /** Whether a class in the mod's jar declares a method with this name (and static-ness, unless "any"). */
+    private static synchronized boolean modClassHasMethod(String modId, String classFile, String methodName, String kind) {
+        return METHOD_CACHE.computeIfAbsent(modId + "|" + classFile + "|" + methodName + "|" + kind, key -> {
             try {
                 ModFileInfo modFile = LoadingModList.get().getModFileById(modId);
                 if (modFile == null) {
@@ -576,7 +578,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
                 reader.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
                     @Override
                     public org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
-                        if (name.equals(methodName)) {
+                        boolean isStatic = (access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0;
+                        if (name.equals(methodName) && ("any".equals(kind) || isStatic == "static".equals(kind))) {
                             found[0] = true;
                         }
                         return null;
