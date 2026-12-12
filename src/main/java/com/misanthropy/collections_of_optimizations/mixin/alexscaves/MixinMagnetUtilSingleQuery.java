@@ -1,6 +1,5 @@
 package com.misanthropy.collections_of_optimizations.mixin.alexscaves;
 
-import com.github.alexmodguy.alexscaves.server.block.poi.ACPOIRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -8,7 +7,9 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.misanthropy.collections_of_optimizations.CoOConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
@@ -22,6 +23,12 @@ import java.util.stream.Stream;
 
 @Mixin(value = MagnetUtil.class, remap = false)
 public abstract class MixinMagnetUtilSingleQuery {
+
+    // looked up by id: Alex's Caves Continued keeps these POI types in a Supplier instead of a DeferredHolder
+    private static final ResourceKey<PoiType> COO$ATTRACT = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
+            ResourceLocation.fromNamespaceAndPath("alexscaves", "attracting_magnets"));
+    private static final ResourceKey<PoiType> COO$REPEL = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
+            ResourceLocation.fromNamespaceAndPath("alexscaves", "repelling_magnets"));
 
     @WrapOperation(
             method = "tickMagnetism",
@@ -37,8 +44,8 @@ public abstract class MixinMagnetUtilSingleQuery {
         if (!CoOConfig.alexscavesSingleMagnetQuery) {
             return original.call(pos, level, range);
         }
-        ResourceKey<PoiType> attractKey = ACPOIRegistry.ATTRACTING_MAGNETS.getKey();
-        ResourceKey<PoiType> repelKey = ACPOIRegistry.REPELLING_MAGNETS.getKey();
+        ResourceKey<PoiType> attractKey = COO$ATTRACT;
+        ResourceKey<PoiType> repelKey = COO$REPEL;
         List<BlockPos> attracting = new ArrayList<>();
         List<BlockPos> repels = new ArrayList<>();
         level.getPoiManager()
