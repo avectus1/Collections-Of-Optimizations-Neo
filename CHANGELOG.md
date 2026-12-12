@@ -2,16 +2,12 @@
 
 By avectus1
 
-## 1.1.6
-
-### Fixes
-- Works with Alex's Mobs Continued. Before, the world crashed as soon as a mob spawned ("Exception ticking world", `ci` is null), because Continued turned Alex's Mobs' event handlers from static methods into instance methods. CoO now checks which kind the installed Alex's Mobs uses and applies the matching patch
-
 ## 1.1.5
 
 ### Fixes
 - Works with the unofficial ports of Alex's Mobs, Alex's Caves and Citadel by Raguto. Before, the game crashed on startup with Alex's Mobs (Unofficial Port), because it adds its mob goals when a mob joins the level instead of when it spawns, and with Citadel (Unofficial Port), which leaves most of its own mixins out of its config. Patches that hook into another mod's mixin are now only applied when that mod registers it
 - Alex's Caves: the unlisted dimension skip turns itself off when a cave biome has an empty dimension list, which the unofficial port reads as every dimension. Also checked against Dimensions of Alex's Caves (Unofficial Port): its dimensions are not in Alex's Caves' lists, so Alex's Caves changes nothing there either way
+- Works with Alex's Mobs Continued. Before, the world crashed as soon as a mob spawned ("Exception ticking world", `ci` is null), because Continued turned Alex's Mobs' event handlers from static methods into instance methods. CoO now checks which kind the installed Alex's Mobs uses and applies the matching patch
 
 ## 1.1.4
 
