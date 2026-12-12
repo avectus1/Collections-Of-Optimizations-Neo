@@ -292,6 +292,7 @@
     "fdbosses.MixinFdBossesPhaseSphere"
   ],
   "client": [
+    "vanilla.MixinBossOverlayNoFog",
     "vanilla.MixinRenderTargetOutlineWatch",
     "vanilla.MixinLevelRendererOutlineSkip",
     "vanilla.MixinLanguagePrefetchStart",

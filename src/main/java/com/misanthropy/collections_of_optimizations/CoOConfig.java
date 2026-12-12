@@ -125,6 +125,7 @@ public final class CoOConfig {
     public static boolean alexscavesSkipDisabledBiomeHook = true;
     public static boolean alexscavesSkipUnlistedDimensionHook = true;
     public static boolean vanillaSkipEmptyOutlineOverlay = true;
+    public static boolean vanillaNoBossFog = false;
     public static boolean vanillaPrepareLanguage = true;
     public static boolean vanillaGeodeNoiseBound = true;
     public static boolean mowzieShareChamberColumns = true;
@@ -1092,6 +1093,10 @@ public final class CoOConfig {
 
     private static void gate(ModConfigSpec.DoubleValue value, double disabled, DoubleConsumer sink) {
         BAKERS.add(() -> sink.accept(masterEnabled ? value.get() : disabled));
+    }
+
+    private static void plain(ModConfigSpec.BooleanValue value, BoolSink sink) {
+        BAKERS.add(() -> sink.accept(value.get()));
     }
 
     private static void plain(ModConfigSpec.IntValue value, IntConsumer sink) {
@@ -2113,6 +2118,8 @@ public final class CoOConfig {
                 .define("listPaletteWithMask", true), v -> vanillaListPaletteWithMask = v);
         gate(builder.comment("Don't copy the glowing outline layer onto the screen when nothing was drawn into it since it was cleared. Never skips while an Iris shader pack is on. Client.")
                 .define("skipEmptyOutlineOverlay", true), v -> vanillaSkipEmptyOutlineOverlay = v);
+        plain(builder.comment("Remove the thick fog that boss bars like the Ender Dragon's add to the world (the purple fog in the dragon fight). A look change, not an optimization, so it is off by default and stays as set even with the master switch off. Client.")
+                .define("noBossFog", false), v -> vanillaNoBossFog = v);
         gate(builder.comment("Read the language files on a background thread as soon as a resource reload starts, instead of on the main thread at the end of it. Faster startup and F3+T. Client.")
                 .define("prepareLanguage", true), v -> vanillaPrepareLanguage = v);
         gate(builder.comment("Skip the geode noise lookup for blocks that cannot reach the geode's outer layer even with the highest possible noise. Same geodes.")
