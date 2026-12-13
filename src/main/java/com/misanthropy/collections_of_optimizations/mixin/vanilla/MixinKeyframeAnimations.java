@@ -25,6 +25,11 @@ public abstract class MixinKeyframeAnimations {
     @Inject(method = "animate", at = @At("HEAD"), cancellable = true, require = 0)
     private static void coo$leanAnimate(HierarchicalModel<?> model, AnimationDefinition definition, long accumulatedTime,
                                         float scale, Vector3f target, CallbackInfo ci) {
+        if (CoOConfig.vanillaSkipFadedKeyframeAnimations && Math.abs(scale) < 1.0E-6F && coo$onlyAdditive(definition)) {
+            // every channel adds its value times this weight, so a weight of zero changes nothing
+            ci.cancel();
+            return;
+        }
         if (!CoOConfig.vanillaLeanKeyframeAnimation) {
             return;
         }
@@ -74,5 +79,36 @@ public abstract class MixinKeyframeAnimations {
                 channel.target().apply(bone, target);
             }
         }
+    }
+
+    private static final Map<AnimationDefinition, Boolean> COO$ADDITIVE =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+
+    /** Whether every channel only moves, turns or scales its bone by an amount that scales with the weight. */
+    private static boolean coo$onlyAdditive(AnimationDefinition definition) {
+        Boolean known = COO$ADDITIVE.get(definition);
+        if (known != null) {
+            return known;
+        }
+        boolean additive = true;
+        outer:
+        for (List<AnimationChannel> channels : definition.boneAnimations().values()) {
+            for (AnimationChannel channel : channels) {
+                AnimationChannel.Target t = channel.target();
+                if (t != AnimationChannel.Targets.POSITION && t != AnimationChannel.Targets.ROTATION && t != AnimationChannel.Targets.SCALE) {
+                    additive = false;
+                    break outer;
+                }
+                for (Keyframe keyframe : channel.keyframes()) {
+                    AnimationChannel.Interpolation interpolation = keyframe.interpolation();
+                    if (interpolation != AnimationChannel.Interpolations.LINEAR && interpolation != AnimationChannel.Interpolations.CATMULLROM) {
+                        additive = false;
+                        break outer;
+                    }
+                }
+            }
+        }
+        COO$ADDITIVE.put(definition, additive);
+        return additive;
     }
 }

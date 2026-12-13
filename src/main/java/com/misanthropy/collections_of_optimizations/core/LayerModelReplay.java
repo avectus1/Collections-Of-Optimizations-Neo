@@ -22,6 +22,7 @@ import java.util.Set;
  * remembered as not replayable. Render thread only. Ported from Collections of Optimizations 6.0.12.
  */
 public final class LayerModelReplay implements VertexConsumer, VertexBufferWriter {
+    private static final boolean ETF_LOADED = net.neoforged.fml.ModList.get().isLoaded("entity_texture_features");
     private static final LayerModelReplay RECORDER = new LayerModelReplay();
     private static final Set<Class<?>> UNREPLAYABLE = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Matrix4f POSE = new Matrix4f();
@@ -56,6 +57,11 @@ public final class LayerModelReplay implements VertexConsumer, VertexBufferWrite
         entity = null;
     }
 
+    /** Forget the recording, so the next pass draws for real (the model changed between passes). */
+    public static void invalidate() {
+        recorded = false;
+    }
+
     public static void end() {
         active = false;
         recorded = false;
@@ -70,7 +76,7 @@ public final class LayerModelReplay implements VertexConsumer, VertexBufferWrite
             return false;
         }
         VertexBufferWriter target = VertexBufferWriter.tryOf(consumer);
-        if (target == null || UNREPLAYABLE.contains(layerModel.getClass())) {
+        if (target == null || UNREPLAYABLE.contains(layerModel.getClass()) || ETF_LOADED && EtfOverlay.overlaid(consumer)) {
             return false;
         }
         PoseStack.Pose pose = poseStack.last();

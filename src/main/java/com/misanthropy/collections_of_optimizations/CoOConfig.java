@@ -703,6 +703,7 @@ public final class CoOConfig {
     public static boolean vanillaDisableFlyingKick = true;
     public static boolean vanillaCacheModelPartLookups = true;
     public static boolean vanillaLeanKeyframeAnimation = true;
+    public static boolean vanillaSkipFadedKeyframeAnimations = true;
     public static boolean vanillaUniformSectionLookup = true;
     public static boolean vanillaClientDoorHalfSync = true;
     public static boolean vanillaServerDoorResync = true;
@@ -2022,6 +2023,8 @@ public final class CoOConfig {
         gate(builder
                 .comment("Run keyframe animations with plain loops. Vanilla allocates two capturing lambdas per animated bone and one more per animation channel, every entity every frame, which is a large part of the garbage the render thread produces.")
                 .define("leanKeyframeAnimation", true), v -> vanillaLeanKeyframeAnimation = v);
+        gate(builder.comment("Skip keyframe animations whose weight has faded to nothing. Keyframe mobs run their walk animation every frame scaled by how fast they move, so a standing mob still runs it at zero weight, and mods that blend idle or sleep animations do the same. Only animations that just move, turn or scale bones are skipped, since those change nothing at zero weight. Client. Ported from Collections of Optimizations 6.0.19.")
+                .define("skipFadedKeyframeAnimations", true), v -> vanillaSkipFadedKeyframeAnimations = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
