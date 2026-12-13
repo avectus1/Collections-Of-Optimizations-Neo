@@ -120,6 +120,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("gnetum", "gnetum"),
             Map.entry("flywheel", "flywheel"),
             Map.entry("byepregen", "byepregen"),
+            Map.entry("swinginglanterns", "swinginglanterns"),
             Map.entry("ironslib", "irons_lib"),
             Map.entry("guardvillagers", "guardvillagers"),
             Map.entry("subtleeffects", "subtle_effects"),
@@ -212,6 +213,11 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_REQUIRES = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"lootjs"}),
+            Map.entry("swinginglanterns.MixinSodiumMeshingLanternLod", new String[]{"sodium"}),
+            Map.entry("swinginglanterns.MixinLanternRenderHelperLod", new String[]{"sodium"}),
+            Map.entry("swinginglanterns.MixinLanternChainHelperLod", new String[]{"sodium"}),
+            Map.entry("swinginglanterns.MixinSwingingLanternRendererLod", new String[]{"sodium"}),
+            Map.entry("swinginglanterns.MixinLevelRendererLanternCamera", new String[]{"sodium"}),
             Map.entry("geckolib.MixinGeckoRendererFastCube", new String[]{"sodium"}),
             Map.entry("snowrealmagic.MixinBetterCombatSwingThroughSnow", new String[]{"bettercombat"}),
             Map.entry("obscuretooltips.MixinLodestoneTooltipIconParticles", new String[]{"lodestone"}),

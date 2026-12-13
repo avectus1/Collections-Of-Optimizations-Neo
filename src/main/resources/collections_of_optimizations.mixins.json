@@ -292,6 +292,11 @@
     "fdbosses.MixinFdBossesPhaseSphere"
   ],
   "client": [
+    "swinginglanterns.MixinLanternChainHelperLod",
+    "swinginglanterns.MixinLanternRenderHelperLod",
+    "swinginglanterns.MixinLevelRendererLanternCamera",
+    "swinginglanterns.MixinSodiumMeshingLanternLod",
+    "swinginglanterns.MixinSwingingLanternRendererLod",
     "vanilla.MixinBossOverlayNoFog",
     "vanilla.MixinRenderTargetOutlineWatch",
     "vanilla.MixinLevelRendererOutlineSkip",

@@ -69,6 +69,7 @@ public final class CoOConfig {
     public static boolean geckolibShareAnimationData = true;
     public static boolean citadelSkipNonLavaFluidRenderEvent = true;
     public static boolean byepregenDirectSectionLookup = true;
+    public static int swinginglanternsStaticBeyond = 48;
     public static boolean spelunkerySharedCellularSearch = true;
     public static boolean spelunkeryStripeLookupMemo = true;
     public static boolean perceptionTrailColors = true;
@@ -2736,6 +2737,11 @@ public final class CoOConfig {
                 .define("muncherRespectsMobGriefing", true), v -> undergardenMuncherGriefing = v);
         gate(builder.comment("Every living entity sends its Utheric infection to nearby players once a second, even at zero.")
                 .define("skipCleanInfectionSync", true), v -> undergardenSkipCleanInfectionSync = v);
+        builder.pop();
+
+        builder.comment("Swinging Lanterns patches. Need Sodium.").push("swinginglanterns");
+        gate(builder.comment("Blocks (measured flat, ignoring height) beyond which hanging lanterns stop swinging and are drawn as plain blocks in the chunk mesh. Swinging Lanterns draws every hanging lantern one by one each frame up to the edge of the render distance, where the swing can't be seen. Lanterns crossing this distance rebuild their chunk section once. 0 keeps every lantern swinging.")
+                .defineInRange("staticBeyond", 48, 0, 512), 0, v -> swinginglanternsStaticBeyond = v);
         builder.pop();
 
         builder.comment("Bye Pregen patches.").push("byepregen");

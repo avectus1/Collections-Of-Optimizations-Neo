@@ -13,6 +13,9 @@ By avectus1
 ### New option
 - `vanilla.noBossFog` (off by default): removes the thick purple fog that the Ender Dragon's boss bar adds during the fight. Client side. A look change, so the master switch doesn't turn it off
 
+### Swinging Lanterns (with Sodium)
+- Hanging lanterns farther than `swinginglanterns.staticBeyond` blocks (48 by default, measured flat) stop swinging and go back into the chunk mesh as plain blocks. Swinging Lanterns draws every hanging lantern one by one each frame out to the edge of the render distance; with 400 lanterns in view the time spent drawing them went from about 45 to 8 ms per second. A lantern crossing the line rebuilds its chunk section once. 0 keeps every lantern swinging
+
 ## 1.1.4
 
 ### Fixes
