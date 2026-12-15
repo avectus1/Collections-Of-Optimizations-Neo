@@ -195,6 +195,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("vanilla.MixinServerLevelStructureState", new String[]{"modernfix"}),
 
             Map.entry("vanilla.MixinItemEntityRenderer", new String[]{"flerovium"}),
+            // Unium redirects the same Set#contains in Holder.Reference#is with its own faster tag check
+            Map.entry("vanilla.MixinHolderReferenceTagNumbers", new String[]{"unium"}),
 
             Map.entry("geckolib.MixinAnimationProcessorPoseHold", new String[]{"geckolib_animation_optimizer"}),
 
