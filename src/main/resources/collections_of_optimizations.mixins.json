@@ -293,7 +293,10 @@
     "fdbosses.MixinFdBossesArenaProtection",
     "fdbosses.MixinFdBossesKineticFieldCollision",
     "fdbosses.MixinFdBossesPhaseSphere",
-    "vanilla.MixinChunkSerializerStateTags"
+    "vanilla.MixinChunkSerializerStateTags",
+    "lithostitched.MixinInjectorRegionOnDemand",
+    "vanilla.MixinRegionFileDeflateLevel",
+    "byepregen.MixinChunkSavingDeflateLevel"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",

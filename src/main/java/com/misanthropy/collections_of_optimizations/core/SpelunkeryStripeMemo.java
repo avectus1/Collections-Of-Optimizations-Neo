@@ -14,4 +14,9 @@ public final class SpelunkeryStripeMemo {
     public HolderSet<Block> setB;
     public BlockState stateB;
     public boolean inB;
+    public Object quartChunk;
+    public int quartX;
+    public int quartY;
+    public int quartZ;
+    public Object quartBiome;
 }

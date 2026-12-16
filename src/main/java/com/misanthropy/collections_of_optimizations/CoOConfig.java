@@ -72,6 +72,7 @@ public final class CoOConfig {
     public static int swinginglanternsStaticBeyond = 48;
     public static boolean spelunkerySharedCellularSearch = true;
     public static boolean spelunkeryStripeLookupMemo = true;
+    public static boolean spelunkeryStripeQuartBiome = true;
     public static boolean perceptionTrailColors = true;
     public static boolean shouldersurfingPatternMemo = true;
     public static boolean subtleeffectsTickerRemoval = true;
@@ -410,6 +411,7 @@ public final class CoOConfig {
     public static boolean lithostitchedFastTemplateShuffle = true;
     public static boolean lithostitchedCacheBiomeModifierList = true;
     public static boolean lithostitchedReuseSampledDensity = true;
+    public static boolean lithostitchedSkipUnusedRegions = true;
     public static boolean lithostitchedIdentityDensityValues = true;
     public static boolean lithostitchedCacheBlockSwapMap = true;
 
@@ -709,6 +711,7 @@ public final class CoOConfig {
     public static boolean vanillaSkipUnusedShaderSamplers = true;
     public static boolean vanillaCacheEntityRenderers = true;
     public static boolean vanillaCacheStateTags = true;
+    public static int vanillaChunkSaveCompressionLevel = -1;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
@@ -2039,6 +2042,8 @@ public final class CoOConfig {
                 .define("cacheEntityRenderers", true), v -> vanillaCacheEntityRenderers = v);
         gate(builder.comment("Chunk saving encodes every palette block state through the block state codec. Keep the tag of each state and save copies of it. Same files. Server.")
                 .define("cacheStateTags", true), v -> vanillaCacheStateTags = v);
+        plain(builder.comment("zlib level for saving chunks (vanilla and Bye Pregen). -1 keeps the default (6). 1 saves about twice as fast with region files about 12% bigger; same format, any tool still opens them. Applies to new saves. Server.")
+                .defineInRange("chunkSaveCompressionLevel", -1, -1, 9), v -> vanillaChunkSaveCompressionLevel = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
@@ -2514,6 +2519,8 @@ public final class CoOConfig {
                 .define("reuseSampledDensity", true), v -> lithostitchedReuseSampledDensity = v);
         gate(builder.comment("Biome injectors share density values within one biome lookup through a map keyed by the density function, and hashing one walks its whole tree. Key them by instance instead. Server, world generation.")
                 .define("identityDensityValues", true), v -> lithostitchedIdentityDensityValues = v);
+        gate(builder.comment("Biome injectors sample the region of every biome cell, but only injectors with a region filter look at it. With none loaded, skip the sample. Server, world generation.")
+                .define("skipUnusedRegions", true), v -> lithostitchedSkipUnusedRegions = v);
         builder.pop();
     
         builder.comment("Chunk Sending patches.").push("chunksending");
@@ -2775,6 +2782,8 @@ public final class CoOConfig {
                 .define("sharedCellularSearch", true), v -> spelunkerySharedCellularSearch = v);
         gate(builder.comment("Stone stripes ask for the biome list and block tags of every block from the bottom of the world to the surface.")
                 .define("stripeLookupMemo", true), v -> spelunkeryStripeLookupMemo = v);
+        gate(builder.comment("Stone stripes read the biome of every block they walk; read it once per 4x4x4 biome cell. Same stripes. Server, world generation.")
+                .define("stripeQuartBiome", true), v -> spelunkeryStripeQuartBiome = v);
         builder.pop();
 
         builder.comment("Perception patches (client).").push("perception");

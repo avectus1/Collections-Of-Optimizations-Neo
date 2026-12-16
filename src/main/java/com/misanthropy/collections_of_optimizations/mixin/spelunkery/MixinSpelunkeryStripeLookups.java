@@ -11,6 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.At;
  * ask whether its biome is in the feature's biome list and whether the block is in one or two block tags. Underground
  * almost every block in a row is the same stone and the biome only changes every few blocks, so remember the last
  * answer for each question within one placement and give it again while the biome or block is the same object.
- * Same answers, so the same stripes.
+ * The biome itself is also read once per 4x4x4 biome cell instead of once per block (the walk goes up a column,
+ * so four blocks in a row share a cell). Same answers, so the same stripes.
  */
 @Mixin(value = BlockStripeFeature.class, remap = false)
 public abstract class MixinSpelunkeryStripeLookups {
@@ -73,5 +75,25 @@ public abstract class MixinSpelunkeryStripeLookups {
             memo.stateB = state;
         }
         return memo.inB;
+    }
+
+    @WrapOperation(method = "place",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/ChunkAccess;getNoiseBiome(III)Lnet/minecraft/core/Holder;"),
+            require = 0)
+    @SuppressWarnings("unchecked")
+    private Holder<?> coo$quartBiome(ChunkAccess chunk, int x, int y, int z, Operation<Holder<?>> original,
+                                     @Share("coo$stripeMemo") LocalRef<SpelunkeryStripeMemo> ref) {
+        if (!CoOConfig.spelunkeryStripeQuartBiome) {
+            return original.call(chunk, x, y, z);
+        }
+        SpelunkeryStripeMemo memo = coo$memo(ref);
+        if (memo.quartBiome == null || memo.quartChunk != chunk || memo.quartX != x || memo.quartY != y || memo.quartZ != z) {
+            memo.quartBiome = original.call(chunk, x, y, z);
+            memo.quartChunk = chunk;
+            memo.quartX = x;
+            memo.quartY = y;
+            memo.quartZ = z;
+        }
+        return (Holder<?>) memo.quartBiome;
     }
 }
