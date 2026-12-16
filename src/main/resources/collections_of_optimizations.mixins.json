@@ -509,7 +509,14 @@
     "xaeroworldmap.MixinXaeroWorldMapCoreChunkCleanField",
     "iris.MixinGraphTranslucencyOrderCache",
     "fzzyconfig.MixinValidatedConditionFrameMemo",
-    "eternalstarlight.MixinESAccessoryUtilEmptyStacks"
+    "eternalstarlight.MixinESAccessoryUtilEmptyStacks",
+    "meshreuse.MixinEntityMeshHolder",
+    "meshreuse.MixinBlockEntityMeshHolder",
+    "meshreuse.MixinLivingEntityRendererLayers",
+    "meshreuse.MixinEntityRenderDispatcherMeshReuse",
+    "meshreuse.MixinBlockEntityRenderDispatcherMeshReuse",
+    "meshreuse.MixinMeshReuseDrawWatch",
+    "meshreuse.MixinRenderTypeMeshReuseFlush"
   ],
   "injectors": {
     "defaultRequire": 0

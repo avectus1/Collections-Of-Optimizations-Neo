@@ -710,6 +710,11 @@ public final class CoOConfig {
     public static boolean vanillaSkipFadedKeyframeAnimations = true;
     public static boolean vanillaSkipUnusedShaderSamplers = true;
     public static boolean vanillaCacheEntityRenderers = true;
+    public static boolean vanillaReuseEntityMeshes = false;
+    public static boolean vanillaReuseBlockEntityMeshes = false;
+    public static int vanillaMeshReuseHz = 0;
+    public static int vanillaBlockEntityMeshReuseHz = 60;
+    public static String vanillaMeshReuseAllow = "";
     public static boolean vanillaCacheStateTags = true;
     public static int vanillaChunkSaveCompressionLevel = -1;
     public static boolean irisCacheTranslucencyOrder = true;
@@ -2040,6 +2045,19 @@ public final class CoOConfig {
                 .define("skipUnusedShaderSamplers", true), v -> vanillaSkipUnusedShaderSamplers = v);
         gate(builder.comment("Remember on each entity which renderer draws it, instead of looking it up in a map several times per entity per frame. A resource reload clears it. Players are left out. Client.")
                 .define("cacheEntityRenderers", true), v -> vanillaCacheEntityRenderers = v);
+        plain(builder.comment("Mesh reuse for entities: when the game runs faster than meshReuseHz, a mob's model is drawn by its renderer once per 1/meshReuseHz of a second and copied (moved with the mob) in between. Only vanilla mobs drawn entirely by vanilla code (plus meshReuseAllow); never players, hurt, dying, leashed, riding or glowing mobs, never with an Iris shader pack, and not at all with Entity Model Features installed. Client.")
+                .define("reuseEntityMeshes", false), v -> vanillaReuseEntityMeshes = v);
+        plain(builder.comment("Mesh reuse for block entities (chests, signs, beds, banners, skulls...): a block entity whose renderer gave the same result twice in a row is copied instead of drawn again until the next check, which happens blockEntityMeshReuseHz times a second. Anything that moves (a chest opening, a banner in the wind) keeps being drawn every frame. Only vanilla block entities with vanilla renderers (plus meshReuseAllow), never with an Iris shader pack. Client.")
+                .define("reuseBlockEntityMeshes", false), v -> vanillaReuseBlockEntityMeshes = v);
+        plain(builder.comment("How many times a second reused entity meshes are drawn for real. 0 = the monitor's refresh rate (no visible difference, only helps above it). Client.")
+                .defineInRange("meshReuseHz", 0, 0, 1000), v -> vanillaMeshReuseHz = v);
+        plain(builder.comment("How many times a second a reused block entity is checked again. A change shows up at most this long late. Client.")
+                .defineInRange("blockEntityMeshReuseHz", 60, 1, 1000), v -> vanillaBlockEntityMeshReuseHz = v);
+        {
+            ModConfigSpec.ConfigValue<String> allowValue = builder.comment("Extra entity or block entity ids for mesh reuse, comma separated (e.g. \"mymod:my_mob, mymod:my_chest\"). Only add renderers that draw nothing but their model each frame. Client.")
+                    .define("meshReuseAllow", "");
+            BAKERS.add(() -> vanillaMeshReuseAllow = allowValue.get());
+        }
         gate(builder.comment("Chunk saving encodes every palette block state through the block state codec. Keep the tag of each state and save copies of it. Same files. Server.")
                 .define("cacheStateTags", true), v -> vanillaCacheStateTags = v);
         plain(builder.comment("zlib level for saving chunks (vanilla and Bye Pregen). -1 keeps the default (6). 1 saves about twice as fast with region files about 12% bigger; same format, any tool still opens them. Applies to new saves. Server.")

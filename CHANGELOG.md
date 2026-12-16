@@ -30,6 +30,12 @@ By avectus1
 - New `vanilla.chunkSaveCompressionLevel` (-1 by default, which keeps the stock level): the zlib level used to save chunks, for vanilla and Bye Pregen. 1 saves about twice as fast and region files are about 12% bigger. Same format, any tool still opens the files
 - Eternal Starlight: armor without accessories skips building a stream each time its accessory layers check a mob, which happens for every humanoid mob in view each frame. New option: `eternalstarlight.skipPlainAccessoryStacks`
 
+### Mesh reuse (off by default)
+- New `vanilla.reuseBlockEntityMeshes`: a block entity (chest, sign, bed, banner, skull, shulker box...) whose renderer gave the same result twice in a row is copied, moved with the camera, instead of drawn again, until it is checked again (`vanilla.blockEntityMeshReuseHz` times a second, 60 by default). Anything that moves, like a chest opening or a banner in the wind, keeps being drawn every frame
+- New `vanilla.reuseEntityMeshes`: when the game runs faster than `vanilla.meshReuseHz` (0 = the monitor's refresh rate), a mob is drawn by its renderer that many times a second and copied in between
+- Safer than the version in Collections of Optimizations for Forge, which tried every renderer and backed out of the ones it caught misbehaving (that broke models like modded dragons). Here only vanilla mobs drawn entirely by vanilla code (renderer, model and every layer) and vanilla block entities with vanilla renderers are taken, plus ids listed in `vanilla.meshReuseAllow`. Never players, hurt, dying, leashed, riding, ridden or glowing mobs, never with an Iris shader pack, and no mobs at all with Entity Model Features installed. A renderer that draws by itself, flushes a batch, writes to anything but a plain buffer or leaves the pose stack changed is not reused
+- Checked vertex by vertex against normal rendering for every vanilla mob and 25 block entity types over 16 frames with the camera moving and turning, with and without Sodium: no differences
+
 ### From Collections of Optimizations 6.0.19
 - Villager outfit replay: a villager whose hat is shown or hidden between outfit passes no longer gets a copied pass with the wrong hat (the mob flickering fixed upstream)
 - Villager outfit replay leaves passes with Entity Texture Features emissive or enchanted textures alone, so their glow isn't lost

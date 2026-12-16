@@ -42,6 +42,7 @@ public final class CollectionsOfOptimizations {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientConfigScreen.register(modContainer);
             ClientTickStamp.register();
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderFrameEvent.Pre event) -> com.misanthropy.collections_of_optimizations.core.MeshReuse.beginFrame());
             CameraShakeScanCache.register();
             ClientLevelRelease.register();
             if (ModList.get().getModContainerById("flywheel").filter(mod -> mod.getModInfo().getVersion().getMajorVersion() >= 1).isPresent()) {
