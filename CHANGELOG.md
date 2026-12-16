@@ -17,6 +17,11 @@ By avectus1
 ### Swinging Lanterns (with Sodium)
 - Hanging lanterns farther than `swinginglanterns.staticBeyond` blocks (48 by default, measured flat) stop swinging and go back into the chunk mesh as plain blocks. Swinging Lanterns draws every hanging lantern one by one each frame out to the edge of the render distance; with 400 lanterns in view the time spent drawing them went from about 45 to 8 ms per second. A lantern crossing the line rebuilds its chunk section once. 0 keeps every lantern swinging
 
+### Performance
+- Entity renderers: each mob keeps the renderer it got last time instead of looking it up in the renderer map every frame. Players are left alone (their skin can change), and the cache is dropped when resource packs reload. New option: `vanilla.cacheEntityRenderers`
+- Shaders: the default textures are no longer set on samplers a shader doesn't have, or set again when they are already there. New option: `vanilla.skipUnusedShaderSamplers`
+- Lithostitched: the `sample_density` placement condition built its density function again for every feature it checked; it now builds it once per world. The biome injector also looks up its density values by object instead of hashing the whole density function each time. Same features and biomes, checked against a world generated without the patch. New options: `lithostitched.reuseSampledDensity`, `lithostitched.identityDensityValues`
+
 ### From Collections of Optimizations 6.0.19
 - Villager outfit replay: a villager whose hat is shown or hidden between outfit passes no longer gets a copied pass with the wrong hat (the mob flickering fixed upstream)
 - Villager outfit replay leaves passes with Entity Texture Features emissive or enchanted textures alone, so their glow isn't lost

@@ -409,6 +409,8 @@ public final class CoOConfig {
 
     public static boolean lithostitchedFastTemplateShuffle = true;
     public static boolean lithostitchedCacheBiomeModifierList = true;
+    public static boolean lithostitchedReuseSampledDensity = true;
+    public static boolean lithostitchedIdentityDensityValues = true;
     public static boolean lithostitchedCacheBlockSwapMap = true;
 
     public static boolean bossesriseNarrowCinematicScan = true;
@@ -704,6 +706,8 @@ public final class CoOConfig {
     public static boolean vanillaCacheModelPartLookups = true;
     public static boolean vanillaLeanKeyframeAnimation = true;
     public static boolean vanillaSkipFadedKeyframeAnimations = true;
+    public static boolean vanillaSkipUnusedShaderSamplers = true;
+    public static boolean vanillaCacheEntityRenderers = true;
     public static boolean vanillaUniformSectionLookup = true;
     public static boolean vanillaClientDoorHalfSync = true;
     public static boolean vanillaServerDoorResync = true;
@@ -2025,6 +2029,10 @@ public final class CoOConfig {
                 .define("leanKeyframeAnimation", true), v -> vanillaLeanKeyframeAnimation = v);
         gate(builder.comment("Skip keyframe animations whose weight has faded to nothing. Keyframe mobs run their walk animation every frame scaled by how fast they move, so a standing mob still runs it at zero weight, and mods that blend idle or sleep animations do the same. Only animations that just move, turn or scale bones are skipped, since those change nothing at zero weight. Client. Ported from Collections of Optimizations 6.0.19.")
                 .define("skipFadedKeyframeAnimations", true), v -> vanillaSkipFadedKeyframeAnimations = v);
+        gate(builder.comment("Before every draw, vanilla hands all 12 bound textures to the shader by name, though a shader uses one to three. Skip the ones the shader doesn't have or that already hold the same texture. Client.")
+                .define("skipUnusedShaderSamplers", true), v -> vanillaSkipUnusedShaderSamplers = v);
+        gate(builder.comment("Remember on each entity which renderer draws it, instead of looking it up in a map several times per entity per frame. A resource reload clears it. Players are left out. Client.")
+                .define("cacheEntityRenderers", true), v -> vanillaCacheEntityRenderers = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
@@ -2496,6 +2504,10 @@ public final class CoOConfig {
             .define("cacheBlockSwapMap", true),
          v -> lithostitchedCacheBlockSwapMap = v
       );
+        gate(builder.comment("The sample_density placement condition rebuilds its density function, new noises included, for every position it tests. Build it once per world and sample that. Server, world generation.")
+                .define("reuseSampledDensity", true), v -> lithostitchedReuseSampledDensity = v);
+        gate(builder.comment("Biome injectors share density values within one biome lookup through a map keyed by the density function, and hashing one walks its whole tree. Key them by instance instead. Server, world generation.")
+                .define("identityDensityValues", true), v -> lithostitchedIdentityDensityValues = v);
         builder.pop();
     
         builder.comment("Chunk Sending patches.").push("chunksending");
