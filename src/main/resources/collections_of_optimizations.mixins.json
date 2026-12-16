@@ -296,7 +296,10 @@
     "vanilla.MixinChunkSerializerStateTags",
     "lithostitched.MixinInjectorRegionOnDemand",
     "vanilla.MixinRegionFileDeflateLevel",
-    "byepregen.MixinChunkSavingDeflateLevel"
+    "byepregen.MixinChunkSavingDeflateLevel",
+    "vanilla.MixinSurfaceLazyConditionAccess",
+    "vanilla.MixinSurfaceContextAccess",
+    "lithostitched.MixinAllOfSurfaceCondition"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",

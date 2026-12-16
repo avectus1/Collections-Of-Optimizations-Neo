@@ -2,7 +2,7 @@
 
 By avectus1
 
-## 1.1.5
+## 1.2.0
 
 ### Fixes
 - Works with the unofficial ports of Alex's Mobs, Alex's Caves and Citadel by Raguto. Before, the game crashed on startup with Alex's Mobs (Unofficial Port), because it adds its mob goals when a mob joins the level instead of when it spawns, and with Citadel (Unofficial Port), which leaves most of its own mixins out of its config. Patches that hook into another mod's mixin are now only applied when that mod registers it
@@ -27,6 +27,7 @@ By avectus1
 - Chunk saving: each block state in a section's palette is turned into NBT once and then copied, instead of going through the block state codec every time. Lighter autosaves (it showed up under Bye Pregen in profiles). Same saved sections, checked chunk by chunk. New option: `vanilla.cacheStateTags`
 - Spelunkery: stone stripes read the biome once per 4x4x4 biome cell instead of once per block they walk (the biome can only change between cells). Same stripes. New option: `spelunkery.stripeQuartBiome`
 - Lithostitched: biome injectors sampled a region density function for every biome cell, and Lithostitched's own data puts every biome in a region, but the answer is only used by injectors with a region filter. With none loaded the sample is skipped; with any loaded nothing changes. Same biomes, checked with and without region filters. New option: `lithostitched.skipUnusedRegions`
+- Lithostitched: the `all_of` surface condition walks an array instead of an iterator, and when every part of it is one of vanilla's lazy conditions it keeps its answer until the column or block changes, the same way those conditions do. Same surfaces, checked chunk by chunk. New option: `lithostitched.fastAllOf`
 - New `vanilla.chunkSaveCompressionLevel` (-1 by default, which keeps the stock level): the zlib level used to save chunks, for vanilla and Bye Pregen. 1 saves about twice as fast and region files are about 12% bigger. Same format, any tool still opens the files
 - Eternal Starlight: armor without accessories skips building a stream each time its accessory layers check a mob, which happens for every humanoid mob in view each frame. New option: `eternalstarlight.skipPlainAccessoryStacks`
 

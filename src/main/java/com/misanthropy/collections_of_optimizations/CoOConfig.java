@@ -412,6 +412,7 @@ public final class CoOConfig {
     public static boolean lithostitchedCacheBiomeModifierList = true;
     public static boolean lithostitchedReuseSampledDensity = true;
     public static boolean lithostitchedSkipUnusedRegions = true;
+    public static boolean lithostitchedFastAllOf = true;
     public static boolean lithostitchedIdentityDensityValues = true;
     public static boolean lithostitchedCacheBlockSwapMap = true;
 
@@ -2539,6 +2540,8 @@ public final class CoOConfig {
                 .define("identityDensityValues", true), v -> lithostitchedIdentityDensityValues = v);
         gate(builder.comment("Biome injectors sample the region of every biome cell, but only injectors with a region filter look at it. With none loaded, skip the sample. Server, world generation.")
                 .define("skipUnusedRegions", true), v -> lithostitchedSkipUnusedRegions = v);
+        gate(builder.comment("The all_of surface condition walks an array, and when all its parts are vanilla lazy conditions it keeps its answer until the column or block changes. Same surfaces. Server, world generation.")
+                .define("fastAllOf", true), v -> lithostitchedFastAllOf = v);
         builder.pop();
     
         builder.comment("Chunk Sending patches.").push("chunksending");
