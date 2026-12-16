@@ -708,6 +708,10 @@ public final class CoOConfig {
     public static boolean vanillaSkipFadedKeyframeAnimations = true;
     public static boolean vanillaSkipUnusedShaderSamplers = true;
     public static boolean vanillaCacheEntityRenderers = true;
+    public static boolean vanillaCacheStateTags = true;
+    public static boolean irisCacheTranslucencyOrder = true;
+    public static boolean fzzyconfigFrameConditionMemo = true;
+    public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
     public static boolean vanillaUniformSectionLookup = true;
     public static boolean vanillaClientDoorHalfSync = true;
     public static boolean vanillaServerDoorResync = true;
@@ -2033,6 +2037,8 @@ public final class CoOConfig {
                 .define("skipUnusedShaderSamplers", true), v -> vanillaSkipUnusedShaderSamplers = v);
         gate(builder.comment("Remember on each entity which renderer draws it, instead of looking it up in a map several times per entity per frame. A resource reload clears it. Players are left out. Client.")
                 .define("cacheEntityRenderers", true), v -> vanillaCacheEntityRenderers = v);
+        gate(builder.comment("Chunk saving encodes every palette block state through the block state codec. Keep the tag of each state and save copies of it. Same files. Server.")
+                .define("cacheStateTags", true), v -> vanillaCacheStateTags = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
@@ -2779,6 +2785,21 @@ public final class CoOConfig {
         builder.comment("Shoulder Surfing adaptive crosshair (client).").push("shouldersurfing_patterns");
         gate(builder.comment("Compile each adaptive crosshair item pattern and parse each item property id once, instead of on every check.")
                 .define("patternMemo", true), v -> shouldersurfingPatternMemo = v);
+        builder.pop();
+
+        builder.comment("Iris patches (client).").push("iris");
+        gate(builder.comment("Reuse last frame's order of translucent entity layers while the layers drawn and their order of use are the same. Same order.")
+                .define("cacheTranslucencyOrder", true), v -> irisCacheTranslucencyOrder = v);
+        builder.pop();
+
+        builder.comment("fzzy_config patches (client).").push("fzzyconfig");
+        gate(builder.comment("Conditional settings (Subtle Effects uses many) run all their conditions on every read. On the render thread keep the answer for the rest of the frame.")
+                .define("frameConditionMemo", true), v -> fzzyconfigFrameConditionMemo = v);
+        builder.pop();
+
+        builder.comment("Eternal Starlight patches.").push("eternalstarlight");
+        gate(builder.comment("Its accessory layers ask every humanoid mob's armor for accessories each frame. Armor without the accessories component gets its empty answer without building a stream.")
+                .define("skipPlainAccessoryStacks", true), v -> eternalstarlightSkipPlainAccessoryStacks = v);
         builder.pop();
 
         builder.comment("Subtle Effects patches (client).").push("subtleeffects");

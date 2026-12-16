@@ -47,7 +47,7 @@ public final class CollectionsOfOptimizations {
             if (ModList.get().getModContainerById("flywheel").filter(mod -> mod.getModInfo().getVersion().getMajorVersion() >= 1).isPresent()) {
                 com.misanthropy.collections_of_optimizations.core.FlywheelWarm.register();
             }
-            if (ModList.get().isLoaded("xaerolib")) {
+            if (ModList.get().isLoaded("xaerolib") || ModList.get().isLoaded("fzzy_config")) {
                 com.misanthropy.collections_of_optimizations.core.XaeroConfigFrame.register();
             }
             com.misanthropy.collections_of_optimizations.core.ClientUnloadRelease.register();

@@ -292,7 +292,8 @@
     "fdbosses.MixinFdBossesTracking",
     "fdbosses.MixinFdBossesArenaProtection",
     "fdbosses.MixinFdBossesKineticFieldCollision",
-    "fdbosses.MixinFdBossesPhaseSphere"
+    "fdbosses.MixinFdBossesPhaseSphere",
+    "vanilla.MixinChunkSerializerStateTags"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",
@@ -502,7 +503,10 @@
     "xaeroworldmap.MixinRegionTextureUnpackPbo",
     "xaeroworldmap.MixinTextureUploadBenchmarkSkip",
     "xaeroworldmap.MixinXaeroMapHugeMethods",
-    "xaeroworldmap.MixinXaeroWorldMapCoreChunkCleanField"
+    "xaeroworldmap.MixinXaeroWorldMapCoreChunkCleanField",
+    "iris.MixinGraphTranslucencyOrderCache",
+    "fzzyconfig.MixinValidatedConditionFrameMemo",
+    "eternalstarlight.MixinESAccessoryUtilEmptyStacks"
   ],
   "injectors": {
     "defaultRequire": 0
