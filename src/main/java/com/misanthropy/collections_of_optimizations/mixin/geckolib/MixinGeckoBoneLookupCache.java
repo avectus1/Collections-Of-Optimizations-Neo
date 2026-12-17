@@ -14,8 +14,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * BakedGeoModel#getBone walks the whole bone tree by name on every call, and mods ask for their bones every frame for
- * every mob. A baked model's bones do not change, so remember each answer per model. Ported from Collections of
- * Optimizations 6.0.12.
+ * every mob. Remember each bone found, per model. A name that is not found is not remembered, so a bone a mod adds
+ * later is still found. Ported from Collections of Optimizations 6.0.12.
  */
 @Mixin(value = BakedGeoModel.class, remap = false)
 public abstract class MixinGeckoBoneLookupCache {
@@ -36,7 +36,9 @@ public abstract class MixinGeckoBoneLookupCache {
         Optional<GeoBone> found = bones.get(name);
         if (found == null) {
             found = original.call(name);
-            bones.put(name, found);
+            if (found.isPresent()) {
+                bones.put(name, found);
+            }
         }
         return found;
     }
