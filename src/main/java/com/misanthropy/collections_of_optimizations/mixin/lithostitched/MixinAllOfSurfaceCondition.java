@@ -1,13 +1,12 @@
 package com.misanthropy.collections_of_optimizations.mixin.lithostitched;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.misanthropy.collections_of_optimizations.CoOConfig;
 import com.misanthropy.collections_of_optimizations.core.SurfaceLazyAccess;
 import java.util.List;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -32,10 +31,20 @@ public abstract class MixinAllOfSurfaceCondition {
     @Unique private long coo$y;
     @Unique private boolean coo$result;
 
-    @WrapMethod(method = "test")
-    private boolean coo$fastTest(Operation<Boolean> original) {
+    /**
+     * @author Collections of Optimizations
+     * @reason An injector here allocated a callback object on every test; the body is short enough to own. With the
+     * option off this runs exactly the original loop.
+     */
+    @Overwrite
+    public boolean test() {
         if (!CoOConfig.lithostitchedFastAllOf) {
-            return original.call();
+            for (SurfaceRules.Condition condition : this.conditions) {
+                if (!condition.test()) {
+                    return false;
+                }
+            }
+            return true;
         }
         SurfaceRules.Condition[] array = coo$array;
         if (array == null) {

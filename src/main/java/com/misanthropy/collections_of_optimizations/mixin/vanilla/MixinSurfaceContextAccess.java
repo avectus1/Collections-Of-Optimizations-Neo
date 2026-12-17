@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 public abstract class MixinSurfaceContextAccess implements SurfaceLazyAccess.Context {
     @Shadow long lastUpdateXZ;
     @Shadow long lastUpdateY;
+    @Shadow java.util.function.Supplier<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biome;
 
     @Override
     public long coo$lastUpdateXZ() {
@@ -18,5 +19,10 @@ public abstract class MixinSurfaceContextAccess implements SurfaceLazyAccess.Con
     @Override
     public long coo$lastUpdateY() {
         return this.lastUpdateY;
+    }
+
+    @Override
+    public java.util.function.Supplier<?> coo$biome() {
+        return this.biome;
     }
 }

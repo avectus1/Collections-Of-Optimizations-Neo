@@ -721,6 +721,9 @@ public final class CoOConfig {
     public static boolean vanillaCacheStateTags = true;
     public static int vanillaChunkSaveCompressionLevel = -1;
     public static boolean vanillaPoolChunkInflaters = true;
+    public static boolean vanillaSurfaceBiomeDispatch = true;
+    public static boolean citadelIdentityMergedRules = true;
+    public static boolean continuityPlainRandom = true;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
@@ -1205,6 +1208,8 @@ public final class CoOConfig {
         builder.pop();
 
         builder.comment("Citadel patches.").push("citadel");
+        gate(builder.comment("Citadel merges its surface rules into the overworld's for every chunk and looks the result up by hashing the whole rule tree under a shared lock. Look it up by identity first. Same rules. Server, world generation.")
+                .define("identityMergedRules", true), v -> citadelIdentityMergedRules = v);
         gate(builder
                 .comment("Draw Citadel model boxes (Alex's Mobs, Alex's Caves and every other Citadel model) through Embeddium's bulk vertex writer, the same path Embeddium gives vanilla models.")
                 .define("fastModelRender", true), v -> citadelFastModelRender = v);
@@ -2068,6 +2073,8 @@ public final class CoOConfig {
                 .defineInRange("chunkSaveCompressionLevel", -1, -1, 9), v -> vanillaChunkSaveCompressionLevel = v);
         gate(builder.comment("Reading a chunk from disk set up and tore down a zlib inflater every time; keep a few per thread and reuse them. Same data. Server.")
                 .define("poolChunkInflaters", true), v -> vanillaPoolChunkInflaters = v);
+        gate(builder.comment("Surface rule sequences with one branch per biome answer each biome branch once per biome in the chunk instead of on every block. Same surfaces. Server, world generation.")
+                .define("surfaceBiomeDispatch", true), v -> vanillaSurfaceBiomeDispatch = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
@@ -2824,6 +2831,11 @@ public final class CoOConfig {
         builder.comment("Shoulder Surfing adaptive crosshair (client).").push("shouldersurfing_patterns");
         gate(builder.comment("Compile each adaptive crosshair item pattern and parse each item property id once, instead of on every check.")
                 .define("patternMemo", true), v -> shouldersurfingPatternMemo = v);
+        builder.pop();
+
+        builder.comment("Continuity patches (client).").push("continuity");
+        gate(builder.comment("Continuity's connected and emissive texture passes make a thread-safe random for every block they mesh. Give them vanilla's single-threaded one, which runs the same generator. Same models.")
+                .define("plainRandom", true), v -> continuityPlainRandom = v);
         builder.pop();
 
         builder.comment("Iris patches (client).").push("iris");

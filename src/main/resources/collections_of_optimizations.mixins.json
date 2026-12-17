@@ -301,7 +301,10 @@
     "vanilla.MixinSurfaceContextAccess",
     "lithostitched.MixinAllOfSurfaceCondition",
     "vanilla.MixinRegionFileInflaterPool",
-    "lithostitched.MixinParameterMapRegionOnDemand"
+    "lithostitched.MixinParameterMapRegionOnDemand",
+    "vanilla.MixinSurfaceTestRuleAccess",
+    "vanilla.MixinSurfaceSequenceBiomeDispatch",
+    "citadel.MixinCitadelMergedSurfaceRules"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",
@@ -521,7 +524,8 @@
     "meshreuse.MixinEntityRenderDispatcherMeshReuse",
     "meshreuse.MixinBlockEntityRenderDispatcherMeshReuse",
     "meshreuse.MixinMeshReuseDrawWatch",
-    "meshreuse.MixinRenderTypeMeshReuseFlush"
+    "meshreuse.MixinRenderTypeMeshReuseFlush",
+    "continuity.MixinContinuityPlainRandom"
   ],
   "injectors": {
     "defaultRequire": 0
