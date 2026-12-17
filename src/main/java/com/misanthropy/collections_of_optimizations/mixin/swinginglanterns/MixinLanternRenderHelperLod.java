@@ -18,7 +18,7 @@ public abstract class MixinLanternRenderHelperLod {
             at = @At("RETURN"), cancellable = true, require = 0)
     private static void coo$farLanternFullSize(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ()) return;
-        BlockPos pos = LanternLod.MESH_POS.get();
+        BlockPos pos = LanternLod.MESH.get().pos;
         if (pos == null || !LanternLod.enabled()) return;
         boolean far = LanternLod.far(pos.getX(), pos.getZ());
         LanternLod.recordMeshed(pos, far);

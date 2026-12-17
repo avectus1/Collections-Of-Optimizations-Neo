@@ -5,6 +5,7 @@ By avectus1
 ## 1.2.0
 
 ### Fixes
+- Scorched Guns (and any GeckoLib mod): fixed wrong first-person arm poses, such as huge boxes or floating arms with the Marlin and Combat Shotgun (issue #2). GeckoLib's keyframes count as equal when only their hash codes match, so CoO's animation data sharing (`geckolib.shareAnimationData`) could hand out a different keyframe whose hash happened to collide. Keyframes are now matched by comparing every value
 - Works with the unofficial ports of Alex's Mobs, Alex's Caves and Citadel by Raguto. Before, the game crashed on startup with Alex's Mobs (Unofficial Port), because it adds its mob goals when a mob joins the level instead of when it spawns, and with Citadel (Unofficial Port), which leaves most of its own mixins out of its config. Patches that hook into another mod's mixin are now only applied when that mod registers it
 - Alex's Caves: the unlisted dimension skip turns itself off when a cave biome has an empty dimension list, which the unofficial port reads as every dimension. Also checked against Dimensions of Alex's Caves (Unofficial Port): its dimensions are not in Alex's Caves' lists, so Alex's Caves changes nothing there either way
 - Works with Alex's Mobs Continued. Before, the world crashed as soon as a mob spawned ("Exception ticking world", `ci` is null), because Continued turned Alex's Mobs' event handlers from static methods into instance methods. CoO now checks which kind the installed Alex's Mobs uses and applies the matching patch
@@ -20,6 +21,8 @@ By avectus1
 - Hanging lanterns farther than `swinginglanterns.staticBeyond` blocks (48 by default, measured flat) stop swinging and go back into the chunk mesh as plain blocks. Swinging Lanterns draws every hanging lantern one by one each frame out to the edge of the render distance; with 400 lanterns in view the time spent drawing them went from about 45 to 8 ms per second. A lantern crossing the line rebuilds its chunk section once. 0 keeps every lantern swinging
 
 ### Performance
+- Faster tag checks for big tags (used a lot by More Culling while building chunk meshes): a tag with more than 8 entries is checked with one bit lookup instead of a binary search. Same answers, checked against millions of lookups
+- Swinging Lanterns far lantern LOD with Sodium: the chunk mesher no longer sets and clears a thread-local for every block it draws, and the per-block hooks make no wrapper objects. Same lanterns end up in the mesh
 - Entity renderers: each mob keeps the renderer it got last time instead of looking it up in the renderer map every frame. Players are left alone (their skin can change), and the cache is dropped when resource packs reload. New option: `vanilla.cacheEntityRenderers`
 - Shaders: the default textures are no longer set on samplers a shader doesn't have, or set again when they are already there. New option: `vanilla.skipUnusedShaderSamplers`
 - Lithostitched: the `sample_density` placement condition built its density function again for every feature it checked; it now builds it once per world. The biome injector also looks up its density values by object instead of hashing the whole density function each time. Same features and biomes, checked against a world generated without the patch. New options: `lithostitched.reuseSampledDensity`, `lithostitched.identityDensityValues`

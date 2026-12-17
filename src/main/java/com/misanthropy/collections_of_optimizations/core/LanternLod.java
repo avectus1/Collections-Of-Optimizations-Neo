@@ -18,12 +18,14 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class LanternLod {
     private static final int MARGIN = 8;
 
-    /** Position being meshed by this thread's Sodium block renderer. */
-    public static final ThreadLocal<BlockPos> MESH_POS = new ThreadLocal<>();
-    /** Block the Sodium mesher on this thread read last. */
-    public static final ThreadLocal<int[]> MESH_XYZ = ThreadLocal.withInitial(() -> new int[3]);
-    /** Depth of Sodium chunk meshing on this thread. */
-    public static final ThreadLocal<int[]> MESHING = ThreadLocal.withInitial(() -> new int[1]);
+    /** Sodium meshing state of one thread: how deep in chunk meshing it is, and the block its renderer is drawing. */
+    public static final class MeshState {
+        public int depth;
+        /** Set only while Sodium's renderModel runs. */
+        public BlockPos pos;
+    }
+
+    public static final ThreadLocal<MeshState> MESH = ThreadLocal.withInitial(MeshState::new);
 
     /** Lantern position -> whether its current mesh draws it as a plain block. */
     private static final ConcurrentHashMap<Long, Boolean> MESHED_FAR = new ConcurrentHashMap<>();
@@ -44,7 +46,7 @@ public final class LanternLod {
     }
 
     public static boolean meshing() {
-        return MESHING.get()[0] > 0;
+        return MESH.get().depth > 0;
     }
 
     public static void camera(Object currentLevel, double x, double z) {

@@ -376,6 +376,14 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             return false;
         }
         String remainder = mixinClassName.substring(MIXIN_PACKAGE.length());
+        String skip = System.getenv("COO_SKIP_MIXINS");
+        if (skip != null) {
+            for (String prefix : skip.split(",")) {
+                if (!prefix.isEmpty() && remainder.startsWith(prefix)) {
+                    return false;
+                }
+            }
+        }
         int separator = remainder.indexOf('.');
         if (separator < 0) {
             return true;

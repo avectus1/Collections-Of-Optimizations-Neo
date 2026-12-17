@@ -16,6 +16,9 @@ public final class TagNumberSet {
     public final Set<?> source;
     private final int[] numbers;
     private final long summary;
+    /** For sets too big to scan: one bit per tag number, from the smallest number in the set. */
+    private final long[] bits;
+    private final int base;
 
     private TagNumberSet(Set<?> source, int[] numbers) {
         this.source = source;
@@ -25,6 +28,19 @@ public final class TagNumberSet {
             summary |= 1L << number;
         }
         this.summary = summary;
+        if (numbers.length > SCAN_LIMIT) {
+            int base = numbers[0];
+            long[] bits = new long[((numbers[numbers.length - 1] - base) >>> 6) + 1];
+            for (int number : numbers) {
+                int offset = number - base;
+                bits[offset >>> 6] |= 1L << offset;
+            }
+            this.bits = bits;
+            this.base = base;
+        } else {
+            this.bits = null;
+            this.base = 0;
+        }
     }
 
     public static int number(TagKeyNumber key) {
@@ -69,6 +85,8 @@ public final class TagNumberSet {
             }
             return false;
         }
-        return Arrays.binarySearch(numbers, number) >= 0;
+        int offset = number - this.base;
+        long[] bits = this.bits;
+        return offset >= 0 && (offset >>> 6) < bits.length && (bits[offset >>> 6] & 1L << offset) != 0L;
     }
 }
