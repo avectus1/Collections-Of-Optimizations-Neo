@@ -8,6 +8,14 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.concurrent.ConcurrentHashMap;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.misanthropy.collections_of_optimizations.core.InjectorRegionFrames;
+import com.misanthropy.collections_of_optimizations.core.LithostitchedReplaceIndex;
+import dev.worldgen.lithostitched.impl.worldgen.biomeinjector.ReplacePartially;
+import net.minecraft.world.level.biome.Climate;
 import dev.worldgen.lithostitched.impl.worldgen.biomeinjector.region.RegionManager;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -80,6 +88,47 @@ public abstract class MixinInjectorRegionOnDemand {
         if (CoOConfig.lithostitchedSkipUnusedRegions && this.coo$regionsUnused) {
             return COO$UNUSED_REGION;
         }
+        if (CoOConfig.lithostitchedLazyRegions) {
+            InjectorRegionFrames.Frame frame = InjectorRegionFrames.top();
+            if (frame != null) {
+                frame.defer(manager, context, biome);
+                return InjectorRegionFrames.PENDING;
+            }
+        }
         return original.call(manager, context, biome);
     }
+
+    /** One frame per (possibly nested) biome lookup, so a deferred region always belongs to its own lookup. */
+    @WrapMethod(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;")
+    private Holder<?> coo$regionFrame(int x, int y, int z, Climate.Sampler sampler, Operation<Holder<?>> original) {
+        if (!CoOConfig.lithostitchedLazyRegions) {
+            return original.call(x, y, z, sampler);
+        }
+        InjectorRegionFrames.push();
+        try {
+            return original.call(x, y, z, sampler);
+        } finally {
+            InjectorRegionFrames.pop();
+        }
+    }
+
+    /** Only the injectors that target the biome at hand, in the same order: the others return false at once anyway. */
+    @WrapOperation(method = "getNoiseBiome", require = 0, at = @At(value = "INVOKE",
+            target = "Ljava/util/Map;getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
+    private Object coo$replacementsForBiome(Map<?, ?> map, Object key, Object fallback, Operation<Object> original,
+                                            @Local(ordinal = 0) Holder<?> biome) {
+        Object result = original.call(map, key, fallback);
+        if (!CoOConfig.lithostitchedReplaceByBiome || key != ReplacePartially.CODEC || !(result instanceof List<?> list) || list.size() < 2) {
+            return result;
+        }
+        LithostitchedReplaceIndex index = coo$replaceIndex;
+        if (index == null || index.source != list) {
+            index = new LithostitchedReplaceIndex(list);
+            coo$replaceIndex = index;
+        }
+        return index.forBiome(biome);
+    }
+
+    @Unique private volatile LithostitchedReplaceIndex coo$replaceIndex;
+
 }

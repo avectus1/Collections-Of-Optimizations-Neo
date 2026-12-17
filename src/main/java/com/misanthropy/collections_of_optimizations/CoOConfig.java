@@ -413,6 +413,8 @@ public final class CoOConfig {
     public static boolean lithostitchedReuseSampledDensity = true;
     public static boolean lithostitchedSkipUnusedRegions = true;
     public static boolean lithostitchedFastAllOf = true;
+    public static boolean lithostitchedLazyRegions = true;
+    public static boolean lithostitchedReplaceByBiome = true;
     public static boolean lithostitchedIdentityDensityValues = true;
     public static boolean lithostitchedCacheBlockSwapMap = true;
 
@@ -718,6 +720,7 @@ public final class CoOConfig {
     public static String vanillaMeshReuseAllow = "";
     public static boolean vanillaCacheStateTags = true;
     public static int vanillaChunkSaveCompressionLevel = -1;
+    public static boolean vanillaPoolChunkInflaters = true;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
@@ -2063,6 +2066,8 @@ public final class CoOConfig {
                 .define("cacheStateTags", true), v -> vanillaCacheStateTags = v);
         plain(builder.comment("zlib level for saving chunks (vanilla and Bye Pregen). -1 keeps the default (6). 1 saves about twice as fast with region files about 12% bigger; same format, any tool still opens them. Applies to new saves. Server.")
                 .defineInRange("chunkSaveCompressionLevel", -1, -1, 9), v -> vanillaChunkSaveCompressionLevel = v);
+        gate(builder.comment("Reading a chunk from disk set up and tore down a zlib inflater every time; keep a few per thread and reuse them. Same data. Server.")
+                .define("poolChunkInflaters", true), v -> vanillaPoolChunkInflaters = v);
         gate(builder
                 .comment("Answer block and biome lookups in a chunk section that holds a single value with one type check and a field read instead of two interface calls through the palette and the bit storage.")
                 .define("uniformSectionLookup", true), v -> vanillaUniformSectionLookup = v);
@@ -2542,6 +2547,10 @@ public final class CoOConfig {
                 .define("skipUnusedRegions", true), v -> lithostitchedSkipUnusedRegions = v);
         gate(builder.comment("The all_of surface condition walks an array, and when all its parts are vanilla lazy conditions it keeps its answer until the column or block changes. Same surfaces. Server, world generation.")
                 .define("fastAllOf", true), v -> lithostitchedFastAllOf = v);
+        gate(builder.comment("When some biome injectors do have a region filter, work the region out only when one of them asks, once per biome cell. Same biomes. Server, world generation.")
+                .define("lazyRegions", true), v -> lithostitchedLazyRegions = v);
+        gate(builder.comment("Partial biome replacements: try only the ones that target the biome at hand (the others always say no), in the same order. Same biomes. Server, world generation.")
+                .define("replaceByBiome", true), v -> lithostitchedReplaceByBiome = v);
         builder.pop();
     
         builder.comment("Chunk Sending patches.").push("chunksending");

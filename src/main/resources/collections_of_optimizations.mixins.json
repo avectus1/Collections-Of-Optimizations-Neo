@@ -299,7 +299,9 @@
     "byepregen.MixinChunkSavingDeflateLevel",
     "vanilla.MixinSurfaceLazyConditionAccess",
     "vanilla.MixinSurfaceContextAccess",
-    "lithostitched.MixinAllOfSurfaceCondition"
+    "lithostitched.MixinAllOfSurfaceCondition",
+    "vanilla.MixinRegionFileInflaterPool",
+    "lithostitched.MixinParameterMapRegionOnDemand"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",
