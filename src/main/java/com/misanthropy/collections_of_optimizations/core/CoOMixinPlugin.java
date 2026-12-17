@@ -200,6 +200,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("vanilla.MixinItemEntityRenderer", new String[]{"flerovium"}),
             // Unium redirects the same Set#contains in Holder.Reference#is with its own faster tag check
             Map.entry("vanilla.MixinHolderReferenceTagNumbers", new String[]{"unium"}),
+            // Born in Chaos Optimizer caches the same GeckoLib model locations
+            Map.entry("borninchaos.MixinBicGeoModelLocations", new String[]{"borninchaosoptimizer"}),
             // Lomka 1.0 overwrites these methods; an injector into an overwritten method fails to apply
             Map.entry("vanilla.MixinFilePackResourcesPathConcat", new String[]{"lomka"}),
             Map.entry("vanilla.MixinVecDeltaCodec", new String[]{"lomka"}),

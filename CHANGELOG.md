@@ -10,6 +10,7 @@ By avectus1
 - Works with Alex's Mobs Continued. Before, the world crashed as soon as a mob spawned ("Exception ticking world", `ci` is null), because Continued turned Alex's Mobs' event handlers from static methods into instance methods. CoO now checks which kind the installed Alex's Mobs uses and applies the matching patch
 - Works with Alex's Caves Continued. Before, the world crashed on the first tick of any item or mob near magnets (`NoSuchFieldError: ATTRACTING_MAGNETS`), because Continued stores its magnet POI types differently. The magnet patch now looks them up by id
 - With Unium installed, the tag check patch (`vanilla.numberTagChecks`) is no longer applied. Both patch the same line, so Mixin skipped CoO's with a warning in the log; Unium already does the same job
+- With Born in Chaos Optimizer installed, CoO leaves its Born in Chaos model location cache to it (both did the same thing, and the log got a mixin conflict warning for every model)
 - Works with Lomka 1.0. Before, the game crashed on startup, or hung while loading a world, because Lomka rewrites some of the methods CoO patches (zip pack paths, goal selector ticks, camera fluid check, Cursor3D, entity movement deltas). With Lomka installed CoO leaves those to Lomka, which does the same job there
 
 ### New option
