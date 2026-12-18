@@ -724,6 +724,7 @@ public final class CoOConfig {
     public static boolean vanillaSurfaceBiomeDispatch = true;
     public static boolean citadelIdentityMergedRules = true;
     public static boolean continuityPlainRandom = true;
+    public static boolean morecullingCacheCantCull = true;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
@@ -2831,6 +2832,11 @@ public final class CoOConfig {
         builder.comment("Shoulder Surfing adaptive crosshair (client).").push("shouldersurfing_patterns");
         gate(builder.comment("Compile each adaptive crosshair item pattern and parse each item property id once, instead of on every check.")
                 .define("patternMemo", true), v -> shouldersurfingPatternMemo = v);
+        builder.pop();
+
+        builder.comment("More Culling patches (client).").push("moreculling");
+        gate(builder.comment("Keep each block state's \"can't cull against\" answer per side instead of checking the \"don't cull\" block tag for every face meshed. Answers are thrown away when tags or the world renderer reload. Same culling.")
+                .define("cacheCantCull", true), v -> morecullingCacheCantCull = v);
         builder.pop();
 
         builder.comment("Continuity patches (client).").push("continuity");

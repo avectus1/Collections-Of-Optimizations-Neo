@@ -126,6 +126,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("subtleeffects", "subtle_effects"),
             Map.entry("iris", "iris"),
             Map.entry("continuity", "continuity"),
+            Map.entry("moreculling", "moreculling"),
             Map.entry("fzzyconfig", "fzzy_config"),
             Map.entry("eternalstarlight", "eternal_starlight"),
             Map.entry("undergarden", "undergarden"),

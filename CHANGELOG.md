@@ -22,7 +22,8 @@ By avectus1
 - Hanging lanterns farther than `swinginglanterns.staticBeyond` blocks (48 by default, measured flat) stop swinging and go back into the chunk mesh as plain blocks. Swinging Lanterns draws every hanging lantern one by one each frame out to the edge of the render distance; with 400 lanterns in view the time spent drawing them went from about 45 to 8 ms per second. A lantern crossing the line rebuilds its chunk section once. 0 keeps every lantern swinging
 
 ### Performance
-- Faster tag checks for big tags (used a lot by More Culling while building chunk meshes): a tag with more than 8 entries is checked with one bit lookup instead of a binary search. Same answers, checked against millions of lookups
+- More Culling: each block state keeps its "can't cull against" answer per side instead of checking the "don't cull" block tag for every face meshed (about a tenth of chunk meshing in a real profile). Answers are thrown away when tags or the world renderer reload. Checked on 960,000 face decisions over every block state: identical (`moreculling.cacheCantCull`)
+- Faster checks for big tags: a tag with more than 8 entries is checked with one bit lookup instead of a binary search. Same answers, checked against millions of lookups
 - Swinging Lanterns far lantern LOD with Sodium: the chunk mesher no longer sets and clears a thread-local for every block it draws, and the per-block hooks make no wrapper objects. Same lanterns end up in the mesh
 - Entity renderers: each mob keeps the renderer it got last time instead of looking it up in the renderer map every frame. Players are left alone (their skin can change), and the cache is dropped when resource packs reload. New option: `vanilla.cacheEntityRenderers`
 - Shaders: the default textures are no longer set on samplers a shader doesn't have, or set again when they are already there. New option: `vanilla.skipUnusedShaderSamplers`

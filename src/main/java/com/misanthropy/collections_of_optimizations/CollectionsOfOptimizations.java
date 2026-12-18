@@ -89,6 +89,9 @@ public final class CollectionsOfOptimizations {
         if (ModList.get().isLoaded("dungeonnowloading")) {
             com.misanthropy.collections_of_optimizations.core.DnlLeakGuard.register();
         }
+        if (ModList.get().isLoaded("moreculling")) {
+            com.misanthropy.collections_of_optimizations.core.MoreCullingCantCull.register();
+        }
         if (ModList.get().isLoaded("elysium_api")) {
             ElysiumSoundTransformers.register();
         }

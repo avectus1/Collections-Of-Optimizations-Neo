@@ -525,7 +525,10 @@
     "meshreuse.MixinBlockEntityRenderDispatcherMeshReuse",
     "meshreuse.MixinMeshReuseDrawWatch",
     "meshreuse.MixinRenderTypeMeshReuseFlush",
-    "continuity.MixinContinuityPlainRandom"
+    "continuity.MixinContinuityPlainRandom",
+    "moreculling.MixinBlockStateCantCullBits",
+    "moreculling.MixinLevelRendererCantCullReset",
+    "moreculling.MixinMoreCullingCantCullCache"
   ],
   "injectors": {
     "defaultRequire": 0
