@@ -2,7 +2,7 @@
 
 By avectus1
 
-## 1.2.5
+## 1.2.1
 - Works with Unium 2.1. Unium rewrites some of the same code as CoO; with Unium installed CoO now leaves these to it: surface rule biome dispatch (both replaced the same method, so Mixin dropped Unium's), the entity fire scan (Unium needs it for its flight chunk handling) and the single value palette lookup. Checked with Unium, Regions Unexplored, TerraBlender, Alex's Caves and Lithostitched: identical surfaces over 1024 chunks with and without CoO, and no mixin conflicts left in the log
 
 ### Ported from Collections of Optimizations
