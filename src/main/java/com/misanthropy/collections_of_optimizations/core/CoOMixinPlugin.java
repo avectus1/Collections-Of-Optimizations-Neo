@@ -84,6 +84,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("etf", "entity_texture_features"),
             Map.entry("fancymenu", "fancymenu"),
             Map.entry("farmersdelight", "farmersdelight"),
+            Map.entry("cognition", "cognition"),
+            Map.entry("snuffles", "snuffles"),
             Map.entry("fluidium", "fluidium"),
             Map.entry("ftbchunks", "ftbchunks"),
             Map.entry("ironsspellbooks", "irons_spellbooks"),
@@ -194,7 +196,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("vanilla.MixinStringRenderOutputFontSet", new String[]{"immediatelyfast"}),
             Map.entry("vanilla.MixinRenderTargetLeakFree", new String[]{"gpumemleakfix"}),
-            Map.entry("vanilla.MixinEntityFireScanGate", new String[]{"lithium"}),
+            Map.entry("vanilla.MixinEntityFireScanGate", new String[]{"lithium", "unium"}),
             Map.entry("vanilla.MixinGameEventDispatcherLookup", new String[]{"lithium"}),
             Map.entry("vanilla.MixinStructureCheck", new String[]{"modernfix"}),
             Map.entry("vanilla.MixinServerLevelStructureState", new String[]{"modernfix"}),
@@ -206,6 +208,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("borninchaos.MixinBicGeoModelLocations", new String[]{"borninchaosoptimizer"}),
             // Lomka 1.0 overwrites these methods; an injector into an overwritten method fails to apply
             Map.entry("vanilla.MixinFilePackResourcesPathConcat", new String[]{"lomka"}),
+            Map.entry("vanilla.MixinSurfaceSequenceBiomeDispatch", new String[]{"unium"}),
             Map.entry("vanilla.MixinVecDeltaCodec", new String[]{"lomka"}),
             Map.entry("vanilla.MixinCursor3DCounting", new String[]{"lomka"}),
             Map.entry("vanilla.MixinGoalSelectorDisabledFlags", new String[]{"lomka"}),
@@ -219,7 +222,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("vanilla.MixinPoseStackAxisRotation", new String[]{"lomka"}),
             Map.entry("vanilla.MixinBlockPosBetweenClosed", new String[]{"lomka"}),
-            Map.entry("vanilla.MixinPalettedContainerUniform", new String[]{"lomka"})
+            Map.entry("vanilla.MixinPalettedContainerUniform", new String[]{"lomka", "unium"})
     );
 
     private static final Map<String, Set<String>> INCOMPATIBLE_MODS = Map.of();

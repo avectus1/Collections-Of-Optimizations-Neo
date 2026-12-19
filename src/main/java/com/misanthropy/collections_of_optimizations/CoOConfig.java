@@ -10,6 +10,7 @@ import java.util.function.IntConsumer;
 
 public final class CoOConfig {
     public static boolean isbAffinityRingGuiLight = true;
+    public static boolean ironsspellbooksShareEmptySyncedData = true;
     public static boolean obscureTooltipsNoIconParticles = true;
     public static boolean aquamiraeLakeIceRegionFix = true;
     public static boolean xaerolibFrameConfigMemo = true;
@@ -2240,6 +2241,8 @@ public final class CoOConfig {
         builder.pop();
 
         builder.comment("Iron's Spells 'n Spellbooks patches.").push("ironsspellbooks");
+        gate(builder.comment("Hand out one shared empty spell data for mobs that can't cast, instead of building a new one every time a render layer asks (every mob in view, every frame).")
+                .define("shareEmptySyncedData", true), v -> ironsspellbooksShareEmptySyncedData = v);
         gate(builder.comment("Affinity rings (Ring of Fire Affinity and so on) look about half as bright as they should in slots and tooltips.")
                 .define("affinityRingGuiLight", true), v -> isbAffinityRingGuiLight = v);
         gate(builder
@@ -2347,6 +2350,26 @@ public final class CoOConfig {
         gate(builder
                 .comment("Let Fluidium forget about the dimension you just walked out of. Fluidium keeps a list, per dimension, of the chunks that still have a player close enough to matter, and fluids outside that list are the ones allowed to skip updates. Turn it off for stock behaviour.")
                 .define("refreshDepartedDimension", true), v -> fluidiumRefreshDepartedDimension = v);
+        builder.pop();
+
+        builder.comment("Cognition patches.").push("cognition");
+        gate(builder.comment("Skip Cognition's tooltip work for items from other mods (it built and resolved a translated description and polled the shift keys for every item).")
+                .define("skipForeignTooltipScan", true), v -> cognitionSkipForeignTooltipScan = v);
+        gate(builder.comment("Remember which block each block becomes when bibliophage infects it, instead of testing every infecting recipe each time it spreads. Thrown away when recipes reload.")
+                .define("cacheInfectingRecipes", true), v -> cognitionCacheInfectingRecipes = v);
+        gate(builder.comment("Don't spread bibliophage on the client; the server sends the result anyway.")
+                .define("skipClientInfection", true), v -> cognitionSkipClientInfection = v);
+        gate(builder.comment("Experience fountains and obelisks find nearby players from the player list instead of the entity sections. Same players.")
+                .define("leanPlayerScan", true), v -> cognitionLeanPlayerScan = v);
+        builder.pop();
+
+        builder.comment("Snuffles patches.").push("snuffles");
+        gate(builder.comment("A sheared Snuffle only regrows its fluff on the server. The client never gets the regrow timer, so it showed the fluff back right away.")
+                .define("serverSideFluffRegrow", true), v -> snufflesServerSideFluffRegrow = v);
+        gate(builder.comment("Frosty fluff carpets test the entity walking on them directly instead of collecting every entity in their touch box.")
+                .define("leanCarpetTouchCheck", true), v -> snufflesLeanCarpetTouchCheck = v);
+        gate(builder.comment("Reuse the Snuffle model's list of body parts instead of building it for every Snuffle drawn.")
+                .define("cacheModelParts", true), v -> snufflesCacheModelParts = v);
         builder.pop();
 
         builder.comment("Farmer's Delight patches.").push("farmersdelight");

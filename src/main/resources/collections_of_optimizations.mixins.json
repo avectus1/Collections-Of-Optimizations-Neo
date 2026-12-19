@@ -304,7 +304,14 @@
     "lithostitched.MixinParameterMapRegionOnDemand",
     "vanilla.MixinSurfaceTestRuleAccess",
     "vanilla.MixinSurfaceSequenceBiomeDispatch",
-    "citadel.MixinCitadelMergedSurfaceRules"
+    "citadel.MixinCitadelMergedSurfaceRules",
+    "cognition.MixinCognitionInfectingRecipe",
+    "cognition.MixinCognitionRecipeGeneration",
+    "cognition.MixinCognitionInfectiveEntity",
+    "cognition.MixinCognitionFountainPlayerScan",
+    "cognition.MixinCognitionObeliskPlayerScan",
+    "snuffles.MixinFrostyFluffCarpetTouch",
+    "snuffles.MixinSnuffleFluffRegrow"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",
@@ -528,7 +535,10 @@
     "continuity.MixinContinuityPlainRandom",
     "moreculling.MixinBlockStateCantCullBits",
     "moreculling.MixinLevelRendererCantCullReset",
-    "moreculling.MixinMoreCullingCantCullCache"
+    "moreculling.MixinMoreCullingCantCullCache",
+    "cognition.MixinCognitionDescriptionTooltips",
+    "snuffles.MixinSnuffleModelParts",
+    "ironsspellbooks.MixinIsbEmptySyncedData"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -2,6 +2,15 @@
 
 By avectus1
 
+## 1.2.5
+- Works with Unium 2.1. Unium rewrites some of the same code as CoO; with Unium installed CoO now leaves these to it: surface rule biome dispatch (both replaced the same method, so Mixin dropped Unium's), the entity fire scan (Unium needs it for its flight chunk handling) and the single value palette lookup. Checked with Unium, Regions Unexplored, TerraBlender, Alex's Caves and Lithostitched: identical surfaces over 1024 chunks with and without CoO, and no mixin conflicts left in the log
+
+### Ported from Collections of Optimizations
+- Cognition: its tooltip listener skips items from other mods (it built and resolved a translated description for every item you hovered). Bibliophage remembers which block each block becomes instead of testing every infecting recipe each time it spreads (thrown away when recipes reload; same results for every block), and no longer spreads on the client, which only guessed what the server sends anyway. Experience fountains and obelisks find nearby players from the player list
+- Snuffles: frosty fluff carpets test the entity on them directly instead of collecting every entity around, the Snuffle model stops building its list of body parts for every Snuffle drawn, and only the server counts down a sheared Snuffle's fluff regrowth
+- Iron's Spells 'n Spellbooks: mobs that can't cast share one empty spell data instead of getting a new one each time a render layer asks (every mob in view, every frame). Same data
+- The other patches from the original for mods in this range (Farmer's Delight, JEI, Regions Unexplored, Bosses of Mass Destruction, Entity Texture Features) target code those mods have since changed or fixed themselves on 1.21.1, so they are not needed
+
 ## 1.2.0
 
 ### Fixes
