@@ -2,6 +2,11 @@
 
 By avectus1
 
+## 1.2.5
+- Create: Aeronautics (and anything drawn through a Veil shader program): fixed Levitite and other Veil-rendered blocks turning black (issue #3). The shader sampler patch skipped textures a shader didn't list, but Veil's shader wrapper keeps its textures itself and lists none, so it never got the block texture. The patch now only touches vanilla's own shader class
+- AsyncParticles 21.1.5 alphas: fixed a crash on startup. Those versions moved the class CoO's block entity patch called and keep block entity reads safe on their own, so the patch is now only used with older AsyncParticles versions that still have it
+- Generator Accelerator 2: CoO now leaves the world generation hooks Generator Accelerator 2 reported conflicts on to it (noise surface levels, beardifier, geodes, ores, sculk, trees, biome lookups, climate sampling, palette copies, chunk saving, column heights, structure ring placement and tag checks), so its own optimizations stay on (issue #4). Checked with Regions Unexplored, TerraBlender, Alex's Caves and Lithostitched: no conflicts left in its log and identical surfaces over 1024 chunks
+
 ## 1.2.1
 - Works with Unium 2.1. Unium rewrites some of the same code as CoO; with Unium installed CoO now leaves these to it: surface rule biome dispatch (both replaced the same method, so Mixin dropped Unium's), the entity fire scan (Unium needs it for its flight chunk handling) and the single value palette lookup. Checked with Unium, Regions Unexplored, TerraBlender, Alex's Caves and Lithostitched: identical surfaces over 1024 chunks with and without CoO, and no mixin conflicts left in the log
 

@@ -170,21 +170,21 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_CONFLICTS = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"emi_loot_fix"}),
-            Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla", "c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla", "c2me_opts_accel_opencl", "generatoraccelerator2"}),
             // C2ME's OpenCL acceleration module compiles the noise router and biome lookup for the GPU and runs the
             // noise and biome stages itself; these patches reshape the same density graph / climate tree and stopped
             // worlds from loading next to it, and gain nothing there anyway.
             Map.entry("vanilla.MixinNoiseChunkDensityReuse", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinHolderHolderReuse", new String[]{"c2me_opts_accel_opencl"}),
-            Map.entry("vanilla.MixinNoiseChunkSurfaceShare", new String[]{"c2me_opts_accel_opencl"}),
-            Map.entry("vanilla.MixinNoiseColumnCellReuse", new String[]{"c2me_opts_accel_opencl"}),
-            Map.entry("vanilla.MixinNoiseBasedChunkGeneratorColumnHeights", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinNoiseChunkSurfaceShare", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
+            Map.entry("vanilla.MixinNoiseColumnCellReuse", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
+            Map.entry("vanilla.MixinNoiseBasedChunkGeneratorColumnHeights", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
             Map.entry("vanilla.MixinNoiseBasedChunkGeneratorBeardifier", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeFlatSearch", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeNodeIndex", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeSort", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeWeakLast", new String[]{"c2me_opts_accel_opencl"}),
-            Map.entry("vanilla.MixinMultiNoiseBiomeLookupCache", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("vanilla.MixinMultiNoiseBiomeLookupCache", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
             Map.entry("immersiveweathering.MixinAreaCheck", new String[]{"iwt"}),
             Map.entry("immersiveweathering.MixinBlockGrowthHandler", new String[]{"iwt"}),
             // Valkyrien Skies and Sable (Create Aeronautics) overwrite BlockGetter#clip to hit ships / sub-levels;
@@ -203,7 +203,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("vanilla.MixinItemEntityRenderer", new String[]{"flerovium"}),
             // Unium redirects the same Set#contains in Holder.Reference#is with its own faster tag check
-            Map.entry("vanilla.MixinHolderReferenceTagNumbers", new String[]{"unium"}),
+            Map.entry("vanilla.MixinHolderReferenceTagNumbers", new String[]{"unium", "generatoraccelerator2"}),
             // Born in Chaos Optimizer caches the same GeckoLib model locations
             Map.entry("borninchaos.MixinBicGeoModelLocations", new String[]{"borninchaosoptimizer"}),
             // Lomka 1.0 overwrites these methods; an injector into an overwritten method fails to apply
@@ -222,7 +222,16 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
             Map.entry("vanilla.MixinPoseStackAxisRotation", new String[]{"lomka"}),
             Map.entry("vanilla.MixinBlockPosBetweenClosed", new String[]{"lomka"}),
-            Map.entry("vanilla.MixinPalettedContainerUniform", new String[]{"lomka", "unium"})
+            Map.entry("vanilla.MixinPalettedContainerUniform", new String[]{"lomka", "unium"}),
+            Map.entry("elysiumapi.MixinClimateSampler", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinChunkSerializerStateTags", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinGeodeFeatureNoise", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinGeodeFeaturePoints", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinMultifaceBlockFaces", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinOreFeatureTargets", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinPalettedContainerDataCopy", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinRingEarlyAnswer", new String[]{"generatoraccelerator2"}),
+            Map.entry("vanilla.MixinTreeFeatureTrimLeaves", new String[]{"generatoraccelerator2"})
     );
 
     private static final Map<String, Set<String>> INCOMPATIBLE_MODS = Map.of();
@@ -433,6 +442,16 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
                 return false;
             }
             if ("citadelup".equals(group) && !modHasClass("citadel", "com/citadel/Citadel.class")) {
+                return false;
+            }
+            // AsyncParticles 21.1.5 alphas moved ThreadUtil and dropped TrackedWriteMap, and keep block entity reads
+            // safe on their own; this patch is only for the older versions that have both.
+            if ("asyncparticles".equals(group)
+                    && !(modHasClass("asyncparticles", "neoforge/fun/qu_an/minecraft/asyncparticles/client/util/ThreadUtil.class")
+                    && modHasClass("asyncparticles", "neoforge/fun/qu_an/minecraft/asyncparticles/client/util/TrackedWriteMap.class"))) {
+                if (WARNED_GROUPS.add("asyncparticles-api")) {
+                    LOGGER.info("Skipping AsyncParticles patches: this AsyncParticles version no longer has the classes they use");
+                }
                 return false;
             }
             // Patches that hook into another mod's own mixin need that mixin to be registered; some unofficial ports

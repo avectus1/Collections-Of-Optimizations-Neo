@@ -17,6 +17,9 @@ import java.util.Map;
  * Before every draw, vanilla hands all 12 bound textures to the shader as "Sampler0".."Sampler11", each a map write,
  * though a shader samples one to three of them and only reads the names it has. Skip the names the shader doesn't
  * have, and the ones that already hold the same texture.
+ *
+ * Only for vanilla's own shader class: subclasses (Veil's wrapper for its shader programs, Iris' shaders...) keep
+ * their textures elsewhere and leave the sampler list empty, so skipping there left them with no texture at all.
  */
 @Mixin(ShaderInstance.class)
 public abstract class MixinShaderInstanceUnusedSamplers {
@@ -35,7 +38,7 @@ public abstract class MixinShaderInstanceUnusedSamplers {
     @WrapOperation(method = "setDefaultUniforms", require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/ShaderInstance;setSampler(Ljava/lang/String;Ljava/lang/Object;)V"))
     private void coo$skipUnusedSampler(ShaderInstance shader, String name, Object texture, Operation<Void> original) {
-        if (!CoOConfig.vanillaSkipUnusedShaderSamplers) {
+        if (!CoOConfig.vanillaSkipUnusedShaderSamplers || shader.getClass() != ShaderInstance.class) {
             original.call(shader, name, texture);
             return;
         }
