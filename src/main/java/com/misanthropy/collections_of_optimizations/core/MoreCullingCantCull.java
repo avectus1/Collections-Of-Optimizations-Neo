@@ -32,6 +32,10 @@ public final class MoreCullingCantCull {
         bump();
     }
 
+    public static int generation() {
+        return generation;
+    }
+
     public static void bump() {
         int next = (generation + 1) & GENERATION_MASK;
         generation = next == 0 ? 1 : next;

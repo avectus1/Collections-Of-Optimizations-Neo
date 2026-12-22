@@ -728,6 +728,7 @@ public final class CoOConfig {
     public static boolean continuityPlainRandom = true;
     public static boolean continuitySkipPlainEmissive = true;
     public static boolean morecullingCacheCantCull = true;
+    public static boolean morecullingCacheFaces = true;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
@@ -2864,6 +2865,8 @@ public final class CoOConfig {
         builder.comment("More Culling patches (client).").push("moreculling");
         gate(builder.comment("Keep each block state's \"can't cull against\" answer per side instead of checking the \"don't cull\" block tag for every face meshed. Answers are thrown away when tags or the world renderer reload. Same culling.")
                 .define("cacheCantCull", true), v -> morecullingCacheCantCull = v);
+        gate(builder.comment("Keep More Culling's face test answers (two block states and a side) in a small per-thread table instead of its shared map, which builds a key and reorders itself on every face meshed. Same culling.")
+                .define("cacheFaces", true), v -> morecullingCacheFaces = v);
         builder.pop();
 
         builder.comment("Continuity patches (client).").push("continuity");

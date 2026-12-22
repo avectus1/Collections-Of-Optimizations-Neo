@@ -118,7 +118,7 @@ public abstract class MixinInjectorRegionOnDemand {
     private Object coo$replacementsForBiome(Map<?, ?> map, Object key, Object fallback, Operation<Object> original,
                                             @Local(ordinal = 0) Holder<?> biome) {
         Object result = original.call(map, key, fallback);
-        if (!CoOConfig.lithostitchedReplaceByBiome || key != ReplacePartially.CODEC || !(result instanceof List<?> list) || list.size() < 2) {
+        if (!CoOConfig.lithostitchedReplaceByBiome || key != ReplacePartially.CODEC || !(result instanceof List<?> list) || list.isEmpty()) {
             return result;
         }
         LithostitchedReplaceIndex index = coo$replaceIndex;

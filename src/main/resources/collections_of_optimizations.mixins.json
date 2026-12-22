@@ -540,7 +540,9 @@
     "cognition.MixinCognitionDescriptionTooltips",
     "snuffles.MixinSnuffleModelParts",
     "ironsspellbooks.MixinIsbEmptySyncedData",
-    "continuity.MixinContinuityEmissiveSkip"
+    "continuity.MixinContinuityEmissiveSkip",
+    "moreculling.MoreCullingUtilsInvoker",
+    "moreculling.MixinMoreCullingFaceCache"
   ],
   "injectors": {
     "defaultRequire": 0
