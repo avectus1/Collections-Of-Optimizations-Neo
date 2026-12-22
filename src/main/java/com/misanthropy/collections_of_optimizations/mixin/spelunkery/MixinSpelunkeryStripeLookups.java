@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import org.spongepowered.asm.mixin.Mixin;
+import com.misanthropy.collections_of_optimizations.core.SpelunkeryStripeNoise;
+import net.minecraft.world.level.biome.Biome;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -77,23 +80,17 @@ public abstract class MixinSpelunkeryStripeLookups {
         return memo.inB;
     }
 
-    @WrapOperation(method = "place",
+    /**
+     * Biome cells of the chunk are shared by every stripe feature placed in it (they all walk the same columns and
+     * the biomes don't change while features are placed), so each cell is read from the chunk once per chunk.
+     */
+    @Redirect(method = "place",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/ChunkAccess;getNoiseBiome(III)Lnet/minecraft/core/Holder;"),
             require = 0)
-    @SuppressWarnings("unchecked")
-    private Holder<?> coo$quartBiome(ChunkAccess chunk, int x, int y, int z, Operation<Holder<?>> original,
-                                     @Share("coo$stripeMemo") LocalRef<SpelunkeryStripeMemo> ref) {
+    private Holder<Biome> coo$quartBiome(ChunkAccess chunk, int x, int y, int z) {
         if (!CoOConfig.spelunkeryStripeQuartBiome) {
-            return original.call(chunk, x, y, z);
+            return chunk.getNoiseBiome(x, y, z);
         }
-        SpelunkeryStripeMemo memo = coo$memo(ref);
-        if (memo.quartBiome == null || memo.quartChunk != chunk || memo.quartX != x || memo.quartY != y || memo.quartZ != z) {
-            memo.quartBiome = original.call(chunk, x, y, z);
-            memo.quartChunk = chunk;
-            memo.quartX = x;
-            memo.quartY = y;
-            memo.quartZ = z;
-        }
-        return (Holder<?>) memo.quartBiome;
+        return SpelunkeryStripeNoise.get().biome(chunk, x, y, z);
     }
 }

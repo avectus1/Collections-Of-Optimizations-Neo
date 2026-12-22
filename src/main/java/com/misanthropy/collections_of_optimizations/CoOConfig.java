@@ -74,6 +74,7 @@ public final class CoOConfig {
     public static boolean spelunkerySharedCellularSearch = true;
     public static boolean spelunkeryStripeLookupMemo = true;
     public static boolean spelunkeryStripeQuartBiome = true;
+    public static boolean spelunkeryShareStripeNoise = true;
     public static boolean perceptionTrailColors = true;
     public static boolean shouldersurfingPatternMemo = true;
     public static boolean subtleeffectsTickerRemoval = true;
@@ -2845,6 +2846,8 @@ public final class CoOConfig {
                 .define("stripeLookupMemo", true), v -> spelunkeryStripeLookupMemo = v);
         gate(builder.comment("Stone stripes read the biome of every block they walk; read it once per 4x4x4 biome cell. Same stripes. Server, world generation.")
                 .define("stripeQuartBiome", true), v -> spelunkeryStripeQuartBiome = v);
+        gate(builder.comment("Stone stripes: every stripe feature reads the same warped cellular noise, so compute it once per block per chunk and share it, and check a feature's height filter before its noise. Same stripes.")
+                .define("shareStripeNoise", true), v -> spelunkeryShareStripeNoise = v);
         builder.pop();
 
         builder.comment("Perception patches (client).").push("perception");

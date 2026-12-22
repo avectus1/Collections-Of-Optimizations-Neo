@@ -2,6 +2,9 @@
 
 By avectus1
 
+## 1.2.6
+- Spelunkery: stone stripes cost about a quarter less to generate. Its nine or so stripe features each computed the same warped cellular noise and read the same biome for every block of the chunk; both are now worked out once per chunk and shared between them. Features with a height filter also check it before computing any noise, instead of after. Same stripes: checked in game against fresh noise and biome reads (over 72 million biome reads and 229,000 noise reads, no differences). New option: `spelunkery.shareStripeNoise`
+
 ## 1.2.5
 - Create: Aeronautics (and anything drawn through a Veil shader program): fixed Levitite and other Veil-rendered blocks turning black (issue #3). The shader sampler patch skipped textures a shader didn't list, but Veil's shader wrapper keeps its textures itself and lists none, so it never got the block texture. The patch now only touches vanilla's own shader class
 - AsyncParticles 21.1.5 alphas: fixed a crash on startup. Those versions moved the class CoO's block entity patch called and keep block entity reads safe on their own, so the patch is now only used with older AsyncParticles versions that still have it

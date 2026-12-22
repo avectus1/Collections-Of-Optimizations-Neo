@@ -311,7 +311,8 @@
     "cognition.MixinCognitionFountainPlayerScan",
     "cognition.MixinCognitionObeliskPlayerScan",
     "snuffles.MixinFrostyFluffCarpetTouch",
-    "snuffles.MixinSnuffleFluffRegrow"
+    "snuffles.MixinSnuffleFluffRegrow",
+    "spelunkery.MixinSpelunkeryStripeNoiseShare"
   ],
   "client": [
     "vanilla.MixinEntityRenderDispatcherRendererCache",
