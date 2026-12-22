@@ -726,6 +726,7 @@ public final class CoOConfig {
     public static boolean vanillaSurfaceBiomeDispatch = true;
     public static boolean citadelIdentityMergedRules = true;
     public static boolean continuityPlainRandom = true;
+    public static boolean continuitySkipPlainEmissive = true;
     public static boolean morecullingCacheCantCull = true;
     public static boolean irisCacheTranslucencyOrder = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
@@ -2868,6 +2869,8 @@ public final class CoOConfig {
         builder.comment("Continuity patches (client).").push("continuity");
         gate(builder.comment("Continuity's connected and emissive texture passes make a thread-safe random for every block they mesh. Give them vanilla's single-threaded one, which runs the same generator. Same models.")
                 .define("plainRandom", true), v -> continuityPlainRandom = v);
+        gate(builder.comment("Emissive textures: check a block model's textures for an emissive one before copying all its quads, and skip the work for models without any (almost all of them). Same models.")
+                .define("skipPlainEmissive", true), v -> continuitySkipPlainEmissive = v);
         builder.pop();
 
         builder.comment("Iris patches (client).").push("iris");

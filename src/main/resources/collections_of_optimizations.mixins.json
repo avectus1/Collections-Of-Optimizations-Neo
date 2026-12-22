@@ -539,7 +539,8 @@
     "moreculling.MixinMoreCullingCantCullCache",
     "cognition.MixinCognitionDescriptionTooltips",
     "snuffles.MixinSnuffleModelParts",
-    "ironsspellbooks.MixinIsbEmptySyncedData"
+    "ironsspellbooks.MixinIsbEmptySyncedData",
+    "continuity.MixinContinuityEmissiveSkip"
   ],
   "injectors": {
     "defaultRequire": 0

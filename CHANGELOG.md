@@ -3,6 +3,7 @@
 By avectus1
 
 ## 1.2.6
+- Continuity: emissive textures cost about 80% less while building chunk meshes. For every block, Continuity copied all the quads of its model into a collector just to find out whether one of them had an emissive texture, which almost none do. CoO now looks at the quads' textures first and skips the copying when none is emissive. Same models: compared quad by quad on 3,360 blocks, emissive ones included. New option: `continuity.skipPlainEmissive`
 - Spelunkery: stone stripes cost about a quarter less to generate. Its nine or so stripe features each computed the same warped cellular noise and read the same biome for every block of the chunk; both are now worked out once per chunk and shared between them. Features with a height filter also check it before computing any noise, instead of after. Same stripes: checked in game against fresh noise and biome reads (over 72 million biome reads and 229,000 noise reads, no differences). New option: `spelunkery.shareStripeNoise`
 
 ## 1.2.5
