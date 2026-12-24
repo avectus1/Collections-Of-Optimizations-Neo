@@ -2,6 +2,9 @@
 
 By avectus1
 
+## 1.2.7
+- Continuity: fixed the game failing to start with the official Continuity build for NeoForge (the one that runs through Sinytra Connector). The emissive skip from 1.2.6 is made for the ContinuityNeoForge port, and is now left out when that port is not installed.
+
 ## 1.2.6
 - Twilight Forest: fixed a crash when rendering the Naga (and other multipart bosses). The entity renderer cache remembered the renderer from the dispatcher's map by entity type, but mods can answer differently for some entities (the Naga's segments share its type and get their own renderer), so a segment got the body's renderer. It now remembers the renderer the game actually returned, and leaves parts of multipart entities alone
 - More Culling: its face test between two block states keeps its answers in a small per-thread table instead of a shared map that built a key object and reordered itself on every face meshed. The face test costs about 80% less and More Culling's whole side check about 30% less while building chunk meshes. Same culling, checked on 960,000 face decisions over every block state. New option: `moreculling.cacheFaces`

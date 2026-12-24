@@ -607,7 +607,9 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
     private static final Map<String, String[]> NEEDS_METHOD = Map.of(
             "alexsmobs.MixinAlexsMobsServerEvents", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn", "static"},
             "alexsmobs.MixinAlexsMobsServerEventsInstance", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityFinalizeSpawn", "instance"},
-            "alexsmobs.MixinAlexsMobsServerEventsJoin", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityJoinLevel", "static"}
+            "alexsmobs.MixinAlexsMobsServerEventsJoin", new String[]{"alexsmobs", "com/github/alexthe666/alexsmobs/event/ServerEvents.class", "onEntityJoinLevel", "static"},
+            // only the ContinuityNeoForge port has this class; the official Continuity build for NeoForge is laid out differently
+            "continuity.MixinContinuityEmissiveSkip", new String[]{"continuity", "me/pepperbell/continuity/client/model/bakedmodel/ForwardingBakedModel.class", "getWrappedModel", "instance"}
     );
 
     private static final Map<String, Boolean> METHOD_CACHE = new HashMap<>();
