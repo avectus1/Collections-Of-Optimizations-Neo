@@ -303,6 +303,17 @@ public final class CoOConfig {
     public static boolean biolithFlatSearch = true;
     public static boolean simplyswordsSkipSwarmScanWithoutBees = true;
     public static boolean fdlibSweepSourcesOnSoundThread = true;
+    public static boolean hedgesbestiarySkipEggBlockSync = true;
+    public static boolean hedgesbestiaryFixFlyerNavigationLoop = true;
+    public static boolean hedgesbestiaryTemptCheckTameFirst = true;
+    public static boolean hedgesbestiaryCacheBeamRenderType = true;
+    public static int hedgesbestiaryTearacudaFleeScanInterval = 4;
+    public static int hedgesbestiaryHuntingScanSlowdown = 2;
+    public static boolean luminousbeastsSkipRedundantDimensionRefresh = true;
+    public static boolean luminousbeastsReuseModelLocations = true;
+    public static boolean luminousbeastsSkipForeignAnimationSync = true;
+    public static boolean luminousbeastsShareAnimationBuilds = true;
+    public static boolean luminousbeastsCacheProcedureTags = true;
 
     public static boolean terramitySkipItemAnimationCopies = true;
     public static boolean terramitySkipForeignEntityAnimations = true;
@@ -1482,6 +1493,45 @@ public final class CoOConfig {
         gate(builder
                 .comment("Sweep finished music sources on the sound thread a few times a second, instead of asking OpenAL about every one of them on the render thread every frame.")
                 .define("sweepSourcesOnSoundThread", true), v -> fdlibSweepSourcesOnSoundThread = v);
+        builder.pop();
+
+        builder.comment("Hedge's Bestiary patches.").push("hedgesbestiary");
+        gate(builder
+                .comment("Stop every Hedge's Bestiary egg from resending itself to the client on every tick of its hatch countdown (a block update, a block entity packet and a chunk section rebuild on the client, twenty times a second per egg, for data the client never reads). Only the chunk is marked for saving now; the cracking stages still show, since those go through the block state.")
+                .define("skipEggBlockSync", true), v -> hedgesbestiarySkipEggBlockSync = v);
+        gate(builder
+                .comment("Fix the Dawn Dove and Zappet rebuilding their navigator, move control and look control on every tick until their first flight. They get the navigator that matches whether they fly, as they already do after a landing.")
+                .define("fixFlyerNavigationLoop", true), v -> hedgesbestiaryFixFlyerNavigationLoop = v);
+        gate(builder
+                .comment("Check whether a mob can be tempted at all before searching for a player holding its food. The tempt goal searched first and only then checked whether breeding needs the mob tamed, throwing the search away for every wild one. Same answers.")
+                .define("temptCheckTameFirst", true), v -> hedgesbestiaryTemptCheckTameFirst = v);
+        gate(builder
+                .comment("Build the Zappet's zap beam render type once per texture instead of on every frame the beam is drawn. Client.")
+                .define("cacheBeamRenderType", true), v -> hedgesbestiaryCacheBeamRenderType = v);
+        gate(builder
+                .comment("Ticks between the Tearacuda's searches for predators to flee from (every living entity in a twenty block box, every other tick, per Tearacuda, in schools of up to eight). They start fleeing a few ticks later. Goals only run on even ticks, so odd values round down. 2 is stock.")
+                .defineInRange("tearacudaFleeScanInterval", 4, 2, 40), 2, v -> hedgesbestiaryTearacudaFleeScanInterval = v);
+        gate(builder
+                .comment("How many times less often the mod's predators look for prey (every living entity within their follow range, up to sixty blocks for the Dawn Dove). They pick up prey a little later; aggression towards players and responses to being hit are not affected. 1 is stock.")
+                .defineInRange("huntingScanSlowdown", 2, 1, 10), 1, v -> hedgesbestiaryHuntingScanSlowdown = v);
+        builder.pop();
+
+        builder.comment("Luminous Beasts patches.").push("luminousbeasts");
+        gate(builder
+                .comment("Skip the size refresh every Luminous Beasts mob does at the end of each base tick (which fires the entity size event and rebuilds the bounding box) when the size would not change. Every other refresh still runs.")
+                .define("skipRedundantDimensionRefresh", true), v -> luminousbeastsSkipRedundantDimensionRefresh = v);
+        gate(builder
+                .comment("Reuse the model, animation and texture locations of the mod's GeckoLib models instead of parsing new ones several times per mob per frame. Client.")
+                .define("reuseModelLocations", true), v -> luminousbeastsReuseModelLocations = v);
+        gate(builder
+                .comment("Turn away every entity that is not a Luminous Beasts mob from the mod's animation sync handler with one cached class check, instead of checking it against all thirty nine of its mob classes every tick on both sides.")
+                .define("skipForeignAnimationSync", true), v -> luminousbeastsSkipForeignAnimationSync = v);
+        gate(builder
+                .comment("Reuse one finished GeckoLib animation per name for the mod's animation controllers instead of building a new one every frame. GeckoLib only reads them, so a shared copy plays the same. Client.")
+                .define("shareAnimationBuilds", true), v -> luminousbeastsShareAnimationBuilds = v);
+        gate(builder
+                .comment("Build the tags the Tree Ents' leaf checks and the boat handler use once, instead of parsing and looking them up on every check. Same tags.")
+                .define("cacheProcedureTags", true), v -> luminousbeastsCacheProcedureTags = v);
         builder.pop();
 
         builder.comment("TerraBlender patches.").push("terrablender");

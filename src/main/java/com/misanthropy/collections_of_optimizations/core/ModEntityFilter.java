@@ -2,6 +2,7 @@ package com.misanthropy.collections_of_optimizations.core;
 
 public final class ModEntityFilter {
 
+    public static final ModEntityFilter LUMINOUS_BEASTS = new ModEntityFilter("net.mcreator.luminousbeasts.entity.");
     public static final ModEntityFilter TERRAMITY = new ModEntityFilter("net.mcreator.terramity.entity.");
     public static final ModEntityFilter ARMAGEDDON = new ModEntityFilter("net.mcreator.armageddonmod.entity.");
     public static final ModEntityFilter BORN_IN_CHAOS = new ModEntityFilter("net.mcreator.borninchaosv.entity.");
