@@ -293,6 +293,31 @@ public final class FlatClimateTree {
       }
    }
 
+   // Read-only views for BiolithFlatSearch, which walks the same flat arrays in Biolith's order.
+   public int nodeCount() {
+      return this.nodes.length;
+   }
+
+   public int firstChildOf(int node) {
+      return this.firstChild[node];
+   }
+
+   public int childCountOf(int node) {
+      return this.childCount[node];
+   }
+
+   public Object nodeAt(int node) {
+      return this.nodes[node];
+   }
+
+   public Object valueAt(int node) {
+      return this.values[node];
+   }
+
+   public long distanceTo(int node, long[] t) {
+      return this.distance(node, t);
+   }
+
    private boolean sameAsNodeDistance(Object metric) {
       try {
          SplittableRandom random = new SplittableRandom((long)this.nodes.length);

@@ -28,6 +28,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -82,9 +84,10 @@ public abstract class MixinInjectorRegionOnDemand {
         this.coo$regionsUnused = unused;
     }
 
-    @WrapOperation(method = "getNoiseBiome", require = 0, at = @At(value = "INVOKE",
+    // Redirects rather than wraps: these run on every biome cell, and a wrap creates an object per call.
+    @Redirect(method = "getNoiseBiome", require = 0, at = @At(value = "INVOKE",
             target = "Ldev/worldgen/lithostitched/impl/worldgen/biomeinjector/region/RegionManager;getRegion(Lnet/minecraft/world/level/levelgen/DensityFunction$FunctionContext;Lnet/minecraft/core/Holder;)Lnet/minecraft/resources/ResourceKey;"))
-    private ResourceKey<?> coo$regionOnDemand(RegionManager manager, DensityFunction.FunctionContext context, Holder<?> biome, Operation<ResourceKey<?>> original) {
+    private ResourceKey<?> coo$regionOnDemand(RegionManager manager, DensityFunction.FunctionContext context, Holder<?> biome) {
         if (CoOConfig.lithostitchedSkipUnusedRegions && this.coo$regionsUnused) {
             return COO$UNUSED_REGION;
         }
@@ -95,29 +98,31 @@ public abstract class MixinInjectorRegionOnDemand {
                 return InjectorRegionFrames.PENDING;
             }
         }
-        return original.call(manager, context, biome);
+        return manager.getRegion(context, (Holder) biome);
     }
 
-    /** One frame per (possibly nested) biome lookup, so a deferred region always belongs to its own lookup. */
-    @WrapMethod(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;")
-    private Holder<?> coo$regionFrame(int x, int y, int z, Climate.Sampler sampler, Operation<Holder<?>> original) {
-        if (!CoOConfig.lithostitchedLazyRegions) {
-            return original.call(x, y, z, sampler);
-        }
-        InjectorRegionFrames.push();
-        try {
-            return original.call(x, y, z, sampler);
-        } finally {
-            InjectorRegionFrames.pop();
-        }
+    /**
+     * One frame per (possibly nested) biome lookup, so a deferred region always belongs to its own lookup.
+     * Pushed at the start and popped at every return; a lookup that throws leaves its frame behind, and
+     * push() clears such leftovers once the stack gets implausibly deep.
+     */
+
+    @Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("HEAD"))
+    private void coo$pushFrame(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<?>> cir) {
+        if (CoOConfig.lithostitchedLazyRegions) InjectorRegionFrames.push();
+    }
+
+    @Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("RETURN"))
+    private void coo$popFrame(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<?>> cir) {
+        if (CoOConfig.lithostitchedLazyRegions) InjectorRegionFrames.pop();
     }
 
     /** Only the injectors that target the biome at hand, in the same order: the others return false at once anyway. */
-    @WrapOperation(method = "getNoiseBiome", require = 0, at = @At(value = "INVOKE",
+    @Redirect(method = "getNoiseBiome", require = 0, at = @At(value = "INVOKE",
             target = "Ljava/util/Map;getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
-    private Object coo$replacementsForBiome(Map<?, ?> map, Object key, Object fallback, Operation<Object> original,
+    private Object coo$replacementsForBiome(Map<Object, Object> map, Object key, Object fallback,
                                             @Local(ordinal = 0) Holder<?> biome) {
-        Object result = original.call(map, key, fallback);
+        Object result = map.getOrDefault(key, fallback);
         if (!CoOConfig.lithostitchedReplaceByBiome || key != ReplacePartially.CODEC || !(result instanceof List<?> list) || list.isEmpty()) {
             return result;
         }

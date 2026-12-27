@@ -300,6 +300,7 @@ public final class CoOConfig {
     public static boolean biolithRestampSwappedBiomeSource = true;
     public static boolean biolithEarlyRegistryCapture = true;
     public static boolean biolithReuseBiomeEntries = true;
+    public static boolean biolithFlatSearch = true;
 
     public static boolean terramitySkipItemAnimationCopies = true;
     public static boolean terramitySkipForeignEntityAnimations = true;
@@ -418,6 +419,7 @@ public final class CoOConfig {
     public static boolean lithostitchedLazyRegions = true;
     public static boolean lithostitchedReplaceByBiome = true;
     public static boolean lithostitchedIdentityDensityValues = true;
+    public static boolean lithostitchedClimateFirst = true;
     public static boolean lithostitchedCacheBlockSwapMap = true;
 
     public static boolean bossesriseNarrowCinematicScan = true;
@@ -1462,6 +1464,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("Return Biolith's cached biome list without entering its lock. Biolith synchronizes on the biome source on every single biome lookup, and world generation runs those lookups on several threads at once.")
                 .define("reuseBiomeEntries", true), v -> biolithReuseBiomeEntries = v);
+        gate(builder
+                .comment("Run Biolith's biome search (best and second-best biome for every lookup) over a flat copy of the biome tree. Same order, same pruning, same answers, without the objects Biolith creates on every lookup. Each tree is checked against Biolith's own search before it is used.")
+                .define("flatSearch", true), v -> biolithFlatSearch = v);
         builder.pop();
 
         builder.comment("TerraBlender patches.").push("terrablender");
@@ -2577,6 +2582,9 @@ public final class CoOConfig {
                 .define("reuseSampledDensity", true), v -> lithostitchedReuseSampledDensity = v);
         gate(builder.comment("Biome injectors share density values within one biome lookup through a map keyed by the density function, and hashing one walks its whole tree. Key them by instance instead. Server, world generation.")
                 .define("identityDensityValues", true), v -> lithostitchedIdentityDensityValues = v);
+        gate(builder
+                .comment("Check a biome injector's climate conditions before its density function conditions. Every condition has to hold, so a failing climate condition already decides the answer, and the density functions behind it are not computed for nothing.")
+                .define("climateFirst", true), v -> lithostitchedClimateFirst = v);
         gate(builder.comment("Biome injectors sample the region of every biome cell, but only injectors with a region filter look at it. With none loaded, skip the sample. Server, world generation.")
                 .define("skipUnusedRegions", true), v -> lithostitchedSkipUnusedRegions = v);
         gate(builder.comment("The all_of surface condition walks an array, and when all its parts are vanilla lazy conditions it keeps its answer until the column or block changes. Same surfaces. Server, world generation.")

@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -26,12 +27,12 @@ public abstract class MixinParameterMapIdentityResults {
     @Unique
     private static final ThreadLocal<Object[]> COO$CURRENT = ThreadLocal.withInitial(() -> new Object[2]);
 
-    @WrapOperation(method = "lambda$matches$6", require = 0, at = @At(value = "INVOKE",
+    @Redirect(method = "lambda$matches$6", require = 0, at = @At(value = "INVOKE",
             target = "Ljava/util/HashMap;computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"))
     @SuppressWarnings("unchecked")
-    private static Object coo$byInstance(HashMap<Object, Object> shared, Object key, Function<Object, Object> compute, Operation<Object> original) {
+    private static Object coo$byInstance(HashMap<Object, Object> shared, Object key, Function<Object, Object> compute) {
         if (!CoOConfig.lithostitchedIdentityDensityValues || !(key instanceof DensityFunction)) {
-            return original.call(shared, key, compute);
+            return shared.computeIfAbsent(key, compute);
         }
         Object[] current = COO$CURRENT.get();
         IdentityHashMap<Object, Object> values;

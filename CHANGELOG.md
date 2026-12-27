@@ -2,6 +2,12 @@
 
 By avectus1
 
+## 1.2.8
+- Biolith: the biome lookup cache works again with Biolith installed. Biolith answers every overworld lookup from its own early return, so the cache never saw a lookup; it now sits outside Biolith's hook.
+- Biolith: its best and second-best biome search runs over CoO's flat copy of the biome tree, in Biolith's exact order with its exact rules, about 30% cheaper. Each tree is checked against Biolith's own search before it is used, and 3.6 million lookups in a test world gave the same answers.
+- Lithostitched: biome injector checks look at climate conditions before density function conditions, so a failing climate condition skips the density functions behind it. Same answers.
+- Lithostitched: CoO's own hooks in the biome injector no longer create a throwaway object on every biome cell.
+
 ## 1.2.7
 - Continuity: fixed the game failing to start with the official Continuity build for NeoForge (the one that runs through Sinytra Connector). The emissive skip from 1.2.6 is made for the ContinuityNeoForge port, and is now left out when that port is not installed.
 

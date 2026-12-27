@@ -184,7 +184,10 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("vanilla.MixinClimateRTreeNodeIndex", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeSort", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("vanilla.MixinClimateRTreeWeakLast", new String[]{"c2me_opts_accel_opencl"}),
-            Map.entry("vanilla.MixinMultiNoiseBiomeLookupCache", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
+            Map.entry("vanilla.MixinMultiNoiseBiomeLookupCache", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2", "biolith"}),
+            Map.entry("biolith.MixinBiolithBiomeLookupCache", new String[]{"c2me_opts_accel_opencl", "generatoraccelerator2"}),
+            Map.entry("biolith.MixinBiolithFlatSearch", new String[]{"c2me_opts_accel_opencl"}),
+            Map.entry("biolith.MixinBiolithFlatTree", new String[]{"c2me_opts_accel_opencl"}),
             Map.entry("immersiveweathering.MixinAreaCheck", new String[]{"iwt"}),
             Map.entry("immersiveweathering.MixinBlockGrowthHandler", new String[]{"iwt"}),
             // Valkyrien Skies and Sable (Create Aeronautics) overwrite BlockGetter#clip to hit ships / sub-levels;

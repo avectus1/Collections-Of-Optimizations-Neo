@@ -52,6 +52,11 @@ public final class InjectorRegionFrames {
 
     public static void push() {
         Stack stack = STACKS.get();
+        if (stack.depth > 256) {
+            // A lookup that threw never popped its frame; nothing deeper than this is real nesting.
+            for (int d = 0; d < stack.depth; d++) stack.frames[d].clear();
+            stack.depth = 0;
+        }
         if (stack.depth == stack.frames.length) {
             stack.frames = java.util.Arrays.copyOf(stack.frames, stack.depth * 2);
         }

@@ -5,6 +5,7 @@
   "plugin": "com.misanthropy.collections_of_optimizations.core.CoOMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "lithostitched.MixinParameterMapClimateFirst",
     "lithostitched.MixinParameterMapIdentityResults",
     "lithostitched.MixinSampleDensityConditionReuse",
     "vanilla.MixinEntityRendererSlot",
@@ -53,6 +54,9 @@
     "balm.MixinConfigReflection",
     "bettercombat.MixinOffhandOnlyTwoHandedCheck",
     "bettercombat.MixinWeaponRegistry",
+    "biolith.MixinBiolithBiomeLookupCache",
+    "biolith.MixinBiolithFlatSearch",
+    "biolith.MixinBiolithFlatTree",
     "biolith.MixinMinecraftServerBiolith",
     "biolith.MixinMultiNoiseBiomeSourceBiolith",
     "biolith.MixinWorldStemBiolith",
