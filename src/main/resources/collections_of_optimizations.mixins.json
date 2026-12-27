@@ -55,6 +55,9 @@
     "bettercombat.MixinOffhandOnlyTwoHandedCheck",
     "bettercombat.MixinWeaponRegistry",
     "biolith.MixinBiolithBiomeLookupCache",
+    "simplyswords.MixinLevelSwarmBeeCount",
+    "simplyswords.MixinSSBeeCount",
+    "simplyswords.MixinSSHivemindSkipScan",
     "biolith.MixinBiolithFlatSearch",
     "biolith.MixinBiolithFlatTree",
     "biolith.MixinMinecraftServerBiolith",
@@ -319,6 +322,9 @@
     "spelunkery.MixinSpelunkeryStripeNoiseShare"
   ],
   "client": [
+    "fdlib.MixinFdLibSourceSweep",
+    "fdlib.SoundEngineExecutorAccessor",
+    "fdlib.SoundManagerEngineAccessor",
     "vanilla.MixinEntityRenderDispatcherRendererCache",
     "vanilla.MixinShaderInstanceUnusedSamplers",
     "swinginglanterns.MixinLanternChainHelperLod",

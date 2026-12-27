@@ -47,10 +47,11 @@ public abstract class MixinTickingTrackerMemo {
    public void setLevel(long chunkPos, int level) {
       this.coo$firstKey = Long.MIN_VALUE;
       this.coo$secondKey = Long.MIN_VALUE;
-      if (level >= 33) {
-         this.chunks.remove(chunkPos);
-      } else {
-         this.chunks.put(chunkPos, (byte)level);
+      if (!com.misanthropy.collections_of_optimizations.core.TickingChanges.tracked) com.misanthropy.collections_of_optimizations.core.TickingChanges.tracked = true;
+      byte previous = level >= 33 ? this.chunks.remove(chunkPos) : this.chunks.put(chunkPos, (byte)level);
+      // 32 and below ticks block entities (ChunkLevel.isBlockTicking); only a crossing matters to parked ones
+      if (previous <= 32 != level <= 32) {
+         com.misanthropy.collections_of_optimizations.core.TickingChanges.VERSION.incrementAndGet();
       }
    }
 }

@@ -52,6 +52,12 @@ public abstract class MixinLevelServerBlockEntityPark {
     @Unique
     private int coo$sweepIn;
 
+    @Unique
+    private int coo$seenVersion;
+
+    @Unique
+    private int coo$recheckIn;
+
     @Inject(method = "tickBlockEntities", at = @At("HEAD"), require = 0)
     private void coo$unpark(CallbackInfo ci) {
         Long2ObjectOpenHashMap<ArrayList<TickingBlockEntity>> parked = this.coo$parked;
@@ -63,6 +69,14 @@ public abstract class MixinLevelServerBlockEntityPark {
         if (sweep) {
             this.coo$sweepIn = 200;
         }
+        // A parked chunk can only start ticking again when some chunk's ticking level crosses the line, so
+        // between such changes there is nothing to find; still look once a second, in case of a missed change.
+        int version = com.misanthropy.collections_of_optimizations.core.TickingChanges.VERSION.get();
+        if (!all && !sweep && CoOConfig.vanillaUnparkOnTickingChange && com.misanthropy.collections_of_optimizations.core.TickingChanges.tracked && version == this.coo$seenVersion && --this.coo$recheckIn > 0) {
+            return;
+        }
+        this.coo$seenVersion = version;
+        this.coo$recheckIn = 20;
         ObjectIterator<Long2ObjectMap.Entry<ArrayList<TickingBlockEntity>>> it = parked.long2ObjectEntrySet().fastIterator();
         while (it.hasNext()) {
             Long2ObjectMap.Entry<ArrayList<TickingBlockEntity>> entry = it.next();

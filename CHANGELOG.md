@@ -8,6 +8,11 @@ By avectus1
 - Lithostitched: biome injector checks look at climate conditions before density function conditions, so a failing climate condition skips the density functions behind it. Same answers.
 - Lithostitched: CoO's own hooks in the biome injector no longer create a throwaway object on every biome cell.
 
+Ported from Collections of Optimizations 6.0.20 for Forge:
+- Simply Swords: every server tick, in every dimension, it looked for an active Hivemind swarm by walking every entity in the level. CoO keeps a count of Simply Swords bees per level and skips that walk when there are none. New option: `simplyswords.skipSwarmScanWithoutBees`
+- FDLib: finished music sources were checked through OpenAL on the render thread every frame, while the sound thread used OpenAL too. The check now runs on the sound thread a few times a second, and only when there is something to check. New option: `fdlib.sweepSourcesOnSoundThread`
+- Parked block entities (in loaded chunks that do not tick) only look at their chunks again when a chunk starts or stops ticking, and once a second anyway, instead of every tick. They still start again on the very next tick. New option: `vanilla.unparkOnTickingChange`
+
 ## 1.2.7
 - Continuity: fixed the game failing to start with the official Continuity build for NeoForge (the one that runs through Sinytra Connector). The emissive skip from 1.2.6 is made for the ContinuityNeoForge port, and is now left out when that port is not installed.
 

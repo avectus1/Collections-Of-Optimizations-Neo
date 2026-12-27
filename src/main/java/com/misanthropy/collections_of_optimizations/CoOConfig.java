@@ -301,6 +301,8 @@ public final class CoOConfig {
     public static boolean biolithEarlyRegistryCapture = true;
     public static boolean biolithReuseBiomeEntries = true;
     public static boolean biolithFlatSearch = true;
+    public static boolean simplyswordsSkipSwarmScanWithoutBees = true;
+    public static boolean fdlibSweepSourcesOnSoundThread = true;
 
     public static boolean terramitySkipItemAnimationCopies = true;
     public static boolean terramitySkipForeignEntityAnimations = true;
@@ -450,6 +452,7 @@ public final class CoOConfig {
     public static boolean vanillaReplayVillagerLayers = true;
     public static boolean vanillaRingEarlyAnswer = true;
     public static boolean vanillaParkServerBlockEntities = true;
+    public static boolean vanillaUnparkOnTickingChange = true;
     public static boolean vanillaSleepIdleItems = true;
     public static boolean vanillaMergeSettledItems = true;
     public static boolean vanillaSleepIdleOrbs = true;
@@ -1469,6 +1472,18 @@ public final class CoOConfig {
                 .define("flatSearch", true), v -> biolithFlatSearch = v);
         builder.pop();
 
+        builder.comment("Simply Swords patches.").push("simplyswords");
+        gate(builder
+                .comment("Skip the every-tick search for an active Hivemind swarm (a walk over every entity in the level) when the level has none of Simply Swords' bees.")
+                .define("skipSwarmScanWithoutBees", true), v -> simplyswordsSkipSwarmScanWithoutBees = v);
+        builder.pop();
+
+        builder.comment("FDLib patches.").push("fdlib");
+        gate(builder
+                .comment("Sweep finished music sources on the sound thread a few times a second, instead of asking OpenAL about every one of them on the render thread every frame.")
+                .define("sweepSourcesOnSoundThread", true), v -> fdlibSweepSourcesOnSoundThread = v);
+        builder.pop();
+
         builder.comment("TerraBlender patches.").push("terrablender");
         gate(builder
                 .comment("Cache TerraBlender's per-block namespace lookup for the duration of a biome.")
@@ -2130,6 +2145,9 @@ public final class CoOConfig {
         gate(builder
                 .comment("On the server, stop visiting block entities whose chunk is not ticking blocks. Server.")
                 .define("parkServerBlockEntities", true), v -> vanillaParkServerBlockEntities = v);
+        gate(builder
+                .comment("Parked block entities only look at their chunks again when some chunk starts or stops ticking (and once a second anyway), instead of every tick.")
+                .define("unparkOnTickingChange", true), v -> vanillaUnparkOnTickingChange = v);
         gate(builder
                 .comment("Dropped items that lie still on the ground stop running their whole tick. Server.")
                 .define("sleepIdleItems", true), v -> vanillaSleepIdleItems = v);
