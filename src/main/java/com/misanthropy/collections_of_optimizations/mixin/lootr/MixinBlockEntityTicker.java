@@ -57,6 +57,33 @@ public abstract class MixinBlockEntityTicker {
         }
     }
 
+    /**
+     * Lootr only counts a chunk as loaded if it was already a full chunk at the moment it loaded. A chunk that loads
+     * as a border chunk and becomes full later (common with C2ME, a moving player or a growing view distance) is never
+     * counted, and every loot chest within two chunks of it waits forever, until a player opens it. About once a
+     * second per waiting chunk, any full chunk around it that Lootr missed is added to its list.
+     */
+    @Unique
+    private static boolean coo$noteFullChunks(ServerLevel level, ChunkPos center, Set<ChunkPos> loaded, long key) {
+        if (((level.getGameTime() + (key ^ (key >>> 32))) % 20L) != 0L) return false;
+        java.util.Set<ChunkPos> target = null;
+        boolean added = false;
+        for (int x = center.x - 2; x <= center.x + 2; x++) {
+            for (int z = center.z - 2; z <= center.z + 2; z++) {
+                ChunkPos pos = new ChunkPos(x, z);
+                if (loaded.contains(pos)) continue;
+                net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null || !chunk.getFullStatus().isOrAfter(net.minecraft.server.level.FullChunkStatus.FULL)) continue;
+                if (target == null) {
+                    target = LootrLoadedChunksAccessor.coo$loadedChunks().computeIfAbsent(level.dimension(), k -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+                }
+                target.add(pos);
+                added = true;
+            }
+        }
+        return added;
+    }
+
     /** Game time each chunk was first reported as not loaded while Lootr was waiting on it. */
     @Unique
     private final Long2LongOpenHashMap coo$unloadedSince = new Long2LongOpenHashMap();
@@ -84,7 +111,16 @@ public abstract class MixinBlockEntityTicker {
             if (!this.coo$unloadedSince.isEmpty()) {
                 this.coo$unloadedSince.remove(key);
             }
+            if (status != BlockEntityTicker.ChunkLoadStatus.COMPLETE && coo$noteFullChunks(level, entry.chunkPos(), loaded, key)) {
+                status = original.call(entry, level, loaded);
+            }
             return status;
+        }
+        // Still held by the server (generated but not promoted to a full chunk yet, which with C2ME, ByePregen or a
+        // fast flight can last minutes): it is coming, so keep waiting instead of forgetting its chests.
+        if (level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key) != null) {
+            this.coo$unloadedSince.remove(key);
+            return BlockEntityTicker.ChunkLoadStatus.NOT_FULLY_LOADED;
         }
         long now = level.getGameTime();
         long since = this.coo$unloadedSince.getOrDefault(key, Long.MIN_VALUE);

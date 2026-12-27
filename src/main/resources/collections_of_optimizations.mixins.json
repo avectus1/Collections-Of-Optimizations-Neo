@@ -171,6 +171,7 @@
     "lithostitched.MixinBlockSwapStructureProcessor",
     "lithostitched.MixinLithostitchedTemplates",
     "lootr.MixinBlockEntityTicker",
+    "lootr.LootrLoadedChunksAccessor",
     "majruszsdifficulty.MixinMobCategoryLimitMemo",
     "majruszsdifficulty.MixinMobCountsLimitMemo",
     "majruszsdifficulty.MixinPhantomSpawnerForgetPlayer",

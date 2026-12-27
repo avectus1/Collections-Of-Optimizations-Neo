@@ -1436,7 +1436,7 @@ public final class CoOConfig {
                 .comment("Skip Lootr's per-server-tick container conversion pass while its queues are empty.")
                 .define("skipIdleTileTicker", true), v -> lootrSkipIdleTileTicker = v);
         gate(builder
-                .comment("Give a chunk a few seconds to finish loading before Lootr gives up on its loot chests.")
+                .comment("Keep Lootr waiting on a chunk the server still holds (generated but not fully loaded yet), and give other chunks a few seconds, before it gives up on their loot chests.")
                 .define("keepFreshChunks", true), v -> lootrKeepFreshChunks = v);
         builder.pop();
 
