@@ -22,7 +22,7 @@ public abstract class MixinEntityCallbacksClassPresence {
         ((ClassPresence.Holder) this.this$0).coo$classPresence().added(entity.getClass());
     }
 
-    @Inject(method = "onTrackingEnd(Lnet/minecraft/world/entity/Entity;)V", at = @At("HEAD"))
+    @Inject(method = "onTrackingEnd(Lnet/minecraft/world/entity/Entity;)V", at = @At("TAIL"))
     private void coo$untracked(Entity entity, CallbackInfo ci) {
         ((ClassPresence.Holder) this.this$0).coo$classPresence().removed(entity.getClass());
     }

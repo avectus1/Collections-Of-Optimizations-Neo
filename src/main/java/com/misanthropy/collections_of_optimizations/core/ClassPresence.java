@@ -36,6 +36,32 @@ public final class ClassPresence {
         ClassPresence coo$classPresence();
     }
 
+    /** Verify mode: compares the counts with the entities the level can list right now. */
+    public void verifyAgainst(Iterable<? extends net.minecraft.world.entity.Entity> entities, String level) {
+        Reference2IntOpenHashMap<Class<?>> actual = new Reference2IntOpenHashMap<>();
+        for (net.minecraft.world.entity.Entity e : entities) {
+            actual.addTo(e.getClass(), 1);
+        }
+        int wrong = 0;
+        for (Reference2IntMap.Entry<Class<?>> entry : actual.reference2IntEntrySet()) {
+            if (this.counts.getInt(entry.getKey()) != entry.getIntValue()) {
+                wrong++;
+                if (wrong <= 5) {
+                    org.slf4j.LoggerFactory.getLogger("CoO").warn("class presence count off in {}: {} counted {} listed {}", level, entry.getKey().getSimpleName(), this.counts.getInt(entry.getKey()), entry.getIntValue());
+                }
+            }
+        }
+        for (Reference2IntMap.Entry<Class<?>> entry : this.counts.reference2IntEntrySet()) {
+            if (!actual.containsKey(entry.getKey()) && entry.getIntValue() != 0) {
+                wrong++;
+                if (wrong <= 5) {
+                    org.slf4j.LoggerFactory.getLogger("CoO").warn("class presence count off in {}: {} counted {} listed 0", level, entry.getKey().getSimpleName(), entry.getIntValue());
+                }
+            }
+        }
+        org.slf4j.LoggerFactory.getLogger("CoO").info("class presence counts in {}: {} classes, {} off", level, actual.size(), wrong);
+    }
+
     public String debug(Class<?> type) {
         return "count=" + this.counts.getInt(type) + " version=" + this.version + " classes=" + this.counts.size();
     }

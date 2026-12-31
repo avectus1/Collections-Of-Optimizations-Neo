@@ -17,11 +17,12 @@ By avectus1
 - Villagers keep the weighted list of their gossip between talks until it changes. Same picks. New option: `vanilla.gossipTransferCache`
 - Removing an effect a mob doesn't have returns right away instead of posting NeoForge's effect removal event first. New option: `vanilla.skipAbsentEffectRemoval`
 - Deeper and Darker: the block break handler returns at once for blocks it doesn't handle.
+- Fixed: CoO's counts of Aquamirae Shellbacks, Withers (Wither Reincarnated) and Qliphoth Awakening boss spawners could drop to zero while one was still there, after its chunk went out of range and came back (NeoForge calls "removed from level" then but not "added" again). Those patches could then skip a check they needed, like hitting a Shellback's parts. They now count from the level's own tracking, which always comes in pairs.
 
 Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.
 
 Ported from Collections of Optimizations 6.0.20 for Forge:
-- Simply Swords: every server tick, in every dimension, it looked for an active Hivemind swarm by walking every entity in the level. CoO keeps a count of Simply Swords bees per level and skips that walk when there are none. New option: `simplyswords.skipSwarmScanWithoutBees`
+- Simply Swords: every server tick, in every dimension, it looked for an active Hivemind swarm by walking every entity in the level. CoO skips that walk when the level has none of Simply Swords' bees (counted from the level's entity tracking). New option: `simplyswords.skipSwarmScanWithoutBees`
 - FDLib: finished music sources were checked through OpenAL on the render thread every frame, while the sound thread used OpenAL too. The check now runs on the sound thread a few times a second, and only when there is something to check. New option: `fdlib.sweepSourcesOnSoundThread`
 - Parked block entities (in loaded chunks that do not tick) only look at their chunks again when a chunk starts or stops ticking, and once a second anyway, instead of every tick. They still start again on the very next tick. New option: `vanilla.unparkOnTickingChange`
 - Hedge's Bestiary: eggs no longer resend themselves to every nearby player (and rebuild their chunk on the client) every tick while hatching; the Dawn Dove and Zappet stop rebuilding their navigation every tick before their first flight; the tempt goal checks taming before searching for players; the Zappet beam render type is built once; Tearacudas and the mod's predators scan for threats and prey less often (configurable). New section: `hedgesbestiary`
