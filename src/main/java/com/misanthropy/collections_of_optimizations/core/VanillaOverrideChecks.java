@@ -70,6 +70,30 @@ public final class VanillaOverrideChecks {
         }
     };
 
+    private static final Set<String> EFFECT_REMOVERS = Set.of("removeEffect", "removeEffectNoUpdate");
+
+    private static final ClassValue<Boolean> STOCK_EFFECT_REMOVAL = new ClassValue<>() {
+        @Override
+        protected Boolean computeValue(Class<?> type) {
+            try {
+                for (Class<?> c = type; c != null && c != net.minecraft.world.entity.LivingEntity.class; c = c.getSuperclass()) {
+                    for (Method method : c.getDeclaredMethods()) {
+                        if (method.getParameterCount() == 1 && EFFECT_REMOVERS.contains(method.getName())) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+    };
+
+    public static boolean stockEffectRemoval(Class<?> entityClass) {
+        return STOCK_EFFECT_REMOVAL.get(entityClass);
+    }
+
     private VanillaOverrideChecks() {
     }
 

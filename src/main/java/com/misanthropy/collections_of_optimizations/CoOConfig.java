@@ -9,6 +9,10 @@ import java.util.function.DoubleConsumer;
 import java.util.function.IntConsumer;
 
 public final class CoOConfig {
+    public static boolean vanillaClassPresenceGoals = true;
+    public static boolean vanillaSkipAbsentEffectRemoval = true;
+    public static boolean vanillaPathfindingBackoff = true;
+    public static boolean vanillaGossipTransferCache = true;
     public static boolean isbAffinityRingGuiLight = true;
     public static boolean ironsspellbooksShareEmptySyncedData = true;
     public static boolean obscureTooltipsNoIconParticles = true;
@@ -137,6 +141,7 @@ public final class CoOConfig {
     public static boolean vanillaKeepOptionsOnLoadError = true;
     public static boolean alexscavesSkipDeadCaveMaps = true;
     public static boolean alexscavesRadiumEntityCollisions = true;
+    public static boolean alexscavesSkipMovingBlockSearch = true;
     public static boolean alexscavesBiomeSampleTickCache = true;
     public static int chunksendingCacheSweepInterval = 20;
     public static boolean illusionerSkipIdleEncounterTick = true;
@@ -441,6 +446,8 @@ public final class CoOConfig {
     public static boolean soulsweaponsLeanDespawnTimer = true;
     public static boolean soulsweaponsCacheModPresence = true;
     public static boolean soulsweaponsSkipIdlePostureMax = true;
+    public static boolean soulsweaponsSendBarsOnChange = true;
+    public static boolean soulsweaponsSkipIdleBuildupTick = true;
     public static boolean konweaponSkipItemAnimationCopies = true;
     public static boolean immersiveaircraftBatchOverlay = true;
     public static boolean ftbchunksSkipHiddenMinimapWork = true;
@@ -530,6 +537,11 @@ public final class CoOConfig {
     public static boolean mowziesmobsCacheUmvuthanaLeader = true;
     public static boolean mowziesmobsLeanModelBoxVectors = true;
     public static boolean mowziesmobsSkipBlankElokosaTransform = true;
+    public static boolean mowziesmobsSharedThreatScan = true;
+    public static boolean mowziesmobsTamedAvoidFirst = true;
+    public static boolean mowziesmobsLeaderById = true;
+    public static boolean mowziesmobsShortcutPathTypes = true;
+    public static boolean mowziesmobsSkipWeightlessCycles = true;
     public static boolean mowziesmobsLeanLayerBoneScan = true;
     public static boolean mowziesmobsCacheEffectRenderTypes = true;
     public static boolean pickupnotifierSkipOpaqueSpriteBuffer = true;
@@ -742,6 +754,7 @@ public final class CoOConfig {
     public static boolean vanillaPoolChunkInflaters = true;
     public static boolean vanillaSurfaceBiomeDispatch = true;
     public static boolean citadelIdentityMergedRules = true;
+    public static boolean citadelBiomeDispatchSurfaceRules = true;
     public static boolean continuityPlainRandom = true;
     public static boolean continuitySkipPlainEmissive = true;
     public static boolean morecullingCacheCantCull = true;
@@ -1232,6 +1245,8 @@ public final class CoOConfig {
         builder.comment("Citadel patches.").push("citadel");
         gate(builder.comment("Citadel merges its surface rules into the overworld's for every chunk and looks the result up by hashing the whole rule tree under a shared lock. Look it up by identity first. Same rules. Server, world generation.")
                 .define("identityMergedRules", true), v -> citadelIdentityMergedRules = v);
+        gate(builder.comment("Surface rules registered with Citadel (Alex's Caves' cave biomes) are each a biome test that every block of every chunk runs through. Look the block's biome up once and run only that biome's rules, then the overworld's. Same blocks. Server.")
+                .define("biomeDispatchSurfaceRules", true), v -> citadelBiomeDispatchSurfaceRules = v);
         gate(builder
                 .comment("Draw Citadel model boxes (Alex's Mobs, Alex's Caves and every other Citadel model) through Embeddium's bulk vertex writer, the same path Embeddium gives vanilla models.")
                 .define("fastModelRender", true), v -> citadelFastModelRender = v);
@@ -1488,6 +1503,15 @@ public final class CoOConfig {
         gate(builder
                 .comment("Skip the every-tick search for an active Hivemind swarm (a walk over every entity in the level) when the level has none of Simply Swords' bees.")
                 .define("skipSwarmScanWithoutBees", true), v -> simplyswordsSkipSwarmScanWithoutBees = v);
+        builder.pop();
+
+        builder.comment("Soulslike Weaponry patches.").push("soulsweapons");
+        gate(builder.comment("Read the Chungus despawn timer that is checked on every entity every tick without creating and saving a data tag on every entity. Server.")
+                .define("leanDespawnTimer", true), v -> soulsweaponsLeanDespawnTimer = v);
+        gate(builder.comment("Send the posture, target posture and frost bars to players only when they change (and every five seconds), instead of every tick. Server.")
+                .define("sendBarsOnChange", true), v -> soulsweaponsSendBarsOnChange = v);
+        gate(builder.comment("Skip the posture, bleed and frost tick for mobs that have none of the three, on ticks where it can't do anything.")
+                .define("skipIdleBuildupTick", true), v -> soulsweaponsSkipIdleBuildupTick = v);
         builder.pop();
 
         builder.comment("YUNG's API patches.").push("yungsapi");
@@ -1865,6 +1889,8 @@ public final class CoOConfig {
             .define("radiumEntityCollisions", true),
          v -> alexscavesRadiumEntityCollisions = v
       );
+        gate(builder.comment("Alex's Caves searches for moving blocks (magnet blocks, falling trees) around every entity on every move. Keep a count per level and skip the search when there are none. Same results.")
+                .define("skipMovingBlockSearch", true), v -> alexscavesSkipMovingBlockSearch = v);
         gate(
          builder.comment("When every cave biome is set to disabled_completely in alexscaves_biome_generation, skip Alex's Caves' cave biome placement check on every biome lookup in every dimension.")
             .define("skipDisabledBiomeHook", true),
@@ -1919,6 +1945,14 @@ public final class CoOConfig {
         builder.pop();
 
         builder.comment("Vanilla patches. These are the only patches here that are not aimed at a specific mod.").push("vanilla");
+        gate(builder.comment("Target and flee goals (\"attack the nearest villager\", \"flee from wolves\") skip their search when the whole level holds none of that kind of mob. Same results. Server.")
+                .define("classPresenceGoals", true), v -> vanillaClassPresenceGoals = v);
+        gate(builder.comment("Removing an effect a mob doesn't have returns right away instead of posting NeoForge's effect removal event first (many mods do this every tick). The event is no longer posted for effects that weren't there.")
+                .define("skipAbsentEffectRemoval", true), v -> vanillaSkipAbsentEffectRemoval = v);
+        gate(builder.comment("A stuck mob that fails to find a path to the same target three times in a row without moving waits a little before searching again (10 to 80 ticks), instead of running a full path search every few ticks. Moving, a new target or a reachable path clears it. Server.")
+                .define("pathfindingBackoff", true), v -> vanillaPathfindingBackoff = v);
+        gate(builder.comment("Villagers keep the weighted list of their gossip between talks until it changes, instead of rebuilding it every time they share gossip. Same picks. Server.")
+                .define("gossipTransferCache", true), v -> vanillaGossipTransferCache = v);
         gate(
          builder.comment("Build the biome lookup trees TerraBlender and vanilla make on every world load with each node's sort keys worked out once instead of on every comparison.")
             .define("fastBiomeTreeSort", true),
@@ -2884,6 +2918,18 @@ public final class CoOConfig {
         builder.comment("Mowzie's Mobs patches.").push("mowziesmobs");
         gate(builder.comment("Don't create, tick and save Mowzie's three data objects on every living entity until something Mowzie-related actually needs them (frozen, a Mowzie mob, a player).")
                 .define("idleEntityData", true), v -> mowziesmobsIdleEntityData = v);
+        gate(builder.comment("Mowzie gives every animal five and every villager four goals to flee from its mobs, each searching the area on its own. Share one search per mob and tick, and stop when no Mowzie mob is near. Same results. Server.")
+                .define("sharedThreatScan", true), v -> mowziesmobsSharedThreatScan = v);
+        gate(builder.comment("Tamed animals don't flee from Mowzie mobs; check that before searching for one. Server.")
+                .define("tamedAvoidFirst", true), v -> mowziesmobsTamedAvoidFirst = v);
+        gate(builder.comment("Umvuthana and Elokosa followers without their leader look it up by id instead of listing every entity within 32 blocks every tick. Same rules. Server.")
+                .define("leaderById", true), v -> mowziesmobsLeaderById = v);
+        gate(builder.comment("Mowzie's path shortcut check keeps each block's path type for the length of one check instead of working it out again for every node. Server.")
+                .define("shortcutPathTypes", true), v -> mowziesmobsShortcutPathTypes = v);
+        gate(builder.comment("Don't draw the Elokosa's transformation layer while it is fully transparent. Client.")
+                .define("skipBlankElokosaTransform", true), v -> mowziesmobsSkipBlankElokosaTransform = v);
+        gate(builder.comment("Skip the Elokosa's walk and run cycles that have weight zero (they move nothing). Client.")
+                .define("skipWeightlessElokosaCycles", true), v -> mowziesmobsSkipWeightlessCycles = v);
         gate(builder.comment("Build Mowzie's glow and solar flare render types once per texture instead of every frame, so drawing can stay batched.")
                 .define("renderTypeCache", true), v -> mowziesmobsRenderTypeCache = v);
         gate(builder.comment("Read each terrain column once while looking for a Wroughtnaut chamber spot instead of rebuilding about 2000 of them. Same chambers.")

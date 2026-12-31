@@ -8,6 +8,17 @@ By avectus1
 - Lithostitched: biome injector checks look at climate conditions before density function conditions, so a failing climate condition skips the density functions behind it. Same answers.
 - Lithostitched: CoO's own hooks in the biome injector no longer create a throwaway object on every biome cell.
 - YUNG's API: its terrain adaptation rebuilt every structure piece's padded box (up to four new objects per piece) for every density sample, about a hundred thousand samples per chunk. CoO works the boxes out once per chunk and skips the work in chunks with no YUNG pieces nearby. Checked against YUNG's own code on 21 million samples around a Better Strongholds stronghold: bit-identical. New option: `yungsapi.cacheBeardifierBoxes`
+- Citadel: the surface rules mods register with Citadel (Alex's Caves' cave biomes) are each a biome test that every block of every chunk ran through. CoO looks the block's biome up once and runs only that biome's rules, then the overworld's. 12 million blocks checked against Citadel's own rules: identical. New option: `citadel.biomeDispatchSurfaceRules`
+- Alex's Caves: every entity looked for moving blocks (magnet blocks, falling trees) around itself on every move. CoO keeps a count per level and skips the search when there are none. New option: `alexscaves.skipMovingBlockSearch`
+- Mowzie's Mobs: the five "flee from Mowzie mobs" goals on every animal (four on villagers) share one search per mob and tick; tamed animals don't search at all; followers find their lost leader by id instead of listing every entity within 32 blocks every tick; the path shortcut keeps path types for one check; the Elokosa skips its invisible transformation layer and its weightless walk cycles. New options in `mowziesmobs`
+- Soulslike Weaponry: the Chungus timer check on every entity every tick no longer creates and saves a data tag on every entity; the posture, target posture and frost bars are sent only when they change (and every 5 seconds) instead of every tick; the posture/bleed/frost tick skips mobs that have none of them. New section: `soulsweapons`
+- Mobs: target and flee goals ("attack the nearest villager", "flee from wolves") skip their search when the whole level holds none of that kind of mob. About 30 thousand skipped searches checked in a test: all would have found nothing. New option: `vanilla.classPresenceGoals`
+- Mobs: a stuck mob that can't find a path to the same place three times in a row without moving waits a little (10 to 80 ticks) before searching again. New option: `vanilla.pathfindingBackoff`
+- Villagers keep the weighted list of their gossip between talks until it changes. Same picks. New option: `vanilla.gossipTransferCache`
+- Removing an effect a mob doesn't have returns right away instead of posting NeoForge's effect removal event first. New option: `vanilla.skipAbsentEffectRemoval`
+- Deeper and Darker: the block break handler returns at once for blocks it doesn't handle.
+
+Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.
 
 Ported from Collections of Optimizations 6.0.20 for Forge:
 - Simply Swords: every server tick, in every dimension, it looked for an active Hivemind swarm by walking every entity in the level. CoO keeps a count of Simply Swords bees per level and skips that walk when there are none. New option: `simplyswords.skipSwarmScanWithoutBees`
