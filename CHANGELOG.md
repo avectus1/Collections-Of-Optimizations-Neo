@@ -7,6 +7,7 @@ By avectus1
 - Biolith: its best and second-best biome search runs over CoO's flat copy of the biome tree, in Biolith's exact order with its exact rules, about 30% cheaper. Each tree is checked against Biolith's own search before it is used, and 3.6 million lookups in a test world gave the same answers.
 - Lithostitched: biome injector checks look at climate conditions before density function conditions, so a failing climate condition skips the density functions behind it. Same answers.
 - Lithostitched: CoO's own hooks in the biome injector no longer create a throwaway object on every biome cell.
+- YUNG's API: its terrain adaptation rebuilt every structure piece's padded box (up to four new objects per piece) for every density sample, about a hundred thousand samples per chunk. CoO works the boxes out once per chunk and skips the work in chunks with no YUNG pieces nearby. Checked against YUNG's own code on 21 million samples around a Better Strongholds stronghold: bit-identical. New option: `yungsapi.cacheBeardifierBoxes`
 
 Ported from Collections of Optimizations 6.0.20 for Forge:
 - Simply Swords: every server tick, in every dimension, it looked for an active Hivemind swarm by walking every entity in the level. CoO keeps a count of Simply Swords bees per level and skips that walk when there are none. New option: `simplyswords.skipSwarmScanWithoutBees`

@@ -56,6 +56,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("snowrealmagic", "snowrealmagic"),
             Map.entry("biolith", "biolith"),
             Map.entry("simplyswords", "simplyswords"),
+            Map.entry("yungsapi", "yungsapi"),
             Map.entry("fdlib", "fdlib"),
             Map.entry("hedgesbestiary", "hedges_bestiary"),
             Map.entry("luminousbeasts", "luminous_beasts"),

@@ -302,6 +302,7 @@ public final class CoOConfig {
     public static boolean biolithReuseBiomeEntries = true;
     public static boolean biolithFlatSearch = true;
     public static boolean simplyswordsSkipSwarmScanWithoutBees = true;
+    public static boolean yungsapiCacheBeardifierBoxes = true;
     public static boolean fdlibSweepSourcesOnSoundThread = true;
     public static boolean hedgesbestiarySkipEggBlockSync = true;
     public static boolean hedgesbestiaryFixFlyerNavigationLoop = true;
@@ -1487,6 +1488,12 @@ public final class CoOConfig {
         gate(builder
                 .comment("Skip the every-tick search for an active Hivemind swarm (a walk over every entity in the level) when the level has none of Simply Swords' bees.")
                 .define("skipSwarmScanWithoutBees", true), v -> simplyswordsSkipSwarmScanWithoutBees = v);
+        builder.pop();
+
+        builder.comment("YUNG's API patches.").push("yungsapi");
+        gate(builder
+                .comment("Work out each structure piece's padded box for YUNG's terrain adaptation once per chunk instead of again for every density sample, and skip the work in chunks with no YUNG pieces nearby. Same terrain. Server.")
+                .define("cacheBeardifierBoxes", true), v -> yungsapiCacheBeardifierBoxes = v);
         builder.pop();
 
         builder.comment("FDLib patches.").push("fdlib");
