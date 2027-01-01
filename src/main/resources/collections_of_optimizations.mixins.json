@@ -182,6 +182,7 @@
     "emiloot.MixinEmiLootLootJsReparse",
     "enderscape.EnderscapeStructureMusicAccessor",
     "enderscape.MixinEnderscapeSoundTypeCache",
+    "enderscape.MixinEnderscapeBackportSoundTypeCache",
     "enderscape.MixinEnderscapeStructureMusicScan",
     "fluidium.MixinFluidiumActiveChunks",
     "fluidium.MixinFluidiumClaimLookup",

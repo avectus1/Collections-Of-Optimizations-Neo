@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public final class MoreCullingFaceCache {
     private static final int SIZE = 2048;
-    private static final ThreadLocal<MoreCullingFaceCache> LOCAL = ThreadLocal.withInitial(MoreCullingFaceCache::new);
+    private static final ThreadSlots<MoreCullingFaceCache> LOCAL = new ThreadSlots<>(MoreCullingFaceCache::new);
 
     private final BlockState[] self = new BlockState[SIZE];
     private final BlockState[] other = new BlockState[SIZE];

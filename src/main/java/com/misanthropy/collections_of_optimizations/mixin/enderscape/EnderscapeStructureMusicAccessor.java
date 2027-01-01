@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
+@org.spongepowered.asm.mixin.Pseudo
 @Mixin(value = EnderscapeStructureMusic.class, remap = false)
 public interface EnderscapeStructureMusicAccessor {
     @Accessor("playerTimers")

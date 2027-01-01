@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.Overwrite;
  * whether the player is standing in it. Only the structures that actually have a piece in the player's chunk
  * can answer yes, so check just those, in the same registry order. Same answer.
  */
+@org.spongepowered.asm.mixin.Pseudo
 @Mixin(value = EnderscapeStructureMusic.class, remap = false)
 public abstract class MixinEnderscapeStructureMusicScan {
     /**

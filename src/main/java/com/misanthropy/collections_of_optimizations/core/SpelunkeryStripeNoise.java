@@ -11,7 +11,7 @@ import java.util.Arrays;
  * a block stores them here and the others read them back. One column per thread; moving to another chunk starts over.
  */
 public final class SpelunkeryStripeNoise {
-    private static final ThreadLocal<SpelunkeryStripeNoise> LOCAL = ThreadLocal.withInitial(SpelunkeryStripeNoise::new);
+    private static final ThreadSlots<SpelunkeryStripeNoise> LOCAL = new ThreadSlots<>(SpelunkeryStripeNoise::new);
 
     private int chunkX = Integer.MIN_VALUE;
     private int chunkZ = Integer.MIN_VALUE;

@@ -17,6 +17,10 @@ By avectus1
 - Villagers keep the weighted list of their gossip between talks until it changes. Same picks. New option: `vanilla.gossipTransferCache`
 - Removing an effect a mob doesn't have returns right away instead of posting NeoForge's effect removal event first. New option: `vanilla.skipAbsentEffectRemoval`
 - Deeper and Darker: the block break handler returns at once for blocks it doesn't handle.
+- Fixed: reused chunk inflaters never came back with C2ME (it opens chunk reads on its storage threads and closes them on its workers), so every chunk read still made and destroyed one. The pool is now shared between threads.
+- Chunk meshing: More Culling's face cache (and Spelunkery's stripe noise in worldgen) no longer go through ThreadLocal on every lookup. Sodium's chunk builder threads carry so many thread locals that each lookup walked a long chain of collisions; in a profile that was about 15% of chunk meshing.
+- Enderscape: the sound type cache also works with the 1.21.1 Enderscape backport, and the patches for the official Enderscape no longer log missing-class warnings when the backport is installed.
+- Soulslike Weaponry: finds its entity data field reliably (it was not found in some modpacks, which turned those patches off).
 - Fixed: CoO's counts of Aquamirae Shellbacks, Withers (Wither Reincarnated) and Qliphoth Awakening boss spawners could drop to zero while one was still there, after its chunk went out of range and came back (NeoForge calls "removed from level" then but not "added" again). Those patches could then skip a check they needed, like hitting a Shellback's parts. They now count from the level's own tracking, which always comes in pairs.
 
 Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.

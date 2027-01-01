@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinSWIdleLivingTick {
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void coo$skipIdle(LivingEntity entity, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!CoOConfig.soulsweaponsSkipIdleBuildupTick || entity instanceof Player || !SoulsEntityData.available()) {
+        if (!CoOConfig.soulsweaponsSkipIdleBuildupTick || entity instanceof Player || !SoulsEntityData.available(entity)) {
             return;
         }
         int frostInterval = (int) ConfigConstructor.frost_reduction_interval;

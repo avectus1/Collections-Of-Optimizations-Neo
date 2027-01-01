@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinSWDespawnTimerRead {
     @Inject(method = "getDespawnTicks", at = @At("HEAD"), cancellable = true)
     private static void coo$readOnly(Entity entity, CallbackInfoReturnable<Integer> cir) {
-        if (CoOConfig.soulsweaponsLeanDespawnTimer && !(entity instanceof Player) && SoulsEntityData.available()) {
+        if (CoOConfig.soulsweaponsLeanDespawnTimer && !(entity instanceof Player) && SoulsEntityData.available(entity)) {
             CompoundTag data = SoulsEntityData.peek(entity);
             cir.setReturnValue(data == null ? 0 : data.getInt(DespawnTimerData.DESPAWN_ID));
         }

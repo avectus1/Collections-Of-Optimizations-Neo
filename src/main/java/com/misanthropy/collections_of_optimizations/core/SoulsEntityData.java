@@ -24,29 +24,34 @@ public final class SoulsEntityData {
     }
 
     /** True when the field was found; when false, callers leave Soulslike Weaponry alone. */
-    public static boolean available() {
+    public static boolean available(Entity sample) {
         if (!resolved) {
-            resolve();
+            resolve(sample);
         }
         return field != null;
     }
 
-    /** The entity's data, or null when it has none yet. Only call when {@link #available()}. */
+    /** The entity's data, or null when it has none yet. Only call when {@link #available(Entity)}. */
     @Nullable
     public static CompoundTag peek(Entity entity) {
         return (CompoundTag) field.get(entity);
     }
 
-    private static synchronized void resolve() {
+    private static synchronized void resolve(Entity sample) {
         if (resolved) {
             return;
         }
         try {
+            // Ask the mod for this entity's tag (creating it, as the mod would anyway) and find the field holding
+            // that very tag; nothing else on Entity holds the same object.
+            Object tag = ((net.soulsweaponry.entitydata.IEntityDataSaver) sample).soulsweapons$getData();
             Field found = null;
             for (Field f : Entity.class.getDeclaredFields()) {
-                // NeoForge's own field is "persistentData"; the mod's renamed one keeps the name inside it.
-                if (f.getType() == CompoundTag.class && !Modifier.isStatic(f.getModifiers())
-                        && !f.getName().equals("persistentData") && f.getName().contains("persistentData")) {
+                if (f.getType() != CompoundTag.class || Modifier.isStatic(f.getModifiers())) {
+                    continue;
+                }
+                f.setAccessible(true);
+                if (f.get(sample) == tag) {
                     if (found != null) {
                         found = null;
                         break;

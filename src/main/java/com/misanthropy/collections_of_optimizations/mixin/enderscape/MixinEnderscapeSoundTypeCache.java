@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.Unique;
  * shares unsynchronised maps between the server and render threads. One concurrent lookup per state instead,
  * caching the exact same answers.
  */
+@org.spongepowered.asm.mixin.Pseudo
 @Mixin(value = EnderscapeSoundTypeOverrides.class, remap = false)
 public abstract class MixinEnderscapeSoundTypeCache {
     @Shadow

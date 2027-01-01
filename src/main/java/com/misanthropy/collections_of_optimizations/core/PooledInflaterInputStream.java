@@ -7,13 +7,13 @@ import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
 
 /**
- * An InflaterInputStream that borrows its Inflater from a small per-thread pool and gives it back, reset, on close,
+ * An InflaterInputStream that borrows its Inflater from a small shared pool and gives it back, reset, on close,
  * instead of allocating zlib's native state for every chunk read and freeing it again. Reads the same bytes: same
- * zlib format, same 512 byte buffer as the default stream.
+ * zlib format, same 512 byte buffer as the default stream. The pool is shared between threads because C2ME opens
+ * the stream on its storage threads and closes it on its workers (a per-thread pool never got anything back).
  */
 public final class PooledInflaterInputStream extends InflaterInputStream {
-    private static final int KEEP = 4;
-    private static final ThreadLocal<ArrayDeque<Inflater>> POOL = ThreadLocal.withInitial(ArrayDeque::new);
+    private static final java.util.concurrent.ArrayBlockingQueue<Inflater> POOL = new java.util.concurrent.ArrayBlockingQueue<>(64);
     private boolean returned;
 
     public PooledInflaterInputStream(InputStream in) {
@@ -21,7 +21,7 @@ public final class PooledInflaterInputStream extends InflaterInputStream {
     }
 
     private static Inflater take() {
-        Inflater inflater = POOL.get().pollFirst();
+        Inflater inflater = POOL.poll();
         return inflater != null ? inflater : new Inflater();
     }
 
@@ -32,11 +32,8 @@ public final class PooledInflaterInputStream extends InflaterInputStream {
         } finally {
             if (!returned) {
                 returned = true;
-                ArrayDeque<Inflater> pool = POOL.get();
-                if (pool.size() < KEEP) {
-                    inf.reset();
-                    pool.addFirst(inf);
-                } else {
+                inf.reset();
+                if (!POOL.offer(inf)) {
                     inf.end();
                 }
             }

@@ -465,6 +465,16 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             }
             // Patches that hook into another mod's own mixin need that mixin to be registered; some unofficial ports
             // ship the class but leave it out of their mixin config (Citadel's 1.21.1 port keeps only 3 of 16).
+            // Official Enderscape (net.bunten) and the 1.21.1 backport (net.penumbra) need different patches.
+            if (remainder.startsWith("enderscape.")) {
+                boolean backport = remainder.contains("Backport");
+                String probe = backport ? "net/penumbra/enderscape/registry/sound/EnderscapeSoundTypeOverrides.class"
+                        : remainder.contains("SoundType") ? "net/bunten/enderscape/registry/EnderscapeSoundTypeOverrides.class"
+                        : "net/bunten/enderscape/registry/EnderscapeStructureMusic.class";
+                if (!modHasClass("enderscape", probe)) {
+                    return false;
+                }
+            }
             String[] method = NEEDS_METHOD.get(remainder);
             if (method != null && !modClassHasMethod(method[0], method[1], method[2], method[3])) {
                 return false;
