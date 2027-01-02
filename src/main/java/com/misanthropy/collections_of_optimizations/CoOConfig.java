@@ -143,6 +143,7 @@ public final class CoOConfig {
     public static boolean alexscavesSkipDeadCaveMaps = true;
     public static boolean alexscavesRadiumEntityCollisions = true;
     public static boolean alexscavesSkipMovingBlockSearch = true;
+    public static boolean alexscavesSkipCameraShakeScan = true;
     public static boolean alexscavesBiomeSampleTickCache = true;
     public static int chunksendingCacheSweepInterval = 20;
     public static boolean illusionerSkipIdleEncounterTick = true;
@@ -761,6 +762,7 @@ public final class CoOConfig {
     public static boolean morecullingCacheCantCull = true;
     public static boolean morecullingCacheFaces = true;
     public static boolean irisCacheTranslucencyOrder = true;
+    public static boolean irisSparseClearTimeSize = true;
     public static boolean fzzyconfigFrameConditionMemo = true;
     public static boolean eternalstarlightSkipPlainAccessoryStacks = true;
     public static boolean vanillaUniformSectionLookup = true;
@@ -1892,6 +1894,8 @@ public final class CoOConfig {
       );
         gate(builder.comment("Alex's Caves searches for moving blocks (magnet blocks, falling trees) around every entity on every move. Keep a count per level and skip the search when there are none. Same results.")
                 .define("skipMovingBlockSearch", true), v -> alexscavesSkipMovingBlockSearch = v);
+        gate(builder.comment("Skip the per-frame search for screen shaking mobs around the camera when the client level has none. Client.")
+                .define("skipCameraShakeScan", true), v -> alexscavesSkipCameraShakeScan = v);
         gate(
          builder.comment("When every cave biome is set to disabled_completely in alexscaves_biome_generation, skip Alex's Caves' cave biome placement check on every biome lookup in every dimension.")
             .define("skipDisabledBiomeHook", true),
@@ -3017,6 +3021,8 @@ public final class CoOConfig {
         builder.comment("Iris patches (client).").push("iris");
         gate(builder.comment("Reuse last frame's order of translucent entity layers while the layers drawn and their order of use are the same. Same order.")
                 .define("cacheTranslucencyOrder", true), v -> irisCacheTranslucencyOrder = v);
+        gate(builder.comment("Add up the memory of the entity batch buffers every 32nd batch instead of every batch; it only picks how soon unused buffers are freed.")
+                .define("sparseClearTimeSize", true), v -> irisSparseClearTimeSize = v);
         builder.pop();
 
         builder.comment("fzzy_config patches (client).").push("fzzyconfig");

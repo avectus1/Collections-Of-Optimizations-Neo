@@ -358,6 +358,8 @@
     "spelunkery.MixinSpelunkeryStripeNoiseShare"
   ],
   "client": [
+    "iris.MixinBatchedClearTimeSize",
+    "alexscaves.MixinACCameraShakeScan",
     "vanilla.MixinModelPartRotationReuse",
     "mowziesmobs.MixinMowzieEffectRenderTypes",
     "mowziesmobs.MixinMowzieCameraShakeScan",

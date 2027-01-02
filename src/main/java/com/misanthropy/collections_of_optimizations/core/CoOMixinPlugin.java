@@ -333,6 +333,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             "citadel.MixinCitadelFluidRenderEvent",
             "alexscaves.MixinACSkipDisabledCaveBiomes",
             "alexscaves.MixinAlexsCavesCollideEntities",
+            "alexscaves.MixinACCameraShakeScan",
             "subtleeffects.MixinSeCoveredLava",
             "supplementaries.MixinBlockEntityInfoCapSync",
             "fancymenu.MixinPoseStackTrackingGate",
@@ -671,7 +672,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             "citadel.MixinCitadelTickRateNoResend", new String[]{"citadel", "MinecraftServerMixin"},
             "citadel.MixinCitadelFluidRenderEvent", new String[]{"citadel", "ItemBlockRenderTypesMixin"},
             "alexscaves.MixinACSkipDisabledCaveBiomes", new String[]{"alexscaves", "MultiNoiseBiomeSourceMixin"},
-            "alexscaves.MixinAlexsCavesCollideEntities", new String[]{"alexscaves", "EntityMixin"}
+            "alexscaves.MixinAlexsCavesCollideEntities", new String[]{"alexscaves", "EntityMixin"},
+            "alexscaves.MixinACCameraShakeScan", new String[]{"alexscaves", "CameraMixin"}
     );
 
     private static final Map<String, Boolean> MOD_MIXIN_CACHE = new HashMap<>();

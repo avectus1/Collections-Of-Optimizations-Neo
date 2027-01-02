@@ -27,6 +27,8 @@ By avectus1
 - Mowzie's Mobs: the per-frame search for camera shake entities is skipped when there are none in the level. New option: `mowziesmobs.cacheCameraShakeScan`
 - Mowzie's Mobs: bone and animation controller lookups skip GeckoLib's Optional. Same bones. New option: `mowziesmobs.leanBoneLookup`
 - Vanilla: model parts reuse one rotation object on the render thread instead of making one per part. Turns itself off with Sodium or Embeddium, which already do this. New option: `vanilla.reuseModelPartRotation`
+- Alex's Caves: every frame it listed every mob within 64 blocks of the camera to look for ones that shake the screen. CoO skips that when there are none in the level (needs MixinSquared). New option: `alexscaves.skipCameraShakeScan`
+- Iris: every entity batch (several per frame) added up the memory of every buffer just to pick how soon unused buffers get freed. Now it adds it up every 32nd batch. New option: `iris.sparseClearTimeSize`
 
 Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.
 
