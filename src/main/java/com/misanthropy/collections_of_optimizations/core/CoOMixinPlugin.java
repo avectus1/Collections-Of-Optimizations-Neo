@@ -176,6 +176,8 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String[]> MIXIN_CONFLICTS = Map.ofEntries(
             Map.entry("emiloot.MixinEmiLootLootJsReparse", new String[]{"emi_loot_fix"}),
+            // Sodium and Embeddium already replace ModelPart posing with their own allocation-free code.
+            Map.entry("vanilla.MixinModelPartRotationReuse", new String[]{"sodium", "embeddium"}),
             Map.entry("vanilla.MixinBeardifierReach", new String[]{"generator_accelerator", "c2me_opts_worldgen_vanilla", "c2me_opts_accel_opencl", "generatoraccelerator2"}),
             // C2ME's OpenCL acceleration module compiles the noise router and biome lookup for the GPU and runs the
             // noise and biome stages itself; these patches reshape the same density graph / climate tree and stopped

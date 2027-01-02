@@ -22,6 +22,11 @@ By avectus1
 - Enderscape: the sound type cache also works with the 1.21.1 Enderscape backport, and the patches for the official Enderscape no longer log missing-class warnings when the backport is installed.
 - Soulslike Weaponry: finds its entity data field reliably (it was not found in some modpacks, which turned those patches off).
 - Fixed: CoO's counts of Aquamirae Shellbacks, Withers (Wither Reincarnated) and Qliphoth Awakening boss spawners could drop to zero while one was still there, after its chunk went out of range and came back (NeoForge calls "removed from level" then but not "added" again). Those patches could then skip a check they needed, like hitting a Shellback's parts. They now count from the level's own tracking, which always comes in pairs.
+- Cataclysm: Deeplings ran a collision check every tick on the client only to set the same swim state and size again. CoO skips it when both are already right. New option: `cataclysm.leanDeeplingSwimRefresh`
+- Mowzie's Mobs: glow and solar flare render types are kept per texture instead of being built every frame. New option: `mowziesmobs.cacheEffectRenderTypes`
+- Mowzie's Mobs: the per-frame search for camera shake entities is skipped when there are none in the level. New option: `mowziesmobs.cacheCameraShakeScan`
+- Mowzie's Mobs: bone and animation controller lookups skip GeckoLib's Optional. Same bones. New option: `mowziesmobs.leanBoneLookup`
+- Vanilla: model parts reuse one rotation object on the render thread instead of making one per part. Turns itself off with Sodium or Embeddium, which already do this. New option: `vanilla.reuseModelPartRotation`
 
 Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.
 

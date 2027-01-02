@@ -358,6 +358,11 @@
     "spelunkery.MixinSpelunkeryStripeNoiseShare"
   ],
   "client": [
+    "vanilla.MixinModelPartRotationReuse",
+    "mowziesmobs.MixinMowzieEffectRenderTypes",
+    "mowziesmobs.MixinMowzieCameraShakeScan",
+    "mowziesmobs.MixinMowzieGeoModelLeanLookup",
+    "cataclysm.MixinCataclysmDeeplingSwimRefresh",
     "aquamirae.MixinAquamiraeClientMultipartTracking",
     "witherreincarnated.MixinWrClientWitherTracking",
     "fdbosses.MixinFdBossesClientTracking",

@@ -11,6 +11,7 @@ import java.util.function.IntConsumer;
 public final class CoOConfig {
     public static boolean vanillaClassPresenceGoals = true;
     public static boolean vanillaSkipAbsentEffectRemoval = true;
+    public static boolean vanillaReuseModelPartRotation = true;
     public static boolean vanillaPathfindingBackoff = true;
     public static boolean vanillaGossipTransferCache = true;
     public static boolean isbAffinityRingGuiLight = true;
@@ -1949,6 +1950,8 @@ public final class CoOConfig {
                 .define("classPresenceGoals", true), v -> vanillaClassPresenceGoals = v);
         gate(builder.comment("Removing an effect a mob doesn't have returns right away instead of posting NeoForge's effect removal event first (many mods do this every tick). The event is no longer posted for effects that weren't there.")
                 .define("skipAbsentEffectRemoval", true), v -> vanillaSkipAbsentEffectRemoval = v);
+        gate(builder.comment("Reuse one rotation object when model parts are posed on the render thread instead of making a new one for every part. Client.")
+                .define("reuseModelPartRotation", true), v -> vanillaReuseModelPartRotation = v);
         gate(builder.comment("A stuck mob that fails to find a path to the same target three times in a row without moving waits a little before searching again (10 to 80 ticks), instead of running a full path search every few ticks. Moving, a new target or a reachable path clears it. Server.")
                 .define("pathfindingBackoff", true), v -> vanillaPathfindingBackoff = v);
         gate(builder.comment("Villagers keep the weighted list of their gossip between talks until it changes, instead of rebuilding it every time they share gossip. Same picks. Server.")
@@ -2930,6 +2933,12 @@ public final class CoOConfig {
                 .define("skipBlankElokosaTransform", true), v -> mowziesmobsSkipBlankElokosaTransform = v);
         gate(builder.comment("Skip the Elokosa's walk and run cycles that have weight zero (they move nothing). Client.")
                 .define("skipWeightlessElokosaCycles", true), v -> mowziesmobsSkipWeightlessCycles = v);
+        gate(builder.comment("Keep one glow and solar flare render type per texture instead of building a new one every frame. Client.")
+                .define("cacheEffectRenderTypes", true), v -> mowziesmobsCacheEffectRenderTypes = v);
+        gate(builder.comment("Skip the per-frame search for camera shake entities when the client level has none. Client.")
+                .define("cacheCameraShakeScan", true), v -> mowziesmobsCacheCameraShakeScan = v);
+        gate(builder.comment("Look bones and animation controllers up without GeckoLib's Optional. Same bones. Client.")
+                .define("leanBoneLookup", true), v -> mowziesmobsLeanBoneLookup = v);
         gate(builder.comment("Build Mowzie's glow and solar flare render types once per texture instead of every frame, so drawing can stay batched.")
                 .define("renderTypeCache", true), v -> mowziesmobsRenderTypeCache = v);
         gate(builder.comment("Read each terrain column once while looking for a Wroughtnaut chamber spot instead of rebuilding about 2000 of them. Same chambers.")
