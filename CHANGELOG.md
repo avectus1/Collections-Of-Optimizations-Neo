@@ -29,6 +29,11 @@ By avectus1
 - Vanilla: model parts reuse one rotation object on the render thread instead of making one per part. Turns itself off with Sodium or Embeddium, which already do this. New option: `vanilla.reuseModelPartRotation`
 - Alex's Caves: every frame it listed every mob within 64 blocks of the camera to look for ones that shake the screen. CoO skips that when there are none in the level (needs MixinSquared). New option: `alexscaves.skipCameraShakeScan`
 - Iris: every entity batch (several per frame) added up the memory of every buffer just to pick how soon unused buffers get freed. Now it adds it up every 32nd batch. New option: `iris.sparseClearTimeSize`
+- Curios: searching curios by item (relics and More Relics ask several times every frame for their HUD) printed the item's whole default stack into a text key on every call, even when the answer was already cached for that tick. The key is now made once per item, and a wearer who surely has no such curio gets the empty answer right away. New option: `curios.cacheItemKeys`
+- Celestisynth: its invisibility check (asked many times per entity per frame) no longer goes through an Optional, an AtomicBoolean and a lambda, and no longer creates its data on every living entity it is asked about. Same answers. Needs MixinSquared. New option: `celestisynth.leanInvisibility`
+- Dynamic Crosshair: the crosshair is drawn in two halves, and each half clears a screen-sized framebuffer and draws it over the screen every frame. The second half is skipped when the crosshair has nothing in it, which is most crosshairs; the screen looks the same. New option: `dynamiccrosshair.skipEmptyHalf`
+- Swinging Lanterns: on every render stage it used reflection to check for a debug stage that never comes on NeoForge 1.21.1. That check is now worked out once. New option: `swinginglanterns.cheapDebugStageCheck`
+- Xaero's minimap and world map: the per-frame config memory now keeps answers for each profile separately (asking about a second profile used to wipe it) and also remembers the current profile for the frame.
 
 Some of the ideas above come from Mowzie's Mobs Optimization, Alex's Caves Optimization and Citadel Optimization (HP), Overlooked Optimizations and Bons and Furious. The code is CoO's own.
 

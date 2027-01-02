@@ -5,6 +5,7 @@
   "plugin": "com.misanthropy.collections_of_optimizations.core.CoOMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "celestisynth.MixinCsLeanInvisibility",
     "vanilla.MixinServerLevelPresenceVerify",
     "aquamirae.MixinAquamiraeServerMultipartTracking",
     "deeperdarker.MixinDDBreakEventEarlyOut",
@@ -358,6 +359,8 @@
     "spelunkery.MixinSpelunkeryStripeNoiseShare"
   ],
   "client": [
+    "dynamiccrosshair.MixinDcSkipEmptyHalf",
+    "swinginglanterns.MixinSlDebugStageCheck",
     "iris.MixinBatchedClearTimeSize",
     "alexscaves.MixinACCameraShakeScan",
     "vanilla.MixinModelPartRotationReuse",

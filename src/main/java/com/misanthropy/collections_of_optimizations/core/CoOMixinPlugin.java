@@ -78,6 +78,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("createaddition", "createaddition"),
             Map.entry("cucumber", "cucumber"),
             Map.entry("curios", "curios"),
+            Map.entry("celestisynth", "celestisynth"),
             Map.entry("deeperdarker", "deeperdarker"),
             Map.entry("dungeoncrawl", "dungeoncrawl"),
             Map.entry("dungeonsdelight", "dungeonsdelight"),
@@ -129,6 +130,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             Map.entry("flywheel", "flywheel"),
             Map.entry("byepregen", "byepregen"),
             Map.entry("swinginglanterns", "swinginglanterns"),
+            Map.entry("dynamiccrosshair", "dynamiccrosshair"),
             Map.entry("ironslib", "irons_lib"),
             Map.entry("guardvillagers", "guardvillagers"),
             Map.entry("subtleeffects", "subtle_effects"),
@@ -338,6 +340,7 @@ public class CoOMixinPlugin implements IMixinConfigPlugin {
             "supplementaries.MixinBlockEntityInfoCapSync",
             "fancymenu.MixinPoseStackTrackingGate",
             "bettercombat.MixinOffhandOnlyTwoHandedCheck",
+            "celestisynth.MixinCsLeanInvisibility",
             "iceberg.MixinIcebergArmorClassLookup",
             "moonlight.MixinMapItemSavedData"
     );

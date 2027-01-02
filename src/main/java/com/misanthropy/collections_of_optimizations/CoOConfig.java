@@ -179,6 +179,10 @@ public final class CoOConfig {
     public static boolean curiosCacheEntitySlotLookup = true;
     public static boolean curiosFastEquippedItemMiss = true;
     public static boolean curiosFastFindFirstMiss = true;
+    public static boolean curiosCacheItemKeys = true;
+    public static boolean celestisynthLeanInvisibility = true;
+    public static boolean dynamiccrosshairSkipEmptyHalf = true;
+    public static boolean swinginglanternsCheapDebugStageCheck = true;
     public static boolean curiosReuseCurioMapView = true;
     public static boolean curiosReconcileCachedSlotModifiers = true;
     public static boolean curiosThreadSafeCaches = true;
@@ -1185,7 +1189,19 @@ public final class CoOConfig {
                 .define("emiLootShowLootJsChanges", true), v -> emiLootReparseAfterLootJs = v);
         builder.pop();
 
+        builder.comment("Dynamic Crosshair patches (client).").push("dynamiccrosshair");
+        gate(builder.comment("Skip the plain half of the crosshair (a screen-sized framebuffer cleared and drawn every frame) when the crosshair has nothing in it.")
+                .define("skipEmptyHalf", true), v -> dynamiccrosshairSkipEmptyHalf = v);
+        builder.pop();
+
+        builder.comment("Celestisynth patches.").push("celestisynth");
+        gate(builder.comment("Answer its invisibility check without creating its data on every entity asked, and without the extra objects. Same answers.")
+                .define("leanInvisibility", true), v -> celestisynthLeanInvisibility = v);
+        builder.pop();
+
         builder.comment("Curios API patches.").push("curios");
+        gate(builder.comment("Build the cache key of an item's default stack once instead of on every curio search by item.")
+                .define("cacheItemKeys", true), v -> curiosCacheItemKeys = v);
         gate(builder
                 .comment("Skip the per-tick curios handler for entity types that have no curio slots at all.")
                 .define("skipSlotlessEntities", true), v -> curiosSkipSlotlessEntities = v);
@@ -2976,6 +2992,8 @@ public final class CoOConfig {
         builder.comment("Swinging Lanterns patches. Need Sodium.").push("swinginglanterns");
         gate(builder.comment("Blocks (measured flat, ignoring height) beyond which hanging lanterns stop swinging and are drawn as plain blocks in the chunk mesh. Swinging Lanterns draws every hanging lantern one by one each frame up to the edge of the render distance, where the swing can't be seen. Lanterns crossing this distance rebuild their chunk section once. 0 keeps every lantern swinging.")
                 .defineInRange("staticBeyond", 48, 0, 512), 0, v -> swinginglanternsStaticBeyond = v);
+        gate(builder.comment("Its debug overlay check on every render stage uses reflection; on NeoForge 1.21.1 the answer is always no, so it is worked out once. Works without Sodium too.")
+                .define("cheapDebugStageCheck", true), v -> swinginglanternsCheapDebugStageCheck = v);
         builder.pop();
 
         builder.comment("Bye Pregen patches.").push("byepregen");

@@ -17,7 +17,8 @@ import xaero.lib.common.config.profile.ConfigProfile;
  * Xaero's minimap and world map ask their config for the effective value of an option thousands of times
  * per frame, and every ask walks the value redirectors, the server enforcement check, the synced server
  * config and the profile table. Within one rendered frame the answer cannot change, so the render thread
- * remembers each answer until the next frame starts.
+ * remembers each answer (per profile asked about) until the next frame starts. The current profile is
+ * also looked up once per frame; a profile switch is noticed on the next frame.
  */
 @Mixin(value = ClientConfigManager.class, remap = false)
 public abstract class MixinClientConfigFrameMemo {
@@ -25,13 +26,42 @@ public abstract class MixinClientConfigFrameMemo {
     private static final Object COO$NULL = new Object();
 
     @Unique
-    private final IdentityHashMap<ConfigOption<?>, Object> coo$answers = new IdentityHashMap<>();
+    private final IdentityHashMap<ConfigProfile, IdentityHashMap<ConfigOption<?>, Object>> coo$answers = new IdentityHashMap<>();
 
     @Unique
     private int coo$frame = -1;
 
     @Unique
-    private ConfigProfile coo$profile;
+    private ConfigProfile coo$current;
+
+    @Unique
+    private int coo$currentFrame = -1;
+
+    @Unique
+    private IdentityHashMap<ConfigOption<?>, Object> coo$forFrame(ConfigProfile profile) {
+        int frame = XaeroConfigFrame.frame;
+        if (frame != this.coo$frame) {
+            this.coo$answers.clear();
+            this.coo$frame = frame;
+        }
+        return this.coo$answers.computeIfAbsent(profile, p -> new IdentityHashMap<>());
+    }
+
+    @Inject(method = "getCurrentProfile", at = @At("HEAD"), cancellable = true, require = 0)
+    private void coo$currentFromFrame(CallbackInfoReturnable<ConfigProfile> cir) {
+        if (CoOConfig.xaerolibFrameConfigMemo && this.coo$currentFrame == XaeroConfigFrame.frame && this.coo$current != null
+                && RenderSystem.isOnRenderThread()) {
+            cir.setReturnValue(this.coo$current);
+        }
+    }
+
+    @Inject(method = "getCurrentProfile", at = @At("RETURN"), require = 0)
+    private void coo$rememberCurrent(CallbackInfoReturnable<ConfigProfile> cir) {
+        if (CoOConfig.xaerolibFrameConfigMemo && RenderSystem.isOnRenderThread()) {
+            this.coo$current = cir.getReturnValue();
+            this.coo$currentFrame = XaeroConfigFrame.frame;
+        }
+    }
 
     @Inject(method = "getEffective(Lxaero/lib/common/config/profile/ConfigProfile;Lxaero/lib/common/config/option/ConfigOption;)Ljava/lang/Object;",
             at = @At("HEAD"), cancellable = true, require = 0)
@@ -39,14 +69,7 @@ public abstract class MixinClientConfigFrameMemo {
         if (!CoOConfig.xaerolibFrameConfigMemo || !RenderSystem.isOnRenderThread()) {
             return;
         }
-        int frame = XaeroConfigFrame.frame;
-        if (frame != this.coo$frame || profile != this.coo$profile) {
-            this.coo$answers.clear();
-            this.coo$frame = frame;
-            this.coo$profile = profile;
-            return;
-        }
-        Object known = this.coo$answers.get(option);
+        Object known = this.coo$forFrame(profile).get(option);
         if (known != null) {
             cir.setReturnValue(known == COO$NULL ? null : known);
         }
@@ -55,10 +78,9 @@ public abstract class MixinClientConfigFrameMemo {
     @Inject(method = "getEffective(Lxaero/lib/common/config/profile/ConfigProfile;Lxaero/lib/common/config/option/ConfigOption;)Ljava/lang/Object;",
             at = @At("RETURN"), require = 0)
     private void coo$rememberForFrame(ConfigProfile profile, ConfigOption<?> option, CallbackInfoReturnable<Object> cir) {
-        if (CoOConfig.xaerolibFrameConfigMemo && RenderSystem.isOnRenderThread()
-                && this.coo$frame == XaeroConfigFrame.frame && profile == this.coo$profile) {
+        if (CoOConfig.xaerolibFrameConfigMemo && RenderSystem.isOnRenderThread()) {
             Object value = cir.getReturnValue();
-            this.coo$answers.put(option, value == null ? COO$NULL : value);
+            this.coo$forFrame(profile).put(option, value == null ? COO$NULL : value);
         }
     }
 }
